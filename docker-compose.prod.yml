@@ -1,0 +1,163 @@
+services:
+  # ──────────────────────────────────────────
+  # 1. PostgreSQL 17 Database
+  # ──────────────────────────────────────────
+  postgres:
+    image: postgres:17-alpine
+    container_name: portfolio-prod-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-portfolio}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-portfolio}
+      POSTGRES_DB: ${POSTGRES_DB:-portfolio}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-portfolio} -d ${POSTGRES_DB:-portfolio}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - internal
+
+  # ──────────────────────────────────────────
+  # 2. Redis 7 Cache & Rate Limiting (AOF)
+  # ──────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: portfolio-prod-redis
+    restart: always
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - internal
+
+  # ──────────────────────────────────────────
+  # 3. Database Migration Runner (One-Shot)
+  # ──────────────────────────────────────────
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: portfolio-prod-migrate
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-portfolio}:${POSTGRES_PASSWORD:-portfolio}@postgres:5432/${POSTGRES_DB:-portfolio}
+    command: sh -c "npx prisma migrate deploy"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - internal
+
+  # ──────────────────────────────────────────
+  # 4. Next.js 16 Standalone Application
+  # ──────────────────────────────────────────
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: rahultanwar-app:production
+    container_name: portfolio-prod-app
+    restart: always
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-portfolio}:${POSTGRES_PASSWORD:-portfolio}@postgres:5432/${POSTGRES_DB:-portfolio}
+      - REDIS_URL=redis://redis:6379
+      - BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET}
+      - BETTER_AUTH_URL=${BETTER_AUTH_URL:-https://${DOMAIN_NAME:-localhost}}
+      - STORAGE_PROVIDER=${STORAGE_PROVIDER:-cloudinary}
+      - CLOUDINARY_CLOUD_NAME=${CLOUDINARY_CLOUD_NAME}
+      - CLOUDINARY_API_KEY=${CLOUDINARY_API_KEY}
+      - CLOUDINARY_API_SECRET=${CLOUDINARY_API_SECRET}
+      - RESEND_API_KEY=${RESEND_API_KEY}
+      - CONTACT_EMAIL=${CONTACT_EMAIL:-tanwar.rahul95@gmail.com}
+      - NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL:-https://${DOMAIN_NAME:-localhost}}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/robots.txt || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - internal
+
+  # ──────────────────────────────────────────
+  # 5. Caddy Reverse Proxy & Automatic HTTPS
+  # ──────────────────────────────────────────
+  caddy:
+    image: caddy:2-alpine
+    container_name: portfolio-prod-caddy
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    environment:
+      DOMAIN_NAME: ${DOMAIN_NAME:-localhost}
+      ACME_EMAIL: ${ACME_EMAIL:-tanwar.rahul95@gmail.com}
+    depends_on:
+      - app
+    networks:
+      - internal
+
+  # ──────────────────────────────────────────
+  # 6. Automated Nightly Database Backup
+  # ──────────────────────────────────────────
+  backup:
+    image: postgres:17-alpine
+    container_name: portfolio-prod-backup
+    restart: always
+    environment:
+      PGHOST: postgres
+      PGUSER: ${POSTGRES_USER:-portfolio}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-portfolio}
+      PGDATABASE: ${POSTGRES_DB:-portfolio}
+    volumes:
+      - backups_data:/backups
+    entrypoint: >
+      sh -c '
+        echo "[backup] Automated backup daemon started. Running initial dump...";
+        mkdir -p /backups;
+        while true; do
+          DATE=$$(date +%Y%m%d_%H%M%S);
+          pg_dump -h postgres -U $$PGUSER $$PGDATABASE | gzip > /backups/db-backup-$$DATE.sql.gz;
+          echo "[backup] Backup completed: db-backup-$$DATE.sql.gz";
+          find /backups -name "db-backup-*.sql.gz" -mtime +14 -delete;
+          sleep 86400;
+        done
+      '
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - internal
+
+networks:
+  internal:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
+  caddy_data:
+  caddy_config:
+  backups_data:
+

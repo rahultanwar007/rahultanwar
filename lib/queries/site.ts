@@ -1,0 +1,258 @@
+import { prisma } from "@/lib/prisma";
+import { cacheLife, cacheTag } from "next/cache";
+
+function applyCache(tags: string[], profile: "hours" | "days" | "weeks") {
+  try {
+    cacheTag(...tags);
+    const timeProfiles = {
+      hours: { revalidate: 3600, expire: 86400 },
+      days: { revalidate: 86400, expire: 604800 },
+      weeks: { revalidate: 604800, expire: 2592000 },
+    };
+    cacheLife(timeProfiles[profile]);
+  } catch {
+    // Graceful fallback outside Next.js request/compile context (e.g. Vitest)
+  }
+}
+
+export async function getSiteSettings() {
+  "use cache";
+  applyCache(["settings"], "days");
+
+  try {
+    return await prisma.siteSettings.findUnique({
+      where: { id: "singleton" },
+    });
+  } catch (err) {
+    console.warn("[getSiteSettings] DB unavailable during build:", (err as Error).message);
+    return null;
+  }
+}
+
+export async function getHomepageData() {
+  "use cache";
+  applyCache(
+    [
+      "homepage",
+      "settings",
+      "services",
+      "skills",
+      "projects",
+      "testimonials",
+      "posts",
+    ],
+    "hours"
+  );
+
+  try {
+    const [
+      settings,
+      services,
+      skills,
+      projects,
+      experiences,
+      testimonials,
+      recentPosts,
+    ] = await Promise.all([
+      prisma.siteSettings.findUnique({ where: { id: "singleton" } }),
+      prisma.service.findMany({
+        where: { visible: true },
+        orderBy: { order: "asc" },
+      }),
+      prisma.skill.findMany({
+        orderBy: [{ category: "asc" }, { order: "asc" }],
+      }),
+      prisma.project.findMany({
+        where: { status: "PUBLISHED" },
+        orderBy: [{ featured: "desc" }, { order: "asc" }],
+        take: 6,
+        include: { coverMedia: true },
+      }),
+      prisma.experience.findMany({
+        where: { visible: true },
+        orderBy: { order: "asc" },
+      }),
+      prisma.testimonial.findMany({
+        where: { visible: true },
+        orderBy: { order: "asc" },
+      }),
+      prisma.post.findMany({
+        where: { status: "PUBLISHED" },
+        orderBy: { publishedAt: "desc" },
+        take: 3,
+        include: {
+          coverMedia: true,
+          tags: { include: { tag: true } },
+        },
+      }),
+    ]);
+
+    return {
+      settings,
+      services,
+      skills,
+      projects,
+      experiences,
+      testimonials,
+      recentPosts,
+    };
+  } catch (err) {
+    console.warn("[getHomepageData] DB unavailable during build:", (err as Error).message);
+    return {
+      settings: null,
+      services: [],
+      skills: [],
+      projects: [],
+      experiences: [],
+      testimonials: [],
+      recentPosts: [],
+    };
+  }
+}
+
+export async function getProjects(category?: string) {
+  "use cache";
+  applyCache(["projects"], "hours");
+
+  try {
+    return await prisma.project.findMany({
+      where: {
+        status: "PUBLISHED",
+        ...(category && category !== "all" ? { category } : {}),
+      },
+      orderBy: [{ featured: "desc" }, { order: "asc" }],
+      include: {
+        coverMedia: true,
+        images: { include: { media: true }, orderBy: { order: "asc" } },
+      },
+    });
+  } catch (err) {
+    console.warn("[getProjects] DB unavailable during build:", (err as Error).message);
+    return [];
+  }
+}
+
+export async function getProjectBySlug(slug: string) {
+  "use cache";
+  applyCache(["projects", `project:${slug}`], "days");
+
+  try {
+    return await prisma.project.findUnique({
+      where: { slug },
+      include: {
+        coverMedia: true,
+        images: { include: { media: true }, orderBy: { order: "asc" } },
+      },
+    });
+  } catch (err) {
+    console.warn("[getProjectBySlug] DB unavailable during build:", (err as Error).message);
+    return null;
+  }
+}
+
+export async function getPosts(tagSlug?: string) {
+  "use cache";
+  applyCache(["posts"], "hours");
+
+  try {
+    return await prisma.post.findMany({
+      where: {
+        status: "PUBLISHED",
+        ...(tagSlug
+          ? {
+              tags: {
+                some: {
+                  tag: { slug: tagSlug },
+                },
+              },
+            }
+          : {}),
+      },
+      orderBy: { publishedAt: "desc" },
+      include: {
+        coverMedia: true,
+        tags: { include: { tag: true } },
+      },
+    });
+  } catch (err) {
+    console.warn("[getPosts] DB unavailable during build:", (err as Error).message);
+    return [];
+  }
+}
+
+export async function getPostBySlug(slug: string) {
+  "use cache";
+  applyCache(["posts", `post:${slug}`], "days");
+
+  try {
+    return await prisma.post.findUnique({
+      where: { slug, status: "PUBLISHED" },
+      include: {
+        coverMedia: true,
+        tags: { include: { tag: true } },
+      },
+    });
+  } catch (err) {
+    console.warn("[getPostBySlug] DB unavailable during build:", (err as Error).message);
+    return null;
+  }
+}
+
+export async function getServicesData() {
+  "use cache";
+  applyCache(["services"], "days");
+
+  try {
+    return await prisma.service.findMany({
+      where: { visible: true },
+      orderBy: { order: "asc" },
+    });
+  } catch (err) {
+    console.warn("[getServicesData] DB unavailable during build:", (err as Error).message);
+    return [];
+  }
+}
+
+export async function getAboutData() {
+  "use cache";
+  applyCache(["experiences", "skills", "testimonials"], "days");
+
+  try {
+    const [experiences, skills, testimonials] = await Promise.all([
+      prisma.experience.findMany({
+        where: { visible: true },
+        orderBy: { order: "asc" },
+      }),
+      prisma.skill.findMany({
+        orderBy: [{ category: "asc" }, { order: "asc" }],
+      }),
+      prisma.testimonial.findMany({
+        where: { visible: true },
+        orderBy: { order: "asc" },
+      }),
+    ]);
+
+    return { experiences, skills, testimonials };
+  } catch (err) {
+    console.warn("[getAboutData] DB unavailable during build:", (err as Error).message);
+    return { experiences: [], skills: [], testimonials: [] };
+  }
+}
+
+export async function getAllTags() {
+  "use cache";
+  applyCache(["tags", "posts"], "days");
+
+  try {
+    return await prisma.tag.findMany({
+      include: {
+        _count: {
+          select: { posts: true },
+        },
+      },
+    });
+  } catch (err) {
+    console.warn("[getAllTags] DB unavailable during build:", (err as Error).message);
+    return [];
+  }
+}

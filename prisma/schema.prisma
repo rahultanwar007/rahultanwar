@@ -1,0 +1,315 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ──────────────────────────────────────────
+// Better Auth Models
+// ──────────────────────────────────────────
+
+model User {
+  id            String    @id @default(cuid())
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  role          String    @default("ADMIN") // ADMIN, USER
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+
+  @@map("users")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model Account {
+  id                    String    @id @default(cuid())
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("accounts")
+}
+
+model Verification {
+  id         String   @id @default(cuid())
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verifications")
+}
+
+// ──────────────────────────────────────────
+// Media (Pluggable Storage: Cloudinary / S3)
+// ──────────────────────────────────────────
+
+model Media {
+  id        String   @id @default(cuid())
+  provider  String   @default("cloudinary") // "cloudinary" | "s3"
+  key       String
+  url       String
+  width     Int?
+  height    Int?
+  mimeType  String   @default("image/jpeg")
+  size      Int      @default(0)
+  alt       String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  projectsCover  Project[]      @relation("ProjectCover")
+  postsCover     Post[]         @relation("PostCover")
+  projectImages  ProjectImage[]
+  resumeSettings SiteSettings[] @relation("ResumeMedia")
+
+  @@map("media")
+}
+
+// ──────────────────────────────────────────
+// Projects & Case Studies
+// ──────────────────────────────────────────
+
+model Project {
+  id             String         @id @default(cuid())
+  slug           String         @unique
+  title          String
+  summary        String
+  content        String?        @db.Text
+  category       String         // e.g. "Full Stack", "Frontend", "Backend", "Mobile"
+  techStack      String[]
+  coverMediaId   String?
+  coverMedia     Media?         @relation("ProjectCover", fields: [coverMediaId], references: [id], onDelete: SetNull)
+  liveUrl        String?
+  repoUrl        String?
+  metrics        String?        // e.g. "10k+ MAU, 99.9% uptime"
+  featured       Boolean        @default(false)
+  status         String         @default("PUBLISHED") // "DRAFT" | "PUBLISHED"
+  order          Int            @default(0)
+  seoTitle       String?
+  seoDescription String?
+  publishedAt    DateTime?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  images         ProjectImage[]
+
+  @@index([category])
+  @@index([status])
+  @@map("projects")
+}
+
+model ProjectImage {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  mediaId   String
+  media     Media    @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+  order     Int      @default(0)
+  caption   String?
+  createdAt DateTime @default(now())
+
+  @@index([projectId])
+  @@map("project_images")
+}
+
+// ──────────────────────────────────────────
+// Blog Posts & Tags
+// ──────────────────────────────────────────
+
+model Post {
+  id             String    @id @default(cuid())
+  slug           String    @unique
+  title          String
+  excerpt        String
+  contentJson    Json?
+  contentHtml    String    @db.Text
+  coverMediaId   String?
+  coverMedia     Media?    @relation("PostCover", fields: [coverMediaId], references: [id], onDelete: SetNull)
+  status         String    @default("PUBLISHED") // "DRAFT" | "PUBLISHED"
+  readingTime    String?
+  views          Int       @default(0)
+  likes          Int       @default(0)
+  seoTitle       String?
+  seoDescription String?
+  canonicalUrl   String?
+  publishedAt    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  tags           PostTag[]
+
+  @@index([status])
+  @@map("posts")
+}
+
+model Tag {
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  name      String    @unique
+  createdAt DateTime  @default(now())
+  posts     PostTag[]
+
+  @@map("tags")
+}
+
+model PostTag {
+  postId String
+  tagId  String
+  post   Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
+  tag    Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([postId, tagId])
+  @@index([postId])
+  @@index([tagId])
+  @@map("post_tags")
+}
+
+// ──────────────────────────────────────────
+// Homepage Editable Sections
+// ──────────────────────────────────────────
+
+model Service {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  description String
+  icon        String   // Lucide icon name, e.g. "Code", "Server", "Database"
+  features    String[]
+  order       Int      @default(0)
+  visible     Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("services")
+}
+
+model Skill {
+  id        String   @id @default(cuid())
+  category  String   // "Frontend", "Backend", "Databases & DevOps", "Tools & Methodologies"
+  name      String
+  level     Int?     // percentage 1-100
+  icon      String?
+  order     Int      @default(0)
+  visible   Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("skills")
+}
+
+model Experience {
+  id           String   @id @default(cuid())
+  role         String
+  company      String
+  location     String?
+  period       String   // e.g. "2023 - Present"
+  description  String
+  achievements String[]
+  skills       String[]
+  order        Int      @default(0)
+  visible      Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("experiences")
+}
+
+model Testimonial {
+  id         String   @id @default(cuid())
+  clientName String
+  clientRole String
+  company    String
+  content    String   @db.Text
+  avatarUrl  String?
+  rating     Int      @default(5)
+  order      Int      @default(0)
+  visible    Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("testimonials")
+}
+
+// ──────────────────────────────────────────
+// Inquiries (Contact Form Submissions)
+// ──────────────────────────────────────────
+
+model Inquiry {
+  id          String   @id @default(cuid())
+  name        String
+  email       String
+  projectType String?
+  budget      String?
+  message     String   @db.Text
+  status      String   @default("NEW") // "NEW" | "READ" | "REPLIED" | "ARCHIVED"
+  ipHash      String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([status])
+  @@map("inquiries")
+}
+
+// ──────────────────────────────────────────
+// Site Settings (Singleton) & Subscribers
+// ──────────────────────────────────────────
+
+model SiteSettings {
+  id                    String   @id @default("singleton")
+  heroTitle             String   @default("Building High-Performance Web Apps & Startup MVPs")
+  heroSubtitle          String   @default("Full-stack engineer specializing in Next.js, TypeScript, PostgreSQL, and scalable cloud architectures.")
+  availableForWork      Boolean  @default(true)
+  availabilityText      String   @default("Available for new projects")
+  email                 String   @default("tanwar.rahul95@gmail.com")
+  githubUrl             String?  @default("https://github.com/tanwar95")
+  linkedinUrl           String?  @default("https://linkedin.com/in/rahultanwar")
+  twitterUrl            String?
+  resumeMediaId         String?
+  resumeMedia           Media?   @relation("ResumeMedia", fields: [resumeMediaId], references: [id], onDelete: SetNull)
+  resumeDownloads       Int      @default(0)
+  defaultSeoTitle       String?  @default("Rahul Tanwar | Software Engineer & Freelance Developer")
+  defaultSeoDescription String?  @default("Portfolio of Rahul Tanwar — Software Engineer with production experience in Next.js, React, Node.js, and cloud architectures.")
+  updatedAt             DateTime @updatedAt
+
+  @@map("site_settings")
+}
+
+model Subscriber {
+  id         String   @id @default(cuid())
+  email      String   @unique
+  subscribed Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("subscribers")
+}

@@ -1,9 +1,18 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
+  cacheHandlers: {
+    remote: require.resolve("./lib/cache/redis-cache-handler.js"),
+  },
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "res.cloudinary.com" },
+      { protocol: "https", hostname: "*.amazonaws.com" },
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {
@@ -11,6 +20,9 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  experimental: {
+    cpus: 2,
   },
 };
 
