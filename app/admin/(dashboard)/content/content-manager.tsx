@@ -12,22 +12,8 @@ import {
   createTestimonialAction,
   deleteTestimonialAction,
 } from "@/lib/actions/admin";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { toast } from "sonner";
-import {
-  Briefcase,
-  Code2,
-  GraduationCap,
-  MessageSquareQuote,
-  Plus,
-  Trash2,
-  Loader2,
-} from "lucide-react";
+import { Loader2 } from "lucide-react";
 
 type Service = {
   id: string;
@@ -89,30 +75,31 @@ export function ContentManager({
   testimonials,
 }: ContentManagerProps) {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<"services" | "skills" | "experience" | "testimonials">("services");
+  const [activeTab, setActiveTab] = useState<
+    "services" | "skills" | "experience" | "testimonials"
+  >("services");
   const [loading, setLoading] = useState(false);
 
-  // Forms state
   const [serviceForm, setServiceForm] = useState({
     title: "",
     description: "",
-    icon: "Code",
-    features: "Feature 1, Feature 2",
+    icon: "2–4 Weeks",
+    features: "TypeScript, PostgreSQL",
   });
 
   const [skillForm, setSkillForm] = useState({
     name: "",
     category: "Frontend",
-    level: "90",
+    level: "92",
   });
 
   const [expForm, setExpForm] = useState({
     role: "",
     company: "",
     location: "Remote",
-    period: "2024 - Present",
+    period: "2025 — Present",
     description: "",
-    achievements: "Key achievement 1, Key achievement 2",
+    achievements: "",
     skills: "Next.js, TypeScript, PostgreSQL",
   });
 
@@ -124,7 +111,6 @@ export function ContentManager({
     rating: "5",
   });
 
-  // Services Handlers
   async function handleAddService(e: React.FormEvent) {
     e.preventDefault();
     if (!serviceForm.title || !serviceForm.description) {
@@ -137,10 +123,18 @@ export function ContentManager({
         title: serviceForm.title,
         description: serviceForm.description,
         icon: serviceForm.icon,
-        features: serviceForm.features.split(",").map((f) => f.trim()).filter(Boolean),
+        features: serviceForm.features
+          .split(",")
+          .map((f) => f.trim())
+          .filter(Boolean),
       });
-      toast.success("Service added successfully");
-      setServiceForm({ title: "", description: "", icon: "Code", features: "" });
+      toast.success("Service added & revalidated");
+      setServiceForm({
+        title: "",
+        description: "",
+        icon: "2–4 Weeks",
+        features: "",
+      });
       router.refresh();
     } catch {
       toast.error("Failed to add service");
@@ -153,14 +147,13 @@ export function ContentManager({
     if (!confirm("Delete this service?")) return;
     try {
       await deleteServiceAction(id);
-      toast.success("Service deleted");
+      toast.success("Removed & revalidated homepage");
       router.refresh();
     } catch {
       toast.error("Failed to delete service");
     }
   }
 
-  // Skills Handlers
   async function handleAddSkill(e: React.FormEvent) {
     e.preventDefault();
     if (!skillForm.name) {
@@ -172,9 +165,9 @@ export function ContentManager({
       await createSkillAction({
         name: skillForm.name,
         category: skillForm.category,
-        level: parseInt(skillForm.level, 10) || 80,
+        level: parseInt(skillForm.level, 10) || 90,
       });
-      toast.success("Skill added");
+      toast.success(`Added ${skillForm.name} to stack matrix`);
       setSkillForm({ ...skillForm, name: "" });
       router.refresh();
     } catch {
@@ -187,14 +180,13 @@ export function ContentManager({
   async function handleDeleteSkill(id: string) {
     try {
       await deleteSkillAction(id);
-      toast.success("Skill deleted");
+      toast.success("Removed & revalidated homepage");
       router.refresh();
     } catch {
       toast.error("Failed to delete skill");
     }
   }
 
-  // Experience Handlers
   async function handleAddExperience(e: React.FormEvent) {
     e.preventDefault();
     if (!expForm.role || !expForm.company || !expForm.description) {
@@ -209,15 +201,21 @@ export function ContentManager({
         location: expForm.location,
         period: expForm.period,
         description: expForm.description,
-        achievements: expForm.achievements.split(",").map((a) => a.trim()).filter(Boolean),
-        skills: expForm.skills.split(",").map((s) => s.trim()).filter(Boolean),
+        achievements: expForm.achievements
+          .split(",")
+          .map((a) => a.trim())
+          .filter(Boolean),
+        skills: expForm.skills
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean),
       });
-      toast.success("Experience added");
+      toast.success("Experience added & revalidated");
       setExpForm({
         role: "",
         company: "",
         location: "Remote",
-        period: "2024 - Present",
+        period: "2025 — Present",
         description: "",
         achievements: "",
         skills: "",
@@ -234,14 +232,13 @@ export function ContentManager({
     if (!confirm("Delete this experience?")) return;
     try {
       await deleteExperienceAction(id);
-      toast.success("Experience deleted");
+      toast.success("Removed & revalidated homepage");
       router.refresh();
     } catch {
       toast.error("Failed to delete experience");
     }
   }
 
-  // Testimonial Handlers
   async function handleAddTestimonial(e: React.FormEvent) {
     e.preventDefault();
     if (!testForm.clientName || !testForm.content) {
@@ -257,7 +254,7 @@ export function ContentManager({
         content: testForm.content,
         rating: parseInt(testForm.rating, 10) || 5,
       });
-      toast.success("Testimonial added");
+      toast.success("Testimonial added & revalidated");
       setTestForm({
         clientName: "",
         clientRole: "Founder & CTO",
@@ -277,375 +274,433 @@ export function ContentManager({
     if (!confirm("Delete this testimonial?")) return;
     try {
       await deleteTestimonialAction(id);
-      toast.success("Testimonial deleted");
+      toast.success("Removed & revalidated homepage");
       router.refresh();
     } catch {
       toast.error("Failed to delete testimonial");
     }
   }
 
+  const inputCls =
+    "w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-indigo-500";
+
   return (
-    <div className="space-y-6">
-      {/* Tab Navigation */}
-      <div className="flex border-b border-slate-200 space-x-1 sm:space-x-4 bg-white px-4 py-2 rounded-xl shadow-sm">
+    <div className="space-y-5">
+      {/* 4-Button Tab Bar */}
+      <div className="grid grid-cols-4 gap-1.5 p-1 rounded-xl bento-card max-w-xl">
         {[
-          { key: "services" as const, label: "Services", icon: Briefcase, count: services.length },
-          { key: "skills" as const, label: "Skills", icon: Code2, count: skills.length },
-          { key: "experience" as const, label: "Experience", icon: GraduationCap, count: experiences.length },
-          { key: "testimonials" as const, label: "Testimonials", icon: MessageSquareQuote, count: testimonials.length },
-        ].map((tab) => {
-          const Icon = tab.icon;
-          const isActive = activeTab === tab.key;
-          return (
-            <button
-              key={tab.key}
-              onClick={() => setActiveTab(tab.key)}
-              className={`flex items-center space-x-2 px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
-                isActive
-                  ? "bg-slate-900 text-white shadow-sm"
-                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+          { key: "services" as const, label: `Services (${services.length})` },
+          { key: "skills" as const, label: `Skills (${skills.length})` },
+          { key: "experience" as const, label: `Career (${experiences.length})` },
+          { key: "testimonials" as const, label: `Quotes (${testimonials.length})` },
+        ].map((t) => (
+          <button
+            key={t.key}
+            type="button"
+            onClick={() => setActiveTab(t.key)}
+            className={`py-2 px-2 rounded-lg text-[11px] font-semibold transition ${activeTab === t.key
+              ? "bg-indigo-600 text-white shadow-xs"
+              : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
               }`}
-            >
-              <Icon className="h-4 w-4" />
-              <span>{tab.label}</span>
-              <span className={`text-xs px-1.5 py-0.5 rounded-full ${isActive ? "bg-slate-800 text-slate-200" : "bg-slate-200 text-slate-700"}`}>
-                {tab.count}
-              </span>
-            </button>
-          );
-        })}
+          >
+            {t.label}
+          </button>
+        ))}
       </div>
 
-      {/* ──────────────── 1. SERVICES TAB ──────────────── */}
+      {/* 1. SERVICES */}
       {activeTab === "services" && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 space-y-4">
-            <h2 className="text-lg font-semibold text-slate-900">Current Services ({services.length})</h2>
-            <div className="space-y-3">
-              {services.map((s) => (
-                <div key={s.id} className="p-4 rounded-xl border border-slate-200 bg-white flex justify-between items-start">
-                  <div>
-                    <h3 className="font-semibold text-slate-900">{s.title}</h3>
-                    <p className="text-xs text-slate-500 mt-1">{s.description}</p>
-                    <div className="flex flex-wrap gap-1 mt-2">
-                      {s.features.map((f, i) => (
-                        <Badge key={i} variant="outline" className="text-[10px] bg-slate-50">
-                          {f}
-                        </Badge>
-                      ))}
-                    </div>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div className="lg:col-span-2 space-y-2.5">
+            {services.map((s, idx) => (
+              <div
+                key={s.id}
+                className="p-4 rounded-2xl bento-card flex items-start justify-between gap-3"
+              >
+                <div>
+                  <div className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-white">
+                    0{idx + 1} · {s.title}
                   </div>
-                  <Button
-                    variant="ghost"
-                    size="xs"
-                    onClick={() => handleDeleteService(s.id)}
-                    className="text-slate-400 hover:text-rose-600"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-base">Add New Service</CardTitle>
-                <CardDescription>Offer a new consulting or engineering service</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <form onSubmit={handleAddService} className="space-y-3">
-                  <div>
-                    <Label className="text-xs">Service Title</Label>
-                    <Input
-                      value={serviceForm.title}
-                      onChange={(e) => setServiceForm({ ...serviceForm, title: e.target.value })}
-                      placeholder="e.g. Next.js MVP Engineering"
-                      required
-                    />
+                  <div className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+                    {s.description}
                   </div>
-                  <div>
-                    <Label className="text-xs">Description</Label>
-                    <Textarea
-                      value={serviceForm.description}
-                      onChange={(e) => setServiceForm({ ...serviceForm, description: e.target.value })}
-                      placeholder="High-velocity development for early stage teams"
-                      rows={2}
-                      required
-                    />
-                  </div>
-                  <div>
-                    <Label className="text-xs">Features (comma separated)</Label>
-                    <Input
-                      value={serviceForm.features}
-                      onChange={(e) => setServiceForm({ ...serviceForm, features: e.target.value })}
-                      placeholder="Feature A, Feature B"
-                    />
-                  </div>
-                  <Button type="submit" disabled={loading} size="sm" className="w-full bg-blue-600 hover:bg-blue-700 text-white">
-                    {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4 mr-1" />}
-                    Add Service
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      )}
-
-      {/* ──────────────── 2. SKILLS TAB ──────────────── */}
-      {activeTab === "skills" && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 space-y-4">
-            <h2 className="text-lg font-semibold text-slate-900">Technical Skills ({skills.length})</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {skills.map((s) => (
-                <div key={s.id} className="p-3 rounded-lg border border-slate-200 bg-white flex items-center justify-between">
-                  <div>
-                    <div className="font-medium text-slate-800 text-sm">{s.name}</div>
-                    <div className="text-[11px] text-slate-400">{s.category}</div>
-                  </div>
-                  <Button
-                    variant="ghost"
-                    size="xs"
-                    onClick={() => handleDeleteSkill(s.id)}
-                    className="text-slate-400 hover:text-rose-600"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </Button>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-base">Add Technical Skill</CardTitle>
-                <CardDescription>Add a language, framework, or cloud tool</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <form onSubmit={handleAddSkill} className="space-y-3">
-                  <div>
-                    <Label className="text-xs">Skill Name</Label>
-                    <Input
-                      value={skillForm.name}
-                      onChange={(e) => setSkillForm({ ...skillForm, name: e.target.value })}
-                      placeholder="e.g. Next.js, Redis, Docker"
-                      required
-                    />
-                  </div>
-                  <div>
-                    <Label className="text-xs">Category</Label>
-                    <Input
-                      value={skillForm.category}
-                      onChange={(e) => setSkillForm({ ...skillForm, category: e.target.value })}
-                      placeholder="Frontend, Backend, DevOps, Tools"
-                      required
-                    />
-                  </div>
-                  <div>
-                    <Label className="text-xs">Proficiency Level (1-100)</Label>
-                    <Input
-                      type="number"
-                      min={1}
-                      max={100}
-                      value={skillForm.level}
-                      onChange={(e) => setSkillForm({ ...skillForm, level: e.target.value })}
-                    />
-                  </div>
-                  <Button type="submit" disabled={loading} size="sm" className="w-full bg-blue-600 hover:bg-blue-700 text-white">
-                    {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4 mr-1" />}
-                    Add Skill
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      )}
-
-      {/* ──────────────── 3. EXPERIENCE TAB ──────────────── */}
-      {activeTab === "experience" && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 space-y-4">
-            <h2 className="text-lg font-semibold text-slate-900">Career Timeline ({experiences.length})</h2>
-            <div className="space-y-3">
-              {experiences.map((exp) => (
-                <div key={exp.id} className="p-4 rounded-xl border border-slate-200 bg-white">
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <h3 className="font-semibold text-slate-900">{exp.role}</h3>
-                      <div className="text-xs text-blue-600 font-medium">{exp.company} • {exp.period}</div>
-                      <p className="text-xs text-slate-600 mt-2">{exp.description}</p>
-                    </div>
-                    <Button
-                      variant="ghost"
-                      size="xs"
-                      onClick={() => handleDeleteExperience(exp.id)}
-                      className="text-slate-400 hover:text-rose-600"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
-                  </div>
-                  <div className="flex flex-wrap gap-1 mt-3">
-                    {exp.skills.map((sk, i) => (
-                      <span key={i} className="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded">
-                        {sk}
+                  <div className="flex flex-wrap gap-1.5 mt-2.5">
+                    {s.features.map((f, i) => (
+                      <span
+                        key={i}
+                        className="px-2 py-0.5 rounded bg-zinc-100 dark:bg-white/[0.06] font-mono text-[10px] text-zinc-600 dark:text-zinc-300"
+                      >
+                        {f}
                       </span>
                     ))}
                   </div>
                 </div>
-              ))}
-            </div>
+                <button
+                  type="button"
+                  onClick={() => handleDeleteService(s.id)}
+                  className="text-xs text-rose-500 px-2 py-1 rounded-lg hover:bg-rose-500/10 transition"
+                >
+                  ✕
+                </button>
+              </div>
+            ))}
           </div>
 
-          <div>
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-base">Add Experience Entry</CardTitle>
-                <CardDescription>Add a previous job, contract, or position</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <form onSubmit={handleAddExperience} className="space-y-3">
-                  <div>
-                    <Label className="text-xs">Role Title</Label>
-                    <Input
-                      value={expForm.role}
-                      onChange={(e) => setExpForm({ ...expForm, role: e.target.value })}
-                      placeholder="e.g. Senior Full-Stack Engineer"
-                      required
-                    />
-                  </div>
-                  <div>
-                    <Label className="text-xs">Company / Client</Label>
-                    <Input
-                      value={expForm.company}
-                      onChange={(e) => setExpForm({ ...expForm, company: e.target.value })}
-                      placeholder="Company Name"
-                      required
-                    />
-                  </div>
-                  <div>
-                    <Label className="text-xs">Period</Label>
-                    <Input
-                      value={expForm.period}
-                      onChange={(e) => setExpForm({ ...expForm, period: e.target.value })}
-                      placeholder="e.g. 2023 - Present"
-                      required
-                    />
-                  </div>
-                  <div>
-                    <Label className="text-xs">Description</Label>
-                    <Textarea
-                      value={expForm.description}
-                      onChange={(e) => setExpForm({ ...expForm, description: e.target.value })}
-                      placeholder="Key responsibilities and achievements..."
-                      rows={2}
-                      required
-                    />
-                  </div>
-                  <div>
-                    <Label className="text-xs">Skills (comma separated)</Label>
-                    <Input
-                      value={expForm.skills}
-                      onChange={(e) => setExpForm({ ...expForm, skills: e.target.value })}
-                      placeholder="Next.js, TypeScript, PostgreSQL"
-                    />
-                  </div>
-                  <Button type="submit" disabled={loading} size="sm" className="w-full bg-blue-600 hover:bg-blue-700 text-white">
-                    {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4 mr-1" />}
-                    Add Experience
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
+          <div className="p-4 sm:p-5 rounded-2xl bento-card h-fit space-y-3">
+            <h2 className="font-display text-sm font-bold text-zinc-900 dark:text-white">
+              Add Capability
+            </h2>
+            <form onSubmit={handleAddService} className="space-y-3">
+              <div>
+                <label className="block text-[11px] font-medium mb-1">
+                  Title
+                </label>
+                <input
+                  value={serviceForm.title}
+                  onChange={(e) =>
+                    setServiceForm({ ...serviceForm, title: e.target.value })
+                  }
+                  placeholder="e.g. Next.js MVP Engineering"
+                  required
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-medium mb-1">
+                  Sprint Timeline
+                </label>
+                <input
+                  value={serviceForm.icon}
+                  onChange={(e) =>
+                    setServiceForm({ ...serviceForm, icon: e.target.value })
+                  }
+                  placeholder="2–4 Weeks"
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-medium mb-1">
+                  Description
+                </label>
+                <textarea
+                  value={serviceForm.description}
+                  onChange={(e) =>
+                    setServiceForm({
+                      ...serviceForm,
+                      description: e.target.value,
+                    })
+                  }
+                  rows={2}
+                  required
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-medium mb-1">
+                  Badges (comma separated)
+                </label>
+                <input
+                  value={serviceForm.features}
+                  onChange={(e) =>
+                    setServiceForm({ ...serviceForm, features: e.target.value })
+                  }
+                  className={inputCls}
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5"
+              >
+                {loading && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                <span>+ Add Service</span>
+              </button>
+            </form>
           </div>
         </div>
       )}
 
-      {/* ──────────────── 4. TESTIMONIALS TAB ──────────────── */}
-      {activeTab === "testimonials" && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 space-y-4">
-            <h2 className="text-lg font-semibold text-slate-900">Client Recommendations ({testimonials.length})</h2>
-            <div className="space-y-3">
-              {testimonials.map((t) => (
-                <div key={t.id} className="p-4 rounded-xl border border-slate-200 bg-white flex justify-between items-start">
-                  <div>
-                    <p className="text-xs text-slate-700 italic">&quot;{t.content}&quot;</p>
-                    <div className="mt-2">
-                      <div className="text-sm font-semibold text-slate-900">{t.clientName}</div>
-                      <div className="text-xs text-slate-400">{t.clientRole} at {t.company}</div>
-                    </div>
-                  </div>
-                  <Button
-                    variant="ghost"
-                    size="xs"
-                    onClick={() => handleDeleteTestimonial(t.id)}
-                    className="text-slate-400 hover:text-rose-600"
+      {/* 2. SKILLS */}
+      {activeTab === "skills" && (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div className="lg:col-span-2 p-4 sm:p-5 rounded-2xl bento-card h-fit">
+            <div className="flex flex-wrap gap-2">
+              {skills.map((sk) => (
+                <span
+                  key={sk.id}
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-white/[0.07] text-xs font-medium text-zinc-900 dark:text-zinc-100"
+                >
+                  <span>{sk.name}</span>
+                  <span className="font-mono text-[10px] text-indigo-500 dark:text-indigo-400">
+                    {sk.level || 90}%
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteSkill(sk.id)}
+                    className="text-zinc-400 hover:text-rose-500"
                   >
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
-                </div>
+                    ×
+                  </button>
+                </span>
               ))}
             </div>
           </div>
 
-          <div>
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-base">Add Client Testimonial</CardTitle>
-                <CardDescription>Social proof from clients or tech leaders</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <form onSubmit={handleAddTestimonial} className="space-y-3">
-                  <div>
-                    <Label className="text-xs">Client Name</Label>
-                    <Input
-                      value={testForm.clientName}
-                      onChange={(e) => setTestForm({ ...testForm, clientName: e.target.value })}
-                      placeholder="e.g. Alex Rivera"
-                      required
-                    />
+          <div className="p-4 sm:p-5 rounded-2xl bento-card h-fit space-y-3">
+            <h2 className="font-display text-sm font-bold text-zinc-900 dark:text-white">
+              Add Technical Skill
+            </h2>
+            <form onSubmit={handleAddSkill} className="space-y-3">
+              <div>
+                <label className="block text-[11px] font-medium mb-1">
+                  Skill Name
+                </label>
+                <input
+                  value={skillForm.name}
+                  onChange={(e) =>
+                    setSkillForm({ ...skillForm, name: e.target.value })
+                  }
+                  placeholder="e.g. Kubernetes"
+                  required
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-medium mb-1">
+                  Category
+                </label>
+                <input
+                  value={skillForm.category}
+                  onChange={(e) =>
+                    setSkillForm({ ...skillForm, category: e.target.value })
+                  }
+                  placeholder="Frontend, Backend & APIs, Cloud & DevOps"
+                  required
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-medium mb-1">
+                  Proficiency (1–100)
+                </label>
+                <input
+                  type="number"
+                  min={1}
+                  max={100}
+                  value={skillForm.level}
+                  onChange={(e) =>
+                    setSkillForm({ ...skillForm, level: e.target.value })
+                  }
+                  className={inputCls}
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5"
+              >
+                {loading && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                <span>+ Add Skill</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* 3. EXPERIENCE */}
+      {activeTab === "experience" && (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div className="lg:col-span-2 space-y-2.5">
+            {experiences.map((e) => (
+              <div
+                key={e.id}
+                className="p-4 rounded-2xl bento-card flex items-start justify-between gap-3"
+              >
+                <div>
+                  <div className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-white">
+                    {e.role}
                   </div>
-                  <div>
-                    <Label className="text-xs">Role & Company</Label>
-                    <div className="grid grid-cols-2 gap-2">
-                      <Input
-                        value={testForm.clientRole}
-                        onChange={(e) => setTestForm({ ...testForm, clientRole: e.target.value })}
-                        placeholder="Founder & CTO"
-                      />
-                      <Input
-                        value={testForm.company}
-                        onChange={(e) => setTestForm({ ...testForm, company: e.target.value })}
-                        placeholder="Company"
-                      />
-                    </div>
+                  <div className="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 mt-0.5">
+                    {e.company} · {e.period}
                   </div>
-                  <div>
-                    <Label className="text-xs">Quote / Content</Label>
-                    <Textarea
-                      value={testForm.content}
-                      onChange={(e) => setTestForm({ ...testForm, content: e.target.value })}
-                      placeholder="Rahul is one of the sharpest engineers..."
-                      rows={3}
-                      required
-                    />
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1.5">
+                    {e.description}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleDeleteExperience(e.id)}
+                  className="text-xs text-rose-500 px-2 py-1 rounded-lg hover:bg-rose-500/10 transition"
+                >
+                  ✕
+                </button>
+              </div>
+            ))}
+          </div>
+
+          <div className="p-4 sm:p-5 rounded-2xl bento-card h-fit space-y-3">
+            <h2 className="font-display text-sm font-bold text-zinc-900 dark:text-white">
+              Add Experience Entry
+            </h2>
+            <form onSubmit={handleAddExperience} className="space-y-3">
+              <div>
+                <label className="block text-[11px] font-medium mb-1">
+                  Role Title
+                </label>
+                <input
+                  value={expForm.role}
+                  onChange={(e) =>
+                    setExpForm({ ...expForm, role: e.target.value })
+                  }
+                  placeholder="Staff Full-Stack Engineer"
+                  required
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-medium mb-1">
+                  Company
+                </label>
+                <input
+                  value={expForm.company}
+                  onChange={(e) =>
+                    setExpForm({ ...expForm, company: e.target.value })
+                  }
+                  required
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-medium mb-1">
+                  Period
+                </label>
+                <input
+                  value={expForm.period}
+                  onChange={(e) =>
+                    setExpForm({ ...expForm, period: e.target.value })
+                  }
+                  required
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-medium mb-1">
+                  Description
+                </label>
+                <textarea
+                  value={expForm.description}
+                  onChange={(e) =>
+                    setExpForm({ ...expForm, description: e.target.value })
+                  }
+                  rows={2}
+                  required
+                  className={inputCls}
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5"
+              >
+                {loading && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                <span>+ Add Career Entry</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* 4. TESTIMONIALS */}
+      {activeTab === "testimonials" && (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div className="lg:col-span-2 space-y-2.5">
+            {testimonials.map((t) => (
+              <div
+                key={t.id}
+                className="p-4 rounded-2xl bento-card flex items-start justify-between gap-3"
+              >
+                <div>
+                  <div className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-white">
+                    {t.clientName} · {t.company}
                   </div>
-                  <Button type="submit" disabled={loading} size="sm" className="w-full bg-blue-600 hover:bg-blue-700 text-white">
-                    {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4 mr-1" />}
-                    Add Testimonial
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
+                  <div className="text-xs text-zinc-500 dark:text-zinc-400 italic mt-1">
+                    &ldquo;{t.content}&rdquo;
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleDeleteTestimonial(t.id)}
+                  className="text-xs text-rose-500 px-2 py-1 rounded-lg hover:bg-rose-500/10 transition"
+                >
+                  ✕
+                </button>
+              </div>
+            ))}
+          </div>
+
+          <div className="p-4 sm:p-5 rounded-2xl bento-card h-fit space-y-3">
+            <h2 className="font-display text-sm font-bold text-zinc-900 dark:text-white">
+              Add Endorsement
+            </h2>
+            <form onSubmit={handleAddTestimonial} className="space-y-3">
+              <div>
+                <label className="block text-[11px] font-medium mb-1">
+                  Client Name
+                </label>
+                <input
+                  value={testForm.clientName}
+                  onChange={(e) =>
+                    setTestForm({ ...testForm, clientName: e.target.value })
+                  }
+                  required
+                  className={inputCls}
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <input
+                  value={testForm.clientRole}
+                  onChange={(e) =>
+                    setTestForm({ ...testForm, clientRole: e.target.value })
+                  }
+                  placeholder="Role"
+                  className={inputCls}
+                />
+                <input
+                  value={testForm.company}
+                  onChange={(e) =>
+                    setTestForm({ ...testForm, company: e.target.value })
+                  }
+                  placeholder="Company"
+                  required
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-medium mb-1">
+                  Quote
+                </label>
+                <textarea
+                  value={testForm.content}
+                  onChange={(e) =>
+                    setTestForm({ ...testForm, content: e.target.value })
+                  }
+                  rows={3}
+                  required
+                  className={inputCls}
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5"
+              >
+                {loading && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                <span>+ Add Quote</span>
+              </button>
+            </form>
           </div>
         </div>
       )}
     </div>
   );
 }
-

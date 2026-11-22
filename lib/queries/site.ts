@@ -110,15 +110,37 @@ export async function getHomepageData() {
   }
 }
 
+function normalizeProjectCategoryFilter(category?: string): string[] | undefined {
+  if (!category || category === "all" || category === "All Projects") {
+    return undefined;
+  }
+  const key = category.toLowerCase();
+  if (key === "fullstack" || key === "full-stack" || key === "full stack") {
+    return ["Full-Stack", "Full Stack", "fullstack"];
+  }
+  if (key === "backend" || key === "backend & api") {
+    return ["Backend & API", "backend", "API & Tools"];
+  }
+  if (key === "ai" || key === "ai & ml") {
+    return ["AI & ML", "ai"];
+  }
+  if (key === "frontend") {
+    return ["Frontend", "frontend"];
+  }
+  return [category];
+}
+
 export async function getProjects(category?: string) {
   "use cache";
   applyCache(["projects"], "hours");
+
+  const categoryMatches = normalizeProjectCategoryFilter(category);
 
   try {
     return await prisma.project.findMany({
       where: {
         status: "PUBLISHED",
-        ...(category && category !== "all" ? { category } : {}),
+        ...(categoryMatches ? { category: { in: categoryMatches } } : {}),
       },
       orderBy: [{ featured: "desc" }, { order: "asc" }],
       include: {
@@ -254,5 +276,18 @@ export async function getAllTags() {
   } catch (err) {
     console.warn("[getAllTags] DB unavailable during build:", (err as Error).message);
     return [];
+  }
+}
+
+export async function getUnreadInquiriesCount() {
+  "use cache";
+  applyCache(["inquiries"], "hours");
+
+  try {
+    return await prisma.inquiry.count({
+      where: { status: "NEW" },
+    });
+  } catch {
+    return 0;
   }
 }

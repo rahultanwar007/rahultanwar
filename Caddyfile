@@ -1,37 +1,37 @@
 {
-    email {$ACME_EMAIL:tanwar.rahul95@gmail.com}
-    admin off
+	email {$ACME_EMAIL:tanwar.rahul95@gmail.com}
+	admin off
 }
 
-{$DOMAIN_NAME:localhost} {
-    encode zstd gzip
-
-    # Security Headers
-    header {
-        Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
-        X-Content-Type-Options "nosniff"
-        X-Frame-Options "SAMEORIGIN"
-        Referrer-Policy "strict-origin-when-cross-origin"
-        Permissions-Policy "camera=(), microphone=(), geolocation=()"
-        -Server
-    }
-
-    # Cache immutable Next.js static bundles
-    @static {
-        path /_next/static/*
-        path /favicon.ico
-        path /robots.txt
-        path /sitemap.xml
-        path /feed.xml
-    }
-    header @static Cache-Control "public, max-age=31536000, immutable"
-
-    # Reverse proxy to the standalone Next.js container
-    reverse_proxy app:3000 {
-        header_up Host {host}
-        header_up X-Real-IP {remote_host}
-        header_up X-Forwarded-For {remote_host}
-        header_up X-Forwarded-Proto {scheme}
-    }
+www.{$DOMAIN_NAME:tnwr.in} {
+	redir https://{$DOMAIN_NAME:tnwr.in}{uri} permanent
 }
 
+{$DOMAIN_NAME:tnwr.in} {
+	encode zstd gzip
+
+	# Security Headers
+	header {
+		Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# Cache immutable Next.js static bundles
+	@static {
+		path /_next/static/*
+		path /favicon.ico
+		path /robots.txt
+		path /sitemap.xml
+		path /feed.xml
+	}
+	header @static Cache-Control "public, max-age=31536000, immutable"
+
+	# Reverse proxy to the Next.js container
+	reverse_proxy app:3000 {
+		header_up X-Real-IP {remote_host}
+	}
+}

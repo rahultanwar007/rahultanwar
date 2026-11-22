@@ -7,7 +7,13 @@ export const auth = betterAuth({
   baseURL:
     env.BETTER_AUTH_URL ||
     process.env.BETTER_AUTH_URL ||
-    "http://localhost:3000",
+    "https://tnwr.in",
+  trustedOrigins: [
+    "https://tnwr.in",
+    "https://www.tnwr.in",
+    "http://localhost:3001",
+    ...(process.env.BETTER_AUTH_URL ? [process.env.BETTER_AUTH_URL] : []),
+  ],
   secret:
     env.BETTER_AUTH_SECRET ||
     process.env.BETTER_AUTH_SECRET ||

@@ -92,10 +92,11 @@ export async function updateProjectAction(id: string, data: Partial<ProjectInput
     data: {
       ...data,
       slug,
-      liveUrl: data.liveUrl || null,
-      repoUrl: data.repoUrl || null,
-      metrics: data.metrics || null,
-      coverMediaId: data.coverMediaId || null,
+      liveUrl: data.liveUrl !== undefined ? data.liveUrl || null : undefined,
+      repoUrl: data.repoUrl !== undefined ? data.repoUrl || null : undefined,
+      metrics: data.metrics !== undefined ? data.metrics || null : undefined,
+      coverMediaId:
+        data.coverMediaId !== undefined ? data.coverMediaId || null : undefined,
     },
   });
 
@@ -312,6 +313,7 @@ export async function updateInquiryStatusAction(
     data: { status },
   });
 
+  safeRevalidateTag("inquiries");
   return { success: true, inquiry };
 }
 
@@ -319,6 +321,7 @@ export async function deleteInquiryAction(id: string) {
   await requireAdmin();
 
   await prisma.inquiry.delete({ where: { id } });
+  safeRevalidateTag("inquiries");
   return { success: true };
 }
 

@@ -1,22 +1,16 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/dal";
+import { prisma } from "@/lib/prisma";
 import { AdminSignOutButton } from "../sign-out-button";
-import { Badge } from "@/components/ui/badge";
 import {
-  LayoutDashboard,
-  FolderGit2,
-  FileText,
-  Image as ImageIcon,
-  Mail,
-  Settings,
-  Layers,
-  Users,
-  ExternalLink,
-} from "lucide-react";
+  AdminNavPills,
+  AdminBottomDock,
+} from "@/components/admin/admin-nav-pills";
+import { StudioControlBar } from "@/components/site/studio-control-bar";
 
 export const metadata = {
-  title: "Admin Dashboard | Rahul Tanwar",
+  title: "Headless CMS | Rahul Tanwar",
   robots: {
     index: false,
     follow: false,
@@ -31,8 +25,8 @@ export default function AdminDashboardLayout({
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-slate-300 border-t-slate-900" />
+        <div className="min-h-screen flex items-center justify-center">
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-white/20 border-t-indigo-500" />
         </div>
       }
     >
@@ -42,87 +36,77 @@ export default function AdminDashboardLayout({
 }
 
 async function AdminShell({ children }: { children: React.ReactNode }) {
-  const admin = await requireAdmin();
-
-  const navItems = [
-    { label: "Overview", href: "/admin", icon: LayoutDashboard },
-    { label: "Projects", href: "/admin/projects", icon: FolderGit2 },
-    { label: "Blog Posts", href: "/admin/posts", icon: FileText },
-    { label: "Content", href: "/admin/content", icon: Layers },
-    { label: "Media Library", href: "/admin/media", icon: ImageIcon },
-    { label: "Inquiries", href: "/admin/inquiries", icon: Mail },
-    { label: "Subscribers", href: "/admin/subscribers", icon: Users },
-    { label: "Site Settings", href: "/admin/settings", icon: Settings },
-  ];
+  const [admin, unreadCount] = await Promise.all([
+    requireAdmin(),
+    prisma.inquiry.count({ where: { status: "NEW" } }),
+  ]);
 
   return (
-    <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row">
-      {/* Sidebar Navigation */}
-      <aside className="w-full md:w-64 bg-slate-900 text-slate-300 flex flex-col justify-between shrink-0">
-        <div>
-          {/* Brand */}
-          <div className="h-16 flex items-center px-6 border-b border-slate-800 justify-between">
-            <Link href="/admin" className="flex items-center space-x-2">
-              <div className="h-7 w-7 rounded-lg bg-blue-600 text-white font-bold text-xs flex items-center justify-center">
-                RT
-              </div>
-              <span className="font-bold text-white text-sm">Portfolio CMS</span>
-            </Link>
-            <Badge variant="outline" className="text-[10px] bg-slate-800 text-slate-300 border-slate-700">
-              {admin.role}
-            </Badge>
-          </div>
+    <div className="min-h-screen flex flex-col w-full text-zinc-900 dark:text-zinc-100">
+      {/* Sticky Full-Width Studio Control Bar */}
+      <StudioControlBar mode="admin" hasUnread={unreadCount > 0} />
 
-          {/* Nav Items */}
-          <nav className="p-4 space-y-1">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              return (
+      {/* Responsive Admin Shell: Top Bar (< md) -> Persistent 240px Sidebar (>= md) */}
+      <div className="flex-1 flex flex-col md:flex-row max-w-7xl w-full mx-auto">
+        <aside className="sticky top-[51px] md:static z-30 shrink-0 w-full md:w-60 bg-zinc-950 text-white md:bg-white/60 md:dark:bg-obsidian-900/60 md:text-zinc-900 md:dark:text-zinc-100 backdrop-blur-xl border-b border-white/10 md:border-b-0 md:border-r md:border-zinc-200/80 md:dark:border-white/[0.08] px-4 pt-2.5 pb-2.5 md:p-4 flex flex-col justify-between">
+          <div>
+            {/* Brand Header + Mobile Inline Actions */}
+            <div className="flex items-center justify-between gap-2 mb-2.5 md:mb-4 md:px-2 md:py-2">
+              <div className="flex items-center gap-2 md:gap-2.5 min-w-0">
+                <span className="md:hidden px-1.5 py-0.5 rounded bg-indigo-500/20 border border-indigo-500/30 font-mono text-[10px] font-semibold text-indigo-300 shrink-0">
+                  HEADLESS CMS
+                </span>
+                <div className="hidden md:block w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 p-[1px] shrink-0">
+                  <div className="w-full h-full rounded-[11px] bg-zinc-950 text-white font-mono text-[11px] font-bold flex items-center justify-center">
+                    CMS
+                  </div>
+                </div>
+                <div className="min-w-0">
+                  <div className="font-display text-xs font-bold tracking-tight truncate">
+                    Studio Control
+                  </div>
+                  <div
+                    className="hidden md:block font-mono text-[10px] text-emerald-500 truncate"
+                    title={admin.email}
+                  >
+                    ● requireAdmin()
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex md:hidden items-center gap-1.5 shrink-0">
                 <Link
-                  key={item.href}
-                  href={item.href}
-                  className="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800 hover:text-white transition-colors"
+                  href="/"
+                  className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-[11px] font-medium text-zinc-200 transition"
                 >
-                  <Icon className="h-4 w-4 text-slate-400" />
-                  <span>{item.label}</span>
+                  Live Site ↗
                 </Link>
-              );
-            })}
-          </nav>
-        </div>
-
-        {/* Sidebar Footer */}
-        <div className="p-4 border-t border-slate-800 space-y-3">
-          <Link
-            href="/"
-            target="_blank"
-            className="flex items-center space-x-2 px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
-          >
-            <ExternalLink className="h-3.5 w-3.5" />
-            <span>View Public Site</span>
-          </Link>
-
-          <div className="pt-2 border-t border-slate-800/60 flex items-center justify-between">
-            <div className="truncate pr-2">
-              <div className="text-xs font-semibold text-white truncate">
-                {admin.name}
-              </div>
-              <div className="text-[10px] text-slate-400 truncate">
-                {admin.email}
+                <AdminSignOutButton />
               </div>
             </div>
-            <AdminSignOutButton />
-          </div>
-        </div>
-      </aside>
 
-      {/* Main Content Area */}
-      <main className="flex-1 flex flex-col min-w-0 overflow-y-auto">
-        <div className="p-6 md:p-10 max-w-6xl mx-auto w-full space-y-8">
+            <AdminNavPills unreadCount={unreadCount} />
+          </div>
+
+          <div className="hidden md:block space-y-2 pt-4 border-t border-zinc-200/80 dark:border-white/[0.08]">
+            <Link
+              href="/"
+              className="w-full py-2 px-3 rounded-xl bento-card bento-card-interactive text-xs font-medium flex items-center justify-between text-zinc-800 dark:text-zinc-200"
+            >
+              <span>View Public Site</span>
+              <span>↗</span>
+            </Link>
+            <AdminSignOutButton showLabel />
+          </div>
+        </aside>
+
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 pb-24 md:pb-8 overflow-y-auto fade-slide">
           {children}
-        </div>
-      </main>
+        </main>
+      </div>
+
+      {/* Mobile Floating Dock */}
+      <AdminBottomDock />
     </div>
   );
 }
-

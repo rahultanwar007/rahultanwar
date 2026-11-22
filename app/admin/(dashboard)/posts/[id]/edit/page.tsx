@@ -28,10 +28,13 @@ export default async function EditPostPage({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+        <div className="font-mono text-[10.5px] text-emerald-500">
+          TIPTAP WYSIWYG
+        </div>
+        <h1 className="font-display text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-white mt-0.5">
           Edit Article: {post.title}
         </h1>
-        <p className="text-sm text-slate-500 mt-1">
+        <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
           Update article content, tags, and search metadata.
         </p>
       </div>
@@ -52,4 +55,3 @@ export default async function EditPostPage({
     </div>
   );
 }
-

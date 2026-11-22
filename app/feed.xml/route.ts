@@ -1,19 +1,30 @@
 import { prisma } from "@/lib/prisma";
 
 export async function GET() {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://rahultanwar.dev";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tnwr.in";
 
-  const posts = await prisma.post.findMany({
-    where: { status: "PUBLISHED" },
-    orderBy: { publishedAt: "desc" },
-    take: 20,
-    select: {
-      title: true,
-      slug: true,
-      excerpt: true,
-      publishedAt: true,
-    },
-  });
+  let posts: {
+    title: string;
+    slug: string;
+    excerpt: string;
+    publishedAt: Date | null;
+  }[] = [];
+
+  try {
+    posts = await prisma.post.findMany({
+      where: { status: "PUBLISHED" },
+      orderBy: { publishedAt: "desc" },
+      take: 20,
+      select: {
+        title: true,
+        slug: true,
+        excerpt: true,
+        publishedAt: true,
+      },
+    });
+  } catch (err) {
+    console.warn("[feed.xml] DB unavailable during build:", (err as Error).message);
+  }
 
   const rssItemsXml = posts
     .map((post) => {

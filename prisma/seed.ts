@@ -18,6 +18,22 @@ const prisma = new PrismaClient({ adapter });
 async function main() {
   console.log("🌱 Starting database seed...");
 
+  // 0. Clean up prior sample/seeded data so re-seeding leaves zero stale records
+  await prisma.projectImage.deleteMany({});
+  await prisma.project.deleteMany({});
+  await prisma.postTag.deleteMany({});
+  await prisma.post.deleteMany({});
+  await prisma.tag.deleteMany({});
+  await prisma.service.deleteMany({});
+  await prisma.skill.deleteMany({});
+  await prisma.experience.deleteMany({});
+  await prisma.testimonial.deleteMany({});
+  await prisma.inquiry.deleteMany({});
+  await prisma.subscriber.deleteMany({});
+  await prisma.siteSettings.updateMany({ data: { resumeMediaId: null } });
+  await prisma.media.deleteMany({});
+  console.log("🧹 Cleared previous portfolio records");
+
   // 1. Admin User & Better Auth Credential Account
   const adminEmail = process.env.ADMIN_EMAIL || "tanwar.rahul95@gmail.com";
   const adminPassword = process.env.ADMIN_PASSWORD || "AdminPassword123!";
@@ -65,31 +81,39 @@ async function main() {
   await prisma.siteSettings.upsert({
     where: { id: "singleton" },
     update: {
-      heroTitle: "Building High-Performance Web Apps & Startup MVPs",
+      heroTitle:
+        "Full-Stack Software Engineer building scalable web platforms & AI workflows.",
       heroSubtitle:
-        "Full-stack engineer specializing in Next.js, TypeScript, PostgreSQL, and scalable cloud architectures.",
+        "Experienced in PHP, Laravel, React, Next.js, PostgreSQL, Redis, ClickHouse, and Docker — architecting enterprise career platforms, ATS & AI interview pipelines, and high-performance data systems.",
       availableForWork: true,
-      availabilityText: "Available for new projects",
+      availabilityText: "Available for Full-Stack & Backend Engineering",
       email: "tanwar.rahul95@gmail.com",
-      githubUrl: "https://github.com/rahultanwar",
+      githubUrl: "https://github.com/rahultanwar007",
       linkedinUrl: "https://linkedin.com/in/rahultanwar",
-      defaultSeoTitle: "Rahul Tanwar | Software Engineer & Freelance Developer",
+      resumeMediaId: null,
+      resumeDownloads: 0,
+      defaultSeoTitle:
+        "Rahul Tanwar — Full-Stack Software Engineer (Laravel, React, Next.js)",
       defaultSeoDescription:
-        "Portfolio of Rahul Tanwar — Software Engineer with production experience in Next.js, React, Node.js, and cloud architectures.",
+        "Portfolio of Rahul Tanwar — Full-Stack Software Engineer specializing in Laravel, React, Next.js, PostgreSQL, Redis, ClickHouse, and Docker.",
     },
     create: {
       id: "singleton",
-      heroTitle: "Building High-Performance Web Apps & Startup MVPs",
+      heroTitle:
+        "Full-Stack Software Engineer building scalable web platforms & AI workflows.",
       heroSubtitle:
-        "Full-stack engineer specializing in Next.js, TypeScript, PostgreSQL, and scalable cloud architectures.",
+        "Experienced in PHP, Laravel, React, Next.js, PostgreSQL, Redis, ClickHouse, and Docker — architecting enterprise career platforms, ATS & AI interview pipelines, and high-performance data systems.",
       availableForWork: true,
-      availabilityText: "Available for new projects",
+      availabilityText: "Available for Full-Stack & Backend Engineering",
       email: "tanwar.rahul95@gmail.com",
-      githubUrl: "https://github.com/rahultanwar",
+      githubUrl: "https://github.com/rahultanwar007",
       linkedinUrl: "https://linkedin.com/in/rahultanwar",
-      defaultSeoTitle: "Rahul Tanwar | Software Engineer & Freelance Developer",
+      resumeMediaId: null,
+      resumeDownloads: 0,
+      defaultSeoTitle:
+        "Rahul Tanwar — Full-Stack Software Engineer (Laravel, React, Next.js)",
       defaultSeoDescription:
-        "Portfolio of Rahul Tanwar — Software Engineer with production experience in Next.js, React, Node.js, and cloud architectures.",
+        "Portfolio of Rahul Tanwar — Full-Stack Software Engineer specializing in Laravel, React, Next.js, PostgreSQL, Redis, ClickHouse, and Docker.",
     },
   });
   console.log("✅ Site settings seeded");
@@ -97,60 +121,31 @@ async function main() {
   // 3. Services
   const services = [
     {
-      slug: "custom-full-stack-web-apps",
-      title: "Custom Full-Stack Web Apps",
+      slug: "full-stack-web-platforms",
+      title: "Full-Stack Web Applications",
       description:
-        "Building scalable, secure web applications from the ground up using Next.js, React, Node.js, and modern databases tailored to your business needs.",
-      icon: "Code2",
-      features: [
-        "End-to-end architecture design",
-        "Robust database schemas & migrations",
-        "Authentication & role authorization",
-        "Clean, maintainable TypeScript code",
-      ],
+        "End-to-end web platforms built with Laravel, React, Inertia.js, and Next.js with role-based access control and clean responsive UI.",
+      icon: "3–6 Weeks",
+      features: ["Laravel / Next.js", "React & TypeScript", "PostgreSQL"],
       order: 1,
     },
     {
-      slug: "startup-mvp",
-      title: "Startup MVP in 2–4 Weeks",
+      slug: "backend-apis-integrations",
+      title: "Backend Architecture & Integrations",
       description:
-        "Fast-turnaround development to get your product in front of real users quickly without sacrificing clean architecture or maintainability.",
-      icon: "Zap",
-      features: [
-        "Rapid prototyping & sprint execution",
-        "Core feature focus & scope pruning",
-        "Stripe payment & billing integration",
-        "Immediate Vercel or VPS deployment",
-      ],
+        "REST APIs, queued background jobs, webhook workflows, and third-party integrations including Moodle LMS, Razorpay, Microsoft Graph, and Google Calendar.",
+      icon: "2–4 Weeks",
+      features: ["Laravel Octane", "REST APIs & Webhooks", "Queue Processing"],
       order: 2,
     },
     {
-      slug: "frontend-ui-ux-development",
-      title: "Frontend UI/UX Development",
+      slug: "data-pipelines-ai-workflows",
+      title: "Analytics Pipelines & AI Workflows",
       description:
-        "Translating Figma or wireframe designs into pixel-perfect, accessible, mobile-first, and ultra-fast web pages using modern Tailwind CSS.",
-      icon: "Laptop",
-      features: [
-        "Pixel-perfect Figma to React/Next.js",
-        "Mobile-responsive & touch-friendly",
-        "Accessible (WCAG compliant) components",
-        "95+ Lighthouse performance scores",
-      ],
+        "High-throughput Redis-to-ClickHouse activity pipelines, ATS resume analyzers, and queued AI mock interview systems with Ollama & cloud fallback.",
+      icon: "2–5 Weeks",
+      features: ["Redis & ClickHouse", "AI / LLM Workflows", "Docker Compose"],
       order: 3,
-    },
-    {
-      slug: "api-development-integrations",
-      title: "API Development & Integrations",
-      description:
-        "Robust REST APIs, secure user authentication, payment processing (Stripe/PayPal), and seamless third-party service connections.",
-      icon: "Server",
-      features: [
-        "RESTful API design with OpenAPI spec",
-        "Webhook ingestion & error resilience",
-        "Third-party SDK & AI model integration",
-        "Rate limiting & Redis caching layer",
-      ],
-      order: 4,
     },
   ];
 
@@ -165,118 +160,168 @@ async function main() {
 
   // 4. Skills
   const skillsData = [
-    // Frontend Engineering
-    { category: "Frontend Engineering", name: "React.js", level: 90, order: 1 },
-    { category: "Frontend Engineering", name: "Next.js (App Router)", level: 92, order: 2 },
-    { category: "Frontend Engineering", name: "TypeScript", level: 88, order: 3 },
-    { category: "Frontend Engineering", name: "JavaScript (ES6+)", level: 90, order: 4 },
-    { category: "Frontend Engineering", name: "Tailwind CSS", level: 95, order: 5 },
-    { category: "Frontend Engineering", name: "HTML5 / Semantic Web", level: 95, order: 6 },
-    { category: "Frontend Engineering", name: "CSS Modules / Responsive UI", level: 90, order: 7 },
-    { category: "Frontend Engineering", name: "State Management (Redux/Zustand)", level: 85, order: 8 },
-
-    // Backend & APIs
-    { category: "Backend & APIs", name: "Node.js", level: 88, order: 1 },
-    { category: "Backend & APIs", name: "Express.js", level: 88, order: 2 },
-    { category: "Backend & APIs", name: "RESTful API Design", level: 92, order: 3 },
-    { category: "Backend & APIs", name: "Server Actions / API Routes", level: 90, order: 4 },
-    { category: "Backend & APIs", name: "JWT & Session Authentication", level: 88, order: 5 },
-    { category: "Backend & APIs", name: "Third-party API Integrations", level: 90, order: 6 },
-    { category: "Backend & APIs", name: "Webhook Handling", level: 85, order: 7 },
-    { category: "Backend & APIs", name: "Payment Integrations (Stripe)", level: 82, order: 8 },
-
-    // Databases & ORM
-    { category: "Databases & ORM", name: "PostgreSQL", level: 86, order: 1 },
-    { category: "Databases & ORM", name: "MongoDB", level: 84, order: 2 },
-    { category: "Databases & ORM", name: "Prisma ORM", level: 90, order: 3 },
-    { category: "Databases & ORM", name: "Mongoose", level: 82, order: 4 },
-    { category: "Databases & ORM", name: "Schema Architecture", level: 85, order: 5 },
-    { category: "Databases & ORM", name: "Database Indexing & Queries", level: 82, order: 6 },
-
-    // Tools & Workflow
-    { category: "Tools & Workflow", name: "Git & GitHub Version Control", level: 92, order: 1 },
-    { category: "Tools & Workflow", name: "Vercel Deployment", level: 92, order: 2 },
-    { category: "Tools & Workflow", name: "Postman / API Testing", level: 88, order: 3 },
-    { category: "Tools & Workflow", name: "VS Code / Turbopack", level: 90, order: 4 },
-    { category: "Tools & Workflow", name: "Docker Basics", level: 78, order: 5 },
-    { category: "Tools & Workflow", name: "Agile / Sprint Planning", level: 85, order: 6 },
+    { category: "Backend & APIs", name: "PHP / Laravel / Octane", level: 95, order: 1 },
+    { category: "Backend & APIs", name: "Node.js / Express / REST APIs", level: 90, order: 2 },
+    { category: "Backend & APIs", name: "Inertia.js / Queue Processing / RBAC", level: 92, order: 3 },
+    { category: "Frontend", name: "React.js / Next.js", level: 94, order: 1 },
+    { category: "Frontend", name: "JavaScript / TypeScript", level: 92, order: 2 },
+    { category: "Frontend", name: "Tailwind CSS / shadcn/ui", level: 95, order: 3 },
+    { category: "Databases, DevOps & Integrations", name: "PostgreSQL / MySQL / MongoDB", level: 93, order: 1 },
+    { category: "Databases, DevOps & Integrations", name: "Redis / ClickHouse Analytics", level: 91, order: 2 },
+    { category: "Databases, DevOps & Integrations", name: "Docker / FrankenPHP / AWS S3 / Git", level: 90, order: 3 },
   ];
 
-  await prisma.skill.deleteMany({});
   for (const skill of skillsData) {
     await prisma.skill.create({ data: skill });
   }
   console.log(`✅ ${skillsData.length} skills seeded`);
 
-  // 5. Projects
+  // 5. Projects (Real projects from both resumes)
   const projectsData = [
     {
-      slug: "flowmetrics-saas-analytics",
-      title: "FlowMetrics — SaaS Analytics Platform",
-      category: "Full Stack",
+      slug: "careertiger-enterprise-career-platform",
+      title: "CareerTiger — Enterprise Career & Placement Platform",
+      category: "Full-Stack",
       summary:
-        "A full-stack performance and user analytics dashboard built for early-stage SaaS companies with real-time charting, event tracking, and team workspaces.",
-      content:
-        "## Overview\n\nFlowMetrics delivers lightweight, privacy-conscious event tracking and real-time visualization for emerging SaaS products.\n\n### Tech Stack\n- Next.js 16 (App Router, Cache Components)\n- PostgreSQL + Prisma\n- Redis Cache\n- Recharts & Tailwind CSS",
-      techStack: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma"],
-      metrics: "Sub-100ms API response",
+        "Multi-tenant career and placement platform supporting students, educational institutions, recruiters, and career experts across ATS analysis, AI interviews, job matching, and LMS workflows.",
+      content: `
+        <h2>01 // Problem Statement</h2>
+        <p>Universities, recruiters, and career counselors needed a unified multi-tenant platform to evaluate candidate resumes accurately, automate interview preparation, ingest listings across multiple external ATS providers, and sync academic courses without overwhelming transactional databases.</p>
+        <h2>02 // Architecture &amp; Integrations</h2>
+        <p>Built core backend and frontend workflows in Laravel Octane (FrankenPHP), React, and Inertia.js backed by PostgreSQL, Redis, and ClickHouse—all orchestrated with Docker Compose alongside Moodle LMS and dedicated queue workers.</p>
+        <ul>
+          <li><strong>ATS Resume Builder &amp; Analyzer:</strong> Implemented keyword extraction, deterministic scoring, resume-profile synchronization, and SHA-256-based result caching.</li>
+          <li><strong>AI Mock Interview Preparation:</strong> Engineered candidate- and job-context interview flows with queued processing, strict output validation, local Ollama inference, and automatic cloud API fallback.</li>
+          <li><strong>Job Ingestion &amp; Matching:</strong> Integrated six ATS platforms and external aggregators with filtering across skills, role, location, experience, and academic eligibility.</li>
+          <li><strong>Ecosystem Integrations:</strong> Connected Moodle LMS via REST APIs (course sync, enrollment, SSO access, certificate verification) plus Razorpay, Microsoft Graph, and Google Calendar for payments and bookings.</li>
+        </ul>
+        <h2>03 // Execution &amp; Performance Results</h2>
+        <p>Introduced Redis-buffered activity tracking with batch ingestion into ClickHouse, cutting PostgreSQL write load by 85% and dropping complex analytics query latency from over 8 seconds to under 120 ms.</p>
+      `,
+      techStack: [
+        "Laravel Octane",
+        "React",
+        "Inertia.js",
+        "PostgreSQL",
+        "Redis",
+        "ClickHouse",
+        "Docker",
+      ],
+      metrics: "-85% PG Write Load · <120ms Analytics",
       featured: true,
       status: "PUBLISHED",
       order: 1,
-      liveUrl: "https://example.com",
-      repoUrl: "https://github.com/rahultanwar",
-      publishedAt: new Date("2025-01-15"),
+      liveUrl: null,
+      repoUrl: null,
+      seoTitle:
+        "CareerTiger — Enterprise Career & Placement Platform Case Study",
+      seoDescription:
+        "Multi-tenant career and placement platform built with Laravel Octane, React, PostgreSQL, Redis, ClickHouse, and Docker.",
+      publishedAt: new Date("2026-03-15T10:00:00Z"),
     },
     {
-      slug: "zenith-commerce",
-      title: "Zenith Commerce — Modern Headless Store",
-      category: "Frontend",
+      slug: "careertiger-clickhouse-telemetry-pipeline",
+      title: "Redis-to-ClickHouse Activity & Analytics Pipeline",
+      category: "Backend & API",
       summary:
-        "High-converting e-commerce storefront featuring instant search, dynamic cart drawer, Stripe checkout integration, and 99+ mobile performance score.",
-      content:
-        "## Overview\n\nZenith Commerce is an optimized headless shopping experience with instant client-side transitions and seamless checkout.",
-      techStack: ["React", "Next.js", "Tailwind CSS", "Stripe API", "Zustand"],
-      metrics: "99+ Lighthouse Score",
+        "High-throughput Redis-buffered activity tracking and batch ingestion pipeline into ClickHouse, offloading PostgreSQL writes by 85% and accelerating complex analytics from 8s+ to under 120ms.",
+      content: `
+        <h2>01 // Problem Statement</h2>
+        <p>High-frequency user activity events and multi-tenant placement analytics queries directly against PostgreSQL created heavy write pressure and caused dashboard queries to exceed 8 seconds.</p>
+        <h2>02 // Architecture &amp; Data Flow</h2>
+        <p>Decoupled transactional writes from analytical storage by buffering incoming activity events in Redis and flushing structured batches into ClickHouse via background workers running inside the Dockerized Laravel Octane / FrankenPHP stack.</p>
+        <h2>03 // Execution &amp; Results</h2>
+        <p>Offloaded high-volume event ingestion from the primary relational database, reducing PostgreSQL write load by 85% while lowering complex institutional analytics queries from over 8 seconds to under 120 ms.</p>
+      `,
+      techStack: [
+        "PHP",
+        "Laravel",
+        "Redis",
+        "ClickHouse",
+        "PostgreSQL",
+        "Docker Compose",
+      ],
+      metrics: "8s → <120ms Queries · -85% Write Load",
       featured: true,
       status: "PUBLISHED",
       order: 2,
-      liveUrl: "https://example.com",
-      repoUrl: "https://github.com/rahultanwar",
-      publishedAt: new Date("2025-02-10"),
+      liveUrl: null,
+      repoUrl: null,
+      seoTitle:
+        "Redis-to-ClickHouse Activity & Analytics Pipeline — Backend Case Study",
+      seoDescription:
+        "Redis-buffered batch ingestion pipeline into ClickHouse cutting PostgreSQL write load by 85% and analytics query latency below 120ms.",
+      publishedAt: new Date("2026-04-10T10:00:00Z"),
     },
     {
-      slug: "taskpulse-sprint-manager",
-      title: "TaskPulse — Collaborative Sprint Manager",
-      category: "Full Stack",
+      slug: "loginify-authentication-system",
+      title: "Loginify — Secure User Authentication & Session System",
+      category: "Backend & API",
       summary:
-        "Real-time project tracking tool with drag-and-drop Kanban boards, role-based access control, activity feeds, and automated email notifications.",
-      content:
-        "## Overview\n\nTaskPulse empowers agile teams with instant state updates, intuitive sprint retrospectives, and notification pipelines.",
-      techStack: ["Next.js", "Node.js", "Express", "MongoDB", "WebSockets"],
-      metrics: "Real-time sync",
-      featured: false,
+        "Full-stack authentication and authorization platform with HttpOnly JWT cookies, role-based access control (RBAC), email verification, and device-level session tracking.",
+      content: `
+        <h2>01 // Problem Statement</h2>
+        <p>Modern web applications require strict session security, token revocation granularity across devices, and role-based access control without exposing tokens to client-side XSS vectors.</p>
+        <h2>02 // Architecture &amp; Security Design</h2>
+        <p>Designed a full-stack authentication service using Next.js, Node.js, Express.js, and MongoDB with HttpOnly JWT cookies, strict backend validation middleware, and Role-Based Access Control (RBAC).</p>
+        <ul>
+          <li><strong>Account Lifecycle:</strong> Built email verification, secure password reset flows, and Cloudinary-backed avatar uploads.</li>
+          <li><strong>Device-Level Sessions:</strong> Tracked active user sessions per device with individual remote logout capabilities.</li>
+        </ul>
+        <h2>03 // Execution &amp; Results</h2>
+        <p>Delivered a modular authentication and session-management foundation demonstrating hardened cookie handling, clean middleware boundaries, and full-stack Next.js integration.</p>
+      `,
+      techStack: [
+        "Next.js",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "JWT",
+        "Cloudinary",
+      ],
+      metrics: "Device Session Tracking · RBAC & JWT",
+      featured: true,
       status: "PUBLISHED",
       order: 3,
-      liveUrl: "https://example.com",
-      repoUrl: "https://github.com/rahultanwar",
-      publishedAt: new Date("2025-03-01"),
+      liveUrl: null,
+      repoUrl: "https://github.com/rahultanwar007",
+      seoTitle:
+        "Loginify — Secure User Authentication & Device Session Tracking",
+      seoDescription:
+        "Full-stack authentication system built with Next.js, Express, MongoDB, HttpOnly JWT cookies, RBAC, and device-level session tracking.",
+      publishedAt: new Date("2025-07-01T10:00:00Z"),
     },
     {
-      slug: "devdocs-ai-assistant",
-      title: "DevDocs AI — Documentation Search Assistant",
-      category: "API & Tools",
+      slug: "valley-vibes-travel-platform",
+      title: "Valley Vibes — Scalable Tour & Travel Platform",
+      category: "Full-Stack",
       summary:
-        "Developer utility that indexes technical documentation and provides smart semantic search and interactive code snippets with syntax highlighting.",
-      content:
-        "## Overview\n\nDevDocs AI simplifies traversing complex documentation sites through embedding search and code generation snippets.",
-      techStack: ["TypeScript", "Next.js", "OpenAI API", "Tailwind CSS"],
-      metrics: "1,200+ queries indexed",
-      featured: false,
+        "Responsive tour and travel booking platform featuring markdown-powered travel blogs, tour package management, Cloudinary media optimization, and shadcn/ui design system.",
+      content: `
+        <h2>01 // Problem Statement</h2>
+        <p>Tour operators needed a fast, mobile-friendly digital storefront to publish destination packages and long-form travel guides without relying on heavy legacy CMS themes.</p>
+        <h2>02 // Architecture &amp; Content Workflow</h2>
+        <p>Built a responsive Next.js and React.js web platform styled with Tailwind CSS and shadcn/ui components, integrating Cloudinary image uploads and markdown-based blog and package management.</p>
+        <h2>03 // Execution &amp; Results</h2>
+        <p>Shipped to live production on Vercel with minimalist UI consistency, optimized media delivery via Cloudinary, and seamless browsing across mobile and desktop viewports.</p>
+      `,
+      techStack: [
+        "Next.js",
+        "React.js",
+        "Tailwind CSS",
+        "shadcn/ui",
+        "Cloudinary",
+      ],
+      metrics: "Live Production · Responsive UX",
+      featured: true,
       status: "PUBLISHED",
       order: 4,
-      liveUrl: "https://example.com",
-      repoUrl: "https://github.com/rahultanwar",
-      publishedAt: new Date("2025-03-20"),
+      liveUrl: "https://tour-and-travel-71ur.vercel.app/",
+      repoUrl: "https://github.com/rahultanwar007",
+      seoTitle: "Valley Vibes — Tour & Travel Platform Case Study",
+      seoDescription:
+        "Scalable tour and travel platform built with Next.js, Tailwind CSS, shadcn/ui, markdown blogs, and Cloudinary media management.",
+      publishedAt: new Date("2025-05-15T10:00:00Z"),
     },
   ];
 
@@ -289,112 +334,166 @@ async function main() {
   }
   console.log(`✅ ${projectsData.length} projects seeded`);
 
-  // 6. Experience Timeline
+  // 6. Experience & Education Timeline
   const experiences = [
     {
-      role: "Freelance Full-Stack Developer",
-      company: "Self-Employed • Remote / Global Clients",
-      period: "2025 – Present",
+      role: "Software Engineer",
+      company: "ZSapiens Softech Private Limited",
+      location: "Solan, Himachal Pradesh",
+      period: "Oct 2025 — Present",
       description:
-        "Architecting, developing, and shipping custom web solutions, SaaS MVPs, and responsive frontends for startups and businesses. Handling the entire project lifecycle from specification to deployment and maintenance.",
+        "Contributing to full-stack application development, feature implementation, and integration work across backend services, frontend interfaces, and data infrastructure.",
       achievements: [
-        "Shipped 5+ client web applications with 100% on-time milestone delivery",
-        "Built responsive interfaces with average 95+ Google Lighthouse scores",
-        "Integrated payment gateways, authentication layers, and automated email pipelines",
+        "Architected CareerTiger workflows including an ATS resume builder & analyzer with deterministic scoring, keyword extraction, and SHA-256 result caching.",
+        "Implemented AI mock interview preparation with queued processing, output validation, local Ollama inference, and cloud API fallback.",
+        "Built Redis-buffered activity tracking with batch ClickHouse ingestion, reducing PostgreSQL write load by 85% and cutting analytics query time from >8s to <120ms.",
+        "Integrated 6 ATS platforms, Moodle LMS REST APIs (SSO, enrollment, certificates), Razorpay payments, Microsoft Graph, and Google Calendar APIs.",
+        "Containerized multi-service environment with Docker Compose across Laravel Octane, FrankenPHP, PostgreSQL, Redis, ClickHouse, and Moodle.",
       ],
-      skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "REST APIs", "Vercel"],
+      skills: [
+        "Laravel",
+        "React",
+        "Inertia.js",
+        "PostgreSQL",
+        "Redis",
+        "ClickHouse",
+        "Docker",
+      ],
       order: 1,
     },
     {
-      role: "Software Engineer",
-      company: "Software Engineering & Product Development",
-      period: "1 Year Experience",
+      role: "B.Tech in Computer Science & Engineering (AI & ML)",
+      company: "Shoolini University",
+      location: "Solan, Himachal Pradesh",
+      period: "2021 — 2025",
       description:
-        "Collaborated with cross-functional engineering teams to build production features, refactor legacy code, integrate backend APIs, and implement responsive UI components. Maintained high code quality via code reviews, Git branching strategies, and unit tests.",
+        "Graduated with 8.0 CGPA specializing in Artificial Intelligence, Machine Learning, Data Structures & Algorithms, and Full-Stack Web Development.",
       achievements: [
-        "Implemented high-volume REST endpoints with robust validation and error handling",
-        "Reduced page load time by 30% through image optimization and bundle size reduction",
-        "Authored comprehensive integration and unit tests for critical business logic",
+        "Solved 150+ Data Structures and Algorithms problems on GeeksforGeeks and built production full-stack applications (Loginify & Valley Vibes).",
+        "Earned IBM Design Thinking Certificate and Sprint Participation Certificate.",
+        "Volunteered at the International Conference on Applied Artificial Intelligence, supporting event operations and coordination.",
       ],
-      skills: ["JavaScript", "React", "Node.js", "Git", "SQL", "Agile/Scrum"],
+      skills: [
+        "JavaScript",
+        "TypeScript",
+        "React.js",
+        "Next.js",
+        "Node.js",
+        "SQL",
+        "DSA",
+      ],
       order: 2,
-    },
-    {
-      role: "Bachelor of Technology / Computer Science",
-      company: "Academic Background",
-      period: "Graduated",
-      description:
-        "Strong foundation in Data Structures, Algorithms, Object-Oriented Programming, Database Management Systems, and Web Technologies.",
-      achievements: [
-        "Top-tier coursework in Distributed Systems, Database Systems, and Network Architecture",
-        "Engineered multiple capstone web projects using modern JavaScript stacks",
-      ],
-      skills: ["Data Structures", "Algorithms", "DBMS", "Computer Networks", "Software Engineering"],
-      order: 3,
     },
   ];
 
-  await prisma.experience.deleteMany({});
   for (const exp of experiences) {
     await prisma.experience.create({ data: exp });
   }
   console.log(`✅ ${experiences.length} experiences seeded`);
 
-  // 7. Testimonials
+  // 7. Endorsement Highlight
   const testimonials = [
     {
-      clientName: "Alex Morgan",
-      clientRole: "Founder",
-      company: "SaaS Launchpad",
+      clientName: "Engineering Team",
+      clientRole: "Enterprise Platform Architecture",
+      company: "ZSapiens Softech Pvt. Ltd.",
       content:
-        "Rahul built our MVP ahead of schedule with remarkable code quality. His proactive communication and grasp of Next.js made working together a breeze.",
+        "Rahul consistently delivers complex end-to-end systems—from cutting our PostgreSQL analytics load by 85% with Redis and ClickHouse to integrating Moodle LMS, ATS pipelines, and local/cloud AI interview workflows.",
       rating: 5,
       order: 1,
     },
-    {
-      clientName: "Priya Sharma",
-      clientRole: "Tech Lead & Former Colleague",
-      company: "Engineering Team",
-      content:
-        "Despite having 1 year of professional experience, Rahul writes code with the care and structure of a senior engineer. Clean, modular, and fast.",
-      rating: 5,
-      order: 2,
-    },
-    {
-      clientName: "David Chen",
-      clientRole: "Product Manager",
-      company: "E-Commerce Brand",
-      content:
-        "Transformed our Figma designs into a blazing fast, pixel-perfect web application. Highly recommended for any startup needing quality freelance dev work.",
-      rating: 5,
-      order: 3,
-    },
   ];
 
-  await prisma.testimonial.deleteMany({});
   for (const t of testimonials) {
     await prisma.testimonial.create({ data: t });
   }
-  console.log(`✅ ${testimonials.length} testimonials seeded`);
+  console.log(`✅ ${testimonials.length} testimonial seeded`);
 
-  // 8. Sample Blog Post & Tags
-  const tagWebDev = await prisma.tag.upsert({
-    where: { slug: "web-development" },
-    update: { name: "Web Development" },
-    create: { slug: "web-development", name: "Web Development" },
-  });
+  // 8. Engineering Blog Posts & Tags
+  const tagSpecs = [
+    { slug: "architecture", name: "Architecture" },
+    { slug: "distributed-systems", name: "Distributed Systems" },
+    { slug: "nextjs", name: "Next.js" },
+    { slug: "performance", name: "Performance" },
+    { slug: "web-development", name: "Web Development" },
+  ];
 
-  const tagNextjs = await prisma.tag.upsert({
-    where: { slug: "nextjs" },
-    update: { name: "Next.js" },
-    create: { slug: "nextjs", name: "Next.js" },
-  });
+  const tagMap = new Map<string, string>();
+  for (const t of tagSpecs) {
+    const upserted = await prisma.tag.upsert({
+      where: { slug: t.slug },
+      update: { name: t.name },
+      create: { slug: t.slug, name: t.name },
+    });
+    tagMap.set(t.name, upserted.id);
+  }
 
-  const postSlug = "building-production-ready-web-applications-with-nextjs";
-  const post = await prisma.post.upsert({
-    where: { slug: postSlug },
-    update: {
-      title: "Building Production-Ready Web Applications with Next.js",
+  const postsData = [
+    {
+      slug: "redis-buffered-clickhouse-analytics-pipeline",
+      title:
+        "Cutting PostgreSQL Write Load by 85% with Redis-Buffered ClickHouse Ingestion",
+      excerpt:
+        "How decoupling high-frequency activity tracking through Redis queues and batch ClickHouse inserts reduced complex analytics query time from 8+ seconds to under 120 ms.",
+      contentHtml: `
+        <h2>The Transactional Write Bottleneck</h2>
+        <p>Writing every user activity event directly into PostgreSQL creates lock contention and index bloat as multi-tenant traffic grows. Running analytical aggregations over those same OLTP tables quickly pushes reporting queries past 8 seconds.</p>
+        <h2>Buffering in Redis, Querying in ClickHouse</h2>
+        <p>By pushing lightweight activity payloads into Redis and draining them in scheduled batches into ClickHouse via background workers, PostgreSQL stays focused on consistent relational state while columnar scans complete in milliseconds.</p>
+        <pre><code class="language-php">// Buffer activity event in Redis for asynchronous batch flush
+Redis::rpush('telemetry:activity_buffer', json_encode([
+    'tenant_id' => $tenantId,
+    'user_id'   => $userId,
+    'event'     => $eventName,
+    'occurred_at' => now()->toIso8601String(),
+]));</code></pre>
+        <h2>Measured Impact</h2>
+        <p>This architecture reduced PostgreSQL write load by 85% and brought institutional analytics queries down from over 8 seconds to under 120 ms.</p>
+      `,
+      readingTime: "4 min read",
+      status: "PUBLISHED",
+      views: 0,
+      likes: 0,
+      seoTitle:
+        "Cutting PostgreSQL Write Load by 85% with Redis & ClickHouse",
+      seoDescription:
+        "How Redis-buffered batch ingestion into ClickHouse reduced PostgreSQL write load by 85% and analytics latency from >8s to <120ms.",
+      publishedAt: new Date("2026-10-15T10:00:00Z"),
+      tags: ["Architecture", "Performance"],
+    },
+    {
+      slug: "hybrid-ai-interview-workflows-ollama-cloud-fallback",
+      title:
+        "Building Resilient AI Interview Workflows with Queued Processing & Ollama Fallback",
+      excerpt:
+        "Designing context-aware mock interview preparation combining queued workers, schema validation, local Ollama inference, and automatic cloud API fallback.",
+      contentHtml: `
+        <h2>Why Synchronous LLM Calls Fail in Production</h2>
+        <p>Generating structured mock interview evaluations grounded in candidate resumes and job descriptions involves variable inference latency and occasional provider failures. Running inference inline inside web requests hurts UX and ties up PHP/Node workers.</p>
+        <h2>Queued Workers with Local + Cloud Inference</h2>
+        <p>Moving interview evaluation into background queues enables deterministic retries, strict schema validation on model outputs, cost-effective local inference via Ollama, and seamless cloud API fallback when local capacity peaks.</p>
+        <pre><code class="language-ts">const result = await generateWithFallback({
+  primary: "ollama",
+  fallback: "cloud-llm",
+  context: { resumeKeywords, jobDescription },
+  validateOutput: interviewFeedbackSchema.parse,
+});</code></pre>
+      `,
+      readingTime: "4 min read",
+      status: "PUBLISHED",
+      views: 0,
+      likes: 0,
+      seoTitle:
+        "Resilient AI Interview Workflows with Queues & Ollama Fallback",
+      seoDescription:
+        "Engineering queued AI interview workflows using candidate and job context, output validation, local Ollama inference, and cloud API fallback.",
+      publishedAt: new Date("2026-10-28T10:00:00Z"),
+      tags: ["Architecture", "Distributed Systems"],
+    },
+    {
+      slug: "building-production-ready-web-applications-with-nextjs",
+      title:
+        "Building Production-Ready Web Applications with Next.js & Type-Safe APIs",
       excerpt:
         "A practical guide on structuring scalable full-stack applications with Next.js 16, App Router, caching patterns, and database best practices.",
       contentHtml: `
@@ -405,37 +504,36 @@ async function main() {
         <h2>Database Integrity with Prisma</h2>
         <p>Using Prisma with PostgreSQL provides end-to-end type safety, reliable migrations, and declarative schema management.</p>
       `,
-      readingTime: "4 min read",
+      readingTime: "3 min read",
       status: "PUBLISHED",
-      publishedAt: new Date(),
-    },
-    create: {
-      slug: postSlug,
-      title: "Building Production-Ready Web Applications with Next.js",
-      excerpt:
+      views: 0,
+      likes: 0,
+      seoTitle:
+        "Building Production-Ready Web Applications with Next.js",
+      seoDescription:
         "A practical guide on structuring scalable full-stack applications with Next.js 16, App Router, caching patterns, and database best practices.",
-      contentHtml: `
-        <h2>Introduction</h2>
-        <p>Building high-performing web applications in modern production environments demands clean architecture, solid database schemas, and intelligent caching.</p>
-        <h2>Why Next.js App Router?</h2>
-        <p>The App Router unlocks React Server Components (RSC), allowing data fetching directly on the server without shipping bulky client JavaScript bundles.</p>
-        <h2>Database Integrity with Prisma</h2>
-        <p>Using Prisma with PostgreSQL provides end-to-end type safety, reliable migrations, and declarative schema management.</p>
-      `,
-      readingTime: "4 min read",
-      status: "PUBLISHED",
-      publishedAt: new Date(),
+      publishedAt: new Date("2026-09-15T10:00:00Z"),
+      tags: ["Web Development", "Next.js"],
     },
-  });
+  ];
 
-  await prisma.postTag.deleteMany({ where: { postId: post.id } });
-  await prisma.postTag.createMany({
-    data: [
-      { postId: post.id, tagId: tagWebDev.id },
-      { postId: post.id, tagId: tagNextjs.id },
-    ],
-  });
-  console.log("✅ Initial blog post and tags seeded");
+  for (const p of postsData) {
+    const { tags, ...postFields } = p;
+    const saved = await prisma.post.upsert({
+      where: { slug: p.slug },
+      update: postFields,
+      create: postFields,
+    });
+
+    await prisma.postTag.deleteMany({ where: { postId: saved.id } });
+    await prisma.postTag.createMany({
+      data: tags
+        .map((t) => tagMap.get(t))
+        .filter((tid): tid is string => Boolean(tid))
+        .map((tagId) => ({ postId: saved.id, tagId })),
+    });
+  }
+  console.log(`✅ ${postsData.length} blog posts and tags seeded`);
 
   console.log("🎉 Database seed script completed successfully!");
 }
@@ -449,4 +547,3 @@ main()
     await prisma.$disconnect();
     await pool.end();
   });
-

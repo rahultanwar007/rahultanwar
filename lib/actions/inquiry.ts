@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { headers } from "next/headers";
+import { revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { checkContactFormRateLimit } from "@/lib/rate-limit";
 import { Resend } from "resend";
@@ -88,6 +89,15 @@ export async function submitInquiry(
       } catch (emailErr) {
         console.warn("[inquiry] Resend email failed:", emailErr);
       }
+    }
+
+    try {
+      (revalidateTag as (tag: string, profile?: string) => void)(
+        "inquiries",
+        "max"
+      );
+    } catch {
+      // No-op outside Next.js request context (e.g. Vitest)
     }
 
     return {

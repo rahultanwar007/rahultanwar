@@ -1,13 +1,15 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { getProjects } from "@/lib/queries/site";
-import { Badge } from "@/components/ui/badge";
-import { ChevronRight, ExternalLink, Terminal } from "lucide-react";
+import {
+  ProjectDiagram,
+  getProjectAccent,
+} from "@/components/site/project-diagram";
 
 export const metadata = {
-  title: "Projects | Rahul Tanwar — Full-Stack Engineer",
+  title: "Projects & Production Archive | Rahul Tanwar",
   description:
-    "Explore case studies and web applications built by Rahul Tanwar, featuring SaaS platforms, full-stack MVPs, and frontend engineering.",
+    "Filterable portfolio of shipped systems, distributed APIs, applied AI studios, and full-stack architecture breakdowns.",
 };
 
 export default function ProjectsPage({
@@ -16,14 +18,14 @@ export default function ProjectsPage({
   searchParams?: Promise<{ category?: string }>;
 }) {
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-12">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6 md:py-12">
       <Suspense
         fallback={
-          <div className="space-y-8 animate-pulse">
-            <div className="h-10 w-64 bg-slate-200 rounded" />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="h-64 bg-slate-200 rounded-2xl" />
-              <div className="h-64 bg-slate-200 rounded-2xl" />
+          <div className="space-y-4 animate-pulse">
+            <div className="h-7 w-56 bg-zinc-200 dark:bg-white/10 rounded" />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="h-60 bg-zinc-200 dark:bg-white/10 rounded-2xl" />
+              <div className="h-60 bg-zinc-200 dark:bg-white/10 rounded-2xl" />
             </div>
           </div>
         }
@@ -41,121 +43,212 @@ async function ProjectsContent({
 }) {
   const params = await searchParams;
   const activeCategory = params?.category || "all";
-  const projects = await getProjects(activeCategory);
+
+  const allPublished = await getProjects();
+  const filtered =
+    activeCategory === "all"
+      ? allPublished
+      : await getProjects(activeCategory);
 
   const categories = [
-    { label: "All Projects", value: "all" },
-    { label: "Full-Stack", value: "fullstack" },
-    { label: "Backend & API", value: "backend" },
-    { label: "AI & ML", value: "ai" },
+    {
+      label: "All Projects",
+      value: "all",
+      count: allPublished.length,
+    },
+    {
+      label: "Full-Stack",
+      value: "fullstack",
+      count: allPublished.filter((p) =>
+        p.category.toLowerCase().includes("full")
+      ).length,
+    },
+    {
+      label: "Backend & API",
+      value: "backend",
+      count: allPublished.filter(
+        (p) =>
+          p.category.toLowerCase().includes("backend") ||
+          p.category.toLowerCase().includes("api")
+      ).length,
+    },
+    {
+      label: "AI & ML",
+      value: "ai",
+      count: allPublished.filter((p) =>
+        p.category.toLowerCase().includes("ai")
+      ).length,
+    },
   ];
 
   return (
-    <div className="space-y-12">
-      <div className="max-w-2xl space-y-4">
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
-          Selected Projects & Case Studies
-        </h1>
-        <p className="text-base text-slate-600 leading-relaxed">
-          A showcase of full-stack web applications, startup MVPs, and production systems designed for speed, scalability, and intuitive UX.
-        </p>
-
-        {/* Category Filter Pills */}
-        <div className="flex flex-wrap gap-2 pt-2">
-          {categories.map((c) => {
-            const isSelected = activeCategory === c.value;
-            return (
-              <Link
-                key={c.value}
-                href={c.value === "all" ? "/projects" : `/projects?category=${c.value}`}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                  isSelected
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                }`}
-              >
-                {c.label}
-              </Link>
-            );
-          })}
+    <div className="space-y-5">
+      <div>
+        <div className="font-mono text-[10.5px] text-indigo-500 dark:text-indigo-400 mb-1">
+          /projects?category={activeCategory}
         </div>
+        <h1 className="font-display text-xl md:text-3xl font-extrabold text-zinc-900 dark:text-white mb-1.5">
+          Selected Projects &amp; Production Archive
+        </h1>
+        <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+          Filterable portfolio of shipped systems &amp; architecture breakdowns.
+        </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {projects.map((project) => (
-          <div
-            key={project.id}
-            className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm hover:shadow-md hover:border-slate-300 transition-all"
-          >
-            <div className="flex items-center justify-between gap-2 mb-3">
-              <Badge
-                variant="outline"
-                className="bg-slate-50 text-slate-600 border-slate-200 uppercase text-[10px] tracking-wider"
-              >
-                {project.category}
-              </Badge>
-              {project.metrics && (
-                <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
-                  {project.metrics}
-                </span>
-              )}
-            </div>
+      {/* Category Pills with Live Counts */}
+      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-4 mb-1 border-b border-zinc-200/70 dark:border-white/[0.07]">
+        {categories.map((c) => {
+          const isSelected = activeCategory.toLowerCase() === c.value;
+          return (
+            <Link
+              key={c.value}
+              href={
+                c.value === "all"
+                  ? "/projects"
+                  : `/projects?category=${c.value}`
+              }
+              className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition ${
+                isSelected
+                  ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-950"
+                  : "bento-card text-zinc-600 dark:text-zinc-300 hover:border-indigo-500/40"
+              }`}
+            >
+              {c.label}{" "}
+              <span className="font-mono text-[10px] opacity-70">
+                ({c.count})
+              </span>
+            </Link>
+          );
+        })}
+      </div>
 
-            <h2 className="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
-              <Link href={`/projects/${project.slug}`}>{project.title}</Link>
-            </h2>
+      {/* Projects Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 md:gap-6">
+        {filtered.map((project) => {
+          const accent = getProjectAccent(project.category, project.slug);
+          const metricLabel = project.metrics
+            ? project.metrics.split("·")[0].trim()
+            : "Production";
+          return (
+            <div
+              key={project.id}
+              className="p-4 sm:p-5 rounded-2xl bento-card bento-card-interactive flex flex-col justify-between"
+            >
+              <div>
+                <div className="mb-3.5">
+                  <ProjectDiagram
+                    accent={accent}
+                    title={project.title}
+                    centerMetric={metricLabel.slice(0, 14)}
+                    heightClass="h-24 sm:h-28"
+                  />
+                </div>
 
-            <p className="text-sm text-slate-600 mt-2 leading-relaxed flex-1">
-              {project.summary}
-            </p>
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <span className="px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-white/[0.07] text-zinc-700 dark:text-zinc-300 text-[10.5px] font-medium">
+                    {project.category}
+                  </span>
+                  {project.metrics && (
+                    <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 font-mono text-[10px] font-semibold">
+                      {metricLabel}
+                    </span>
+                  )}
+                </div>
 
-            <div className="flex flex-wrap gap-1.5 my-4">
-              {project.techStack.map((tech) => (
-                <span
-                  key={tech}
-                  className="text-xs bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md font-medium"
+                <h2 className="font-display text-[15px] font-bold text-zinc-900 dark:text-white mb-1">
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="hover:text-indigo-500 dark:hover:text-indigo-400 transition"
+                  >
+                    {project.title}
+                  </Link>
+                </h2>
+
+                <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed mb-3">
+                  {project.summary}
+                </p>
+
+                <div className="flex flex-wrap gap-1.5 mb-3.5">
+                  {project.techStack.map((t) => (
+                    <span
+                      key={t}
+                      className="px-2 py-0.5 rounded bg-zinc-100/80 dark:bg-white/[0.05] border border-zinc-200/70 dark:border-white/[0.06] font-mono text-[10px] text-zinc-700 dark:text-zinc-300"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="pt-2.5 border-t border-zinc-100 dark:border-white/[0.07] flex items-center justify-between">
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1"
                 >
-                  {tech}
-                </span>
-              ))}
-            </div>
+                  <span>Inspect Case Study</span>
+                  <span>→</span>
+                </Link>
 
-            <div className="flex items-center justify-between pt-4 border-t border-slate-100 text-sm">
-              <Link
-                href={`/projects/${project.slug}`}
-                className="font-medium text-slate-900 hover:text-blue-600 flex items-center"
-              >
-                <span>Read Case Study</span>
-                <ChevronRight className="ml-1 h-3.5 w-3.5" />
-              </Link>
-
-              <div className="flex items-center space-x-3 text-slate-500">
-                {project.repoUrl && (
-                  <a
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-slate-900 flex items-center text-xs"
-                  >
-                    <Terminal className="mr-1 h-3.5 w-3.5" />
-                    Source
-                  </a>
-                )}
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-blue-600 flex items-center text-xs font-medium"
-                  >
-                    <ExternalLink className="mr-1 h-3.5 w-3.5" />
-                    Live Demo
-                  </a>
-                )}
+                <div className="flex items-center gap-1.5">
+                  {project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="GitHub Repository"
+                      className="p-1.5 rounded-lg text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/10 transition"
+                    >
+                      <svg
+                        className="w-3.5 h-3.5"
+                        fill="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path d="M12 .5C5.37.5 0 5.78 0 12.29c0 5.21 3.43 9.63 8.2 11.19.6.11.82-.26.82-.57v-2.02c-3.34.72-4.04-1.58-4.04-1.58-.55-1.36-1.33-1.72-1.33-1.72-1.09-.73.08-.72.08-.72 1.2.08 1.84 1.22 1.84 1.22 1.07 1.81 2.81 1.29 3.5.98.11-.76.42-1.29.76-1.58-2.67-.3-5.47-1.31-5.47-5.85 0-1.29.47-2.35 1.24-3.18-.12-.3-.54-1.51.12-3.14 0 0 1.01-.32 3.3 1.21a11.6 11.6 0 0 1 6 0c2.29-1.53 3.3-1.21 3.3-1.21.66 1.63.24 2.84.12 3.14.77.83 1.24 1.89 1.24 3.18 0 4.55-2.81 5.55-5.48 5.84.43.37.81 1.09.81 2.2v3.26c0 .31.22.68.82.57C20.57 21.92 24 17.5 24 12.29 24 5.78 18.63.5 12 .5z" />
+                      </svg>
+                    </a>
+                  )}
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Live Application"
+                      className="p-1.5 rounded-lg text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/10 transition"
+                    >
+                      <svg
+                        className="w-3.5 h-3.5"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M14 5h5v5m0-5L10 14M19 14v5H5V5h5"
+                        />
+                      </svg>
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
+          );
+        })}
+
+        {filtered.length === 0 && (
+          <div className="col-span-full p-10 rounded-2xl bento-card text-center space-y-2">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              No projects found in this category.
+            </p>
+            <Link
+              href="/projects"
+              className="inline-block text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+            >
+              Show all projects →
+            </Link>
           </div>
-        ))}
+        )}
       </div>
     </div>
   );

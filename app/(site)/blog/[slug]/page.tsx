@@ -1,6 +1,6 @@
 import { Suspense } from "react";
-import { notFound } from "next/navigation";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { headers } from "next/headers";
 import { connection } from "next/server";
 import { cacheLife, cacheTag } from "next/cache";
@@ -9,8 +9,12 @@ import { getPosts, getPostBySlug } from "@/lib/queries/site";
 import { incrementPostView, getPostLikes } from "@/lib/views";
 import { LikeButton } from "@/components/site/like-button";
 import { ArticleJsonLd } from "@/components/site/json-ld";
-import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, Clock, Calendar, Eye } from "lucide-react";
+import {
+  JsonLdInspector,
+  ShareArticleButton,
+} from "@/components/site/json-ld-inspector";
+import { ReadingProgress } from "@/components/site/reading-progress";
+import { ArticleContent } from "@/components/site/article-content";
 
 export async function generateStaticParams() {
   try {
@@ -52,60 +56,65 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tnwr.in";
 
   return (
-    <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-10">
-      {/* Back button */}
-      <div>
+    <>
+      <ReadingProgress />
+      <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6 md:py-12 space-y-5">
         <Link
           href="/blog"
-          className="inline-flex items-center text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors"
+          className="hidden md:inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-white mb-2 transition"
         >
-          <ArrowLeft className="mr-1.5 h-3.5 w-3.5" />
-          <span>Back to Articles</span>
-        </Link>
-      </div>
-
-      {/* Cached Post Static Shell */}
-      <PostBody slug={slug} />
-
-      {/* Dynamic Hole: Views counter & interactive Likes streamed per request */}
-      <Suspense
-        fallback={
-          <div className="flex items-center justify-between py-4 border-y border-slate-100 animate-pulse">
-            <div className="h-4 w-20 bg-slate-200 rounded" />
-            <div className="h-8 w-24 bg-slate-200 rounded-full" />
-          </div>
-        }
-      >
-        <PostStatsHole slug={slug} />
-      </Suspense>
-
-      {/* Article Footer CTA */}
-      <footer className="pt-10 border-t border-slate-200 space-y-6">
-        <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <h3 className="font-bold text-slate-900">Enjoyed this article?</h3>
-            <p className="text-xs sm:text-sm text-slate-500">
-              Feel free to share it with your team or connect with me to discuss further.
-            </p>
-          </div>
-          <Link
-            href="/contact"
-            className="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition-colors"
+          <svg
+            className="w-3.5 h-3.5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            viewBox="0 0 24 24"
           >
-            Get in Touch
-          </Link>
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M19 12H5m7-7l-7 7 7 7"
+            />
+          </svg>
+          <span>Back to Engineering Blog</span>
+        </Link>
+
+        <PostHeader slug={slug} baseUrl={baseUrl} />
+
+        {/* Dynamic Hole: Request-Time Stats Bar (Deduplicated Views + Optimistic Heart Like) */}
+        <Suspense
+          fallback={
+            <div className="px-4 py-2.5 rounded-2xl bento-card flex items-center justify-between animate-pulse">
+              <div className="h-4 w-32 bg-zinc-200 dark:bg-white/10 rounded" />
+              <div className="h-7 w-16 bg-zinc-200 dark:bg-white/10 rounded-full" />
+            </div>
+          }
+        >
+          <PostStatsHole slug={slug} />
+        </Suspense>
+
+        <PostBodyContent slug={slug} />
+
+        {/* Cache Tag & Share Bar */}
+        <div className="pt-4 border-t border-zinc-200/70 dark:border-white/[0.07] flex items-center justify-between text-[11px] font-mono text-zinc-400">
+          <span>Cached via tag: post:{slug}</span>
+          <ShareArticleButton url={`${baseUrl}/blog/${slug}`} />
         </div>
-      </footer>
-    </article>
+      </article>
+    </>
   );
 }
 
-/**
- * 1. PostBody — Cached remotely in Redis
- */
-async function PostBody({ slug }: { slug: string }) {
+async function PostHeader({
+  slug,
+  baseUrl,
+}: {
+  slug: string;
+  baseUrl: string;
+}) {
   "use cache: remote";
   cacheTag("posts", `post:${slug}`);
   cacheLife("weeks");
@@ -126,87 +135,114 @@ async function PostBody({ slug }: { slug: string }) {
     notFound();
   }
 
+  const formattedDate = post.publishedAt
+    ? new Intl.DateTimeFormat("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      }).format(new Date(post.publishedAt))
+    : "Recently published";
+
+  const publishedIso =
+    post.publishedAt?.toISOString() || "2026-01-01T00:00:00.000Z";
+
   return (
     <>
       <ArticleJsonLd
         title={post.title}
         description={post.excerpt}
-        publishedAt={post.publishedAt?.toISOString() || new Date().toISOString()}
-        url={`https://rahultanwar.dev/blog/${post.slug}`}
+        publishedAt={publishedIso}
+        url={`${baseUrl}/blog/${post.slug}`}
       />
 
-      <header className="space-y-4">
-        <div className="flex flex-wrap items-center gap-2">
-          {post.tags.map(({ tag }) => (
-            <Badge
-              key={tag.id}
-              variant="outline"
-              className="bg-slate-50 text-slate-600 border-slate-200 text-xs font-normal"
-            >
-              #{tag.name}
-            </Badge>
-          ))}
+      <header className="space-y-3">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div className="flex flex-wrap gap-1.5">
+            {post.tags.map(({ tag }) => (
+              <span
+                key={tag.id}
+                className="px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 font-mono text-[10.5px]"
+              >
+                #{tag.name}
+              </span>
+            ))}
+          </div>
+
+          <JsonLdInspector
+            type="BlogPosting"
+            schema={{
+              "@context": "https://schema.org",
+              "@type": "BlogPosting",
+              headline: post.title,
+              datePublished: publishedIso,
+              author: "Rahul Tanwar",
+            }}
+          />
         </div>
 
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+        <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white leading-snug">
           {post.title}
         </h1>
 
-        <div className="flex items-center space-x-4 text-xs text-slate-500 pt-1">
-          <span className="flex items-center">
-            <Clock className="mr-1.5 h-3.5 w-3.5 text-slate-400" />
-            {post.readingTime}
-          </span>
-          <span>•</span>
-          <span className="flex items-center">
-            <Calendar className="mr-1.5 h-3.5 w-3.5 text-slate-400" />
-            {post.publishedAt
-              ? new Intl.DateTimeFormat("en-US", {
-                  month: "long",
-                  day: "numeric",
-                  year: "numeric",
-                }).format(new Date(post.publishedAt))
-              : "Recently published"}
-          </span>
+        <div className="flex items-center gap-2 font-mono text-[11px] text-zinc-400">
+          <span>{formattedDate}</span>
+          <span>·</span>
+          <span>{post.readingTime || "4 min read"}</span>
         </div>
-
-        <p className="text-lg text-slate-600 leading-relaxed font-normal pt-2">
-          {post.excerpt}
-        </p>
       </header>
-
-      {/* Main Content Render */}
-      <div
-        className="prose prose-slate max-w-none pt-8 border-t border-slate-100 prose-headings:font-bold prose-headings:text-slate-900 prose-p:text-slate-600 prose-p:leading-relaxed prose-a:text-blue-600 prose-code:bg-slate-100 prose-code:text-slate-800 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-pre:bg-slate-900 prose-pre:text-slate-100"
-        dangerouslySetInnerHTML={{ __html: post.contentHtml }}
-      />
     </>
   );
 }
 
-/**
- * 2. PostStatsHole — Dynamic request-time "hole" streamed via Suspense
- */
+async function PostBodyContent({ slug }: { slug: string }) {
+  "use cache: remote";
+  cacheTag("posts", `post:${slug}`);
+  cacheLife("weeks");
+
+  let post = null;
+  try {
+    post = await prisma.post.findUnique({
+      where: { slug, status: "PUBLISHED" },
+      select: { excerpt: true, contentHtml: true },
+    });
+  } catch {
+    // DB offline
+  }
+
+  if (!post) return null;
+
+  return (
+    <div className="space-y-4">
+      <p className="text-[13.5px] sm:text-[15px] font-medium text-zinc-900 dark:text-white leading-relaxed">
+        {post.excerpt}
+      </p>
+      <ArticleContent html={post.contentHtml} />
+    </div>
+  );
+}
+
 async function PostStatsHole({ slug }: { slug: string }) {
-  await connection(); // Declares request-time dynamic execution
+  await connection();
 
   const reqHeaders = await headers();
   const forwardedFor = reqHeaders.get("x-forwarded-for");
   const ip = forwardedFor ? forwardedFor.split(",")[0].trim() : "127.0.0.1";
   const userAgent = reqHeaders.get("user-agent") || "";
-  const visitorHash = Buffer.from(`${ip}-${userAgent}`).toString("base64").slice(0, 16);
+  const visitorHash = Buffer.from(`${ip}-${userAgent}`)
+    .toString("base64")
+    .slice(0, 16);
 
-  // Increment view count in Redis with 1-hr visitor deduplication
   const { views } = await incrementPostView(slug, visitorHash);
   const { likes } = await getPostLikes(slug);
 
   return (
-    <div className="flex items-center justify-between py-4 border-y border-slate-100">
-      <div className="flex items-center space-x-2 text-xs text-slate-500">
-        <Eye className="h-4 w-4 text-slate-400" />
-        <span>
-          {views.toLocaleString()} {views === 1 ? "view" : "views"}
+    <div className="px-3.5 py-2.5 rounded-2xl bento-card flex items-center justify-between">
+      <div className="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-300">
+        <span className="w-2 h-2 rounded-full bg-emerald-400" />
+        <span className="font-mono font-semibold">
+          {views.toLocaleString()}
         </span>
+        <span className="text-[11px] text-zinc-400">deduplicated views</span>
       </div>
 
       <LikeButton slug={slug} initialLikes={likes} />

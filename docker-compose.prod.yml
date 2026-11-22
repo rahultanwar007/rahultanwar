@@ -72,14 +72,14 @@ services:
       - DATABASE_URL=postgresql://${POSTGRES_USER:-portfolio}:${POSTGRES_PASSWORD:-portfolio}@postgres:5432/${POSTGRES_DB:-portfolio}
       - REDIS_URL=redis://redis:6379
       - BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET}
-      - BETTER_AUTH_URL=${BETTER_AUTH_URL:-https://${DOMAIN_NAME:-localhost}}
+      - BETTER_AUTH_URL=${BETTER_AUTH_URL:-https://${DOMAIN_NAME:-tnwr.in}}
       - STORAGE_PROVIDER=${STORAGE_PROVIDER:-cloudinary}
-      - CLOUDINARY_CLOUD_NAME=${CLOUDINARY_CLOUD_NAME}
-      - CLOUDINARY_API_KEY=${CLOUDINARY_API_KEY}
-      - CLOUDINARY_API_SECRET=${CLOUDINARY_API_SECRET}
-      - RESEND_API_KEY=${RESEND_API_KEY}
+      - CLOUDINARY_CLOUD_NAME=${CLOUDINARY_CLOUD_NAME:-}
+      - CLOUDINARY_API_KEY=${CLOUDINARY_API_KEY:-}
+      - CLOUDINARY_API_SECRET=${CLOUDINARY_API_SECRET:-}
+      - RESEND_API_KEY=${RESEND_API_KEY:-}
       - CONTACT_EMAIL=${CONTACT_EMAIL:-tanwar.rahul95@gmail.com}
-      - NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL:-https://${DOMAIN_NAME:-localhost}}
+      - NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL:-https://${DOMAIN_NAME:-tnwr.in}}
     depends_on:
       postgres:
         condition: service_healthy
@@ -111,7 +111,7 @@ services:
       - caddy_data:/data
       - caddy_config:/config
     environment:
-      DOMAIN_NAME: ${DOMAIN_NAME:-localhost}
+      DOMAIN_NAME: ${DOMAIN_NAME:-tnwr.in}
       ACME_EMAIL: ${ACME_EMAIL:-tanwar.rahul95@gmail.com}
     depends_on:
       - app

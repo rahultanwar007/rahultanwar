@@ -3,11 +3,14 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { signOut } from "@/lib/auth-client";
-import { Button } from "@/components/ui/button";
 import { LogOut, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
-export function AdminSignOutButton() {
+export function AdminSignOutButton({
+  showLabel = false,
+}: {
+  showLabel?: boolean;
+}) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
 
@@ -25,19 +28,24 @@ export function AdminSignOutButton() {
   }
 
   return (
-    <Button
-      variant="outline"
+    <button
+      type="button"
       onClick={handleSignOut}
       disabled={loading}
-      className="border-slate-300 text-slate-700 hover:bg-slate-100"
+      title="Sign Out"
+      aria-label="Sign Out"
+      className={
+        showLabel
+          ? "w-full py-2 px-3 rounded-xl text-xs font-medium text-rose-500 hover:bg-rose-500/10 flex items-center gap-2 transition disabled:opacity-50"
+          : "p-1.5 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-white/5 transition disabled:opacity-50"
+      }
     >
       {loading ? (
-        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+        <Loader2 className="h-3.5 w-3.5 animate-spin" />
       ) : (
-        <LogOut className="mr-2 h-4 w-4" />
+        <LogOut className="h-3.5 w-3.5" />
       )}
-      Sign Out
-    </Button>
+      {showLabel && <span>Sign Out</span>}
+    </button>
   );
 }
-

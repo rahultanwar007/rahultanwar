@@ -1,18 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { createPostAction, updatePostAction, type PostInput } from "@/lib/actions/admin";
-import { TiptapEditor } from "@/components/admin/tiptap-editor";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { toast } from "sonner";
-import { Loader2, ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import {
+  createPostAction,
+  updatePostAction,
+  type PostInput,
+} from "@/lib/actions/admin";
+import { TiptapEditor } from "@/components/admin/tiptap-editor";
+import { toast } from "sonner";
+import { Loader2 } from "lucide-react";
 
 export function PostForm({
   postId,
@@ -27,9 +25,11 @@ export function PostForm({
   const [title, setTitle] = useState(initialData?.title || "");
   const [slug, setSlug] = useState(initialData?.slug || "");
   const [excerpt, setExcerpt] = useState(initialData?.excerpt || "");
-  const [contentHtml, setContentHtml] = useState(initialData?.contentHtml || "<p></p>");
+  const [contentHtml, setContentHtml] = useState(
+    initialData?.contentHtml || "<p></p>"
+  );
   const [tagsStr, setTagsStr] = useState(
-    initialData?.tags ? initialData.tags.join(", ") : "Web Development, Next.js"
+    initialData?.tags ? initialData.tags.join(", ") : "Architecture, Next.js"
   );
   const [status, setStatus] = useState<"DRAFT" | "PUBLISHED">(
     initialData?.status || "PUBLISHED"
@@ -67,10 +67,10 @@ export function PostForm({
     try {
       if (postId) {
         await updatePostAction(postId, payload);
-        toast.success("Article updated successfully");
+        toast.success("Article updated");
       } else {
         await createPostAction(payload);
-        toast.success("Article published successfully");
+        toast.success("Article published");
       }
       router.push("/admin/posts");
       router.refresh();
@@ -83,150 +83,181 @@ export function PostForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-8 max-w-5xl">
+    <form onSubmit={handleSubmit} className="space-y-6 max-w-5xl">
       <div className="flex items-center justify-between">
         <Link
           href="/admin/posts"
-          className="text-xs font-semibold text-slate-500 hover:text-slate-900 flex items-center"
+          className="text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition"
         >
-          <ArrowLeft className="mr-1 h-3.5 w-3.5" />
-          <span>Back to Articles</span>
+          ← Articles
         </Link>
-        <Button
+
+        <button
           type="submit"
           disabled={loading}
-          className="bg-blue-600 hover:bg-blue-700 text-white font-medium"
+          className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition flex items-center gap-2 disabled:opacity-60"
         >
-          {loading ? (
-            <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              Saving...
-            </>
-          ) : postId ? (
-            "Update Article"
-          ) : (
-            "Publish Article"
-          )}
-        </Button>
+          {loading && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+          <span>{postId ? "Save & Revalidate Blog" : "Publish Article"}</span>
+        </button>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Editor Main Column */}
-        <div className="lg:col-span-8 space-y-6">
-          <Card className="border-slate-200 bg-white shadow-sm">
-            <CardHeader>
-              <CardTitle className="text-base">Article Content</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-5">
-              <div className="space-y-1.5">
-                <Label htmlFor="title">Title *</Label>
-                <Input
-                  id="title"
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  placeholder="e.g. Architecting High-Performance Next.js 16 Applications"
-                  required
-                />
-              </div>
+        <div className="lg:col-span-8">
+          <div className="p-5 rounded-2xl bento-card space-y-4">
+            <h2 className="font-display text-sm font-bold text-zinc-900 dark:text-white">
+              Article Content
+            </h2>
 
-              <div className="space-y-1.5">
-                <Label htmlFor="slug">Slug (URL)</Label>
-                <Input
-                  id="slug"
-                  value={slug}
-                  onChange={(e) => setSlug(e.target.value)}
-                  placeholder="auto-generated-from-title"
-                />
-              </div>
+            <div>
+              <label
+                htmlFor="title"
+                className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+              >
+                Article Title *
+              </label>
+              <input
+                id="title"
+                type="text"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="Distributed Consensus in Practice..."
+                required
+                className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-indigo-500"
+              />
+            </div>
 
-              <div className="space-y-1.5">
-                <Label htmlFor="excerpt">Excerpt / Summary *</Label>
-                <Textarea
-                  id="excerpt"
-                  rows={3}
-                  value={excerpt}
-                  onChange={(e) => setExcerpt(e.target.value)}
-                  placeholder="Brief summary shown on the blog index and search results..."
-                  required
-                />
-              </div>
+            <div>
+              <label
+                htmlFor="slug"
+                className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+              >
+                Slug (URL)
+              </label>
+              <input
+                id="slug"
+                type="text"
+                value={slug}
+                onChange={(e) => setSlug(e.target.value)}
+                placeholder="auto-generated-from-title"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 font-mono text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-indigo-500"
+              />
+            </div>
 
-              <div className="space-y-1.5 pt-2">
-                <Label>Body (Rich Text Editor)</Label>
-                <TiptapEditor
-                  content={contentHtml}
-                  onChange={setContentHtml}
-                />
-              </div>
-            </CardContent>
-          </Card>
+            <div>
+              <label
+                htmlFor="excerpt"
+                className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+              >
+                Excerpt / Summary *
+              </label>
+              <textarea
+                id="excerpt"
+                rows={3}
+                value={excerpt}
+                onChange={(e) => setExcerpt(e.target.value)}
+                placeholder="Brief summary shown on the blog index and search results..."
+                required
+                className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-indigo-500"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1.5">
+                Tiptap Rich Editor
+              </label>
+              <TiptapEditor content={contentHtml} onChange={setContentHtml} />
+            </div>
+          </div>
         </div>
 
         {/* Sidebar Settings Column */}
-        <div className="lg:col-span-4 space-y-6">
-          <Card className="border-slate-200 bg-white shadow-sm">
-            <CardHeader>
-              <CardTitle className="text-base">Publishing</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="space-y-1.5">
-                <Label htmlFor="status">Status</Label>
-                <Select
-                  value={status}
-                  onValueChange={(val) => val && setStatus(val as "DRAFT" | "PUBLISHED")}
-                >
-                  <SelectTrigger id="status">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="PUBLISHED">Published</SelectItem>
-                    <SelectItem value="DRAFT">Draft</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
+        <div className="lg:col-span-4 space-y-5">
+          <div className="p-5 rounded-2xl bento-card space-y-4">
+            <h2 className="font-display text-sm font-bold text-zinc-900 dark:text-white">
+              Publishing
+            </h2>
 
-              <div className="space-y-1.5">
-                <Label htmlFor="tags">Tags (comma-separated)</Label>
-                <Input
-                  id="tags"
-                  value={tagsStr}
-                  onChange={(e) => setTagsStr(e.target.value)}
-                  placeholder="Next.js, TypeScript, PostgreSQL"
-                />
-              </div>
-            </CardContent>
-          </Card>
+            <div>
+              <label
+                htmlFor="status"
+                className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+              >
+                Status
+              </label>
+              <select
+                id="status"
+                value={status}
+                onChange={(e) =>
+                  setStatus(e.target.value as "DRAFT" | "PUBLISHED")
+                }
+                className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-indigo-500"
+              >
+                <option value="PUBLISHED">PUBLISHED</option>
+                <option value="DRAFT">DRAFT</option>
+              </select>
+            </div>
 
-          <Card className="border-slate-200 bg-white shadow-sm">
-            <CardHeader>
-              <CardTitle className="text-base">SEO & Metadata</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="space-y-1.5">
-                <Label htmlFor="seoTitle">Custom Meta Title</Label>
-                <Input
-                  id="seoTitle"
-                  value={seoTitle}
-                  onChange={(e) => setSeoTitle(e.target.value)}
-                  placeholder="Defaults to article title"
-                />
-              </div>
+            <div>
+              <label
+                htmlFor="tags"
+                className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+              >
+                Tags (comma-separated)
+              </label>
+              <input
+                id="tags"
+                type="text"
+                value={tagsStr}
+                onChange={(e) => setTagsStr(e.target.value)}
+                placeholder="Architecture, Next.js"
+                className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 font-mono text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-indigo-500"
+              />
+            </div>
+          </div>
 
-              <div className="space-y-1.5">
-                <Label htmlFor="seoDescription">Custom Meta Description</Label>
-                <Textarea
-                  id="seoDescription"
-                  rows={3}
-                  value={seoDescription}
-                  onChange={(e) => setSeoDescription(e.target.value)}
-                  placeholder="Defaults to article excerpt"
-                />
-              </div>
-            </CardContent>
-          </Card>
+          <div className="p-5 rounded-2xl bento-card space-y-4">
+            <h2 className="font-display text-sm font-bold text-zinc-900 dark:text-white">
+              SEO &amp; Metadata
+            </h2>
+
+            <div>
+              <label
+                htmlFor="seoTitle"
+                className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+              >
+                Custom Meta Title
+              </label>
+              <input
+                id="seoTitle"
+                type="text"
+                value={seoTitle}
+                onChange={(e) => setSeoTitle(e.target.value)}
+                placeholder="Defaults to article title"
+                className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-indigo-500"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="seoDescription"
+                className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+              >
+                Custom Meta Description
+              </label>
+              <textarea
+                id="seoDescription"
+                rows={3}
+                value={seoDescription}
+                onChange={(e) => setSeoDescription(e.target.value)}
+                placeholder="Defaults to article excerpt"
+                className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-indigo-500"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </form>
   );
 }
-

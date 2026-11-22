@@ -1,11 +1,13 @@
 import React from "react";
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://tnwr.in";
+
 export function PersonJsonLd() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Rahul Tanwar",
-    url: "https://rahultanwar.dev",
+    url: SITE_URL,
     jobTitle: "Software Engineer & Freelance Full-Stack Developer",
     sameAs: [
       "https://github.com/rahultanwar",
@@ -51,11 +53,11 @@ export function ArticleJsonLd({
     datePublished: publishedAt,
     dateModified: publishedAt,
     url,
-    image: imageUrl || "https://rahultanwar.dev/og.png",
+    image: imageUrl || `${SITE_URL}/og.png`,
     author: {
       "@type": "Person",
       name: "Rahul Tanwar",
-      url: "https://rahultanwar.dev",
+      url: SITE_URL,
     },
   };
 

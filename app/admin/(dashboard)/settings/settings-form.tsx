@@ -2,15 +2,13 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { updateSiteSettingsAction, uploadResumeAction } from "@/lib/actions/admin";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+import {
+  updateSiteSettingsAction,
+  uploadResumeAction,
+} from "@/lib/actions/admin";
 import { Switch } from "@/components/ui/switch";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { toast } from "sonner";
-import { Loader2, Save, FileText, ExternalLink, Download } from "lucide-react";
+import { Loader2 } from "lucide-react";
 
 export interface SettingsData {
   heroTitle: string;
@@ -23,295 +21,316 @@ export interface SettingsData {
   defaultSeoTitle?: string | null;
   defaultSeoDescription?: string | null;
   resumeUrl?: string | null;
+  resumeLabel?: string | null;
   resumeDownloads?: number;
 }
 
-export function SettingsForm({ initialSettings }: { initialSettings: SettingsData }) {
-  const router = useRouter();
-  const [loading, setLoading] = useState(false);
+  export function SettingsForm({
+    initialSettings,
+  }: {
+    initialSettings: SettingsData;
+  }) {
+    const router = useRouter();
+    const [loading, setLoading] = useState(false);
 
-  const [heroTitle, setHeroTitle] = useState(initialSettings.heroTitle);
-  const [heroSubtitle, setHeroSubtitle] = useState(initialSettings.heroSubtitle);
-  const [availableForWork, setAvailableForWork] = useState(initialSettings.availableForWork);
-  const [availabilityText, setAvailabilityText] = useState(initialSettings.availabilityText);
-  const [email, setEmail] = useState(initialSettings.email);
-  const [githubUrl, setGithubUrl] = useState(initialSettings.githubUrl || "");
-  const [linkedinUrl, setLinkedinUrl] = useState(initialSettings.linkedinUrl || "");
-  const [defaultSeoTitle, setDefaultSeoTitle] = useState(initialSettings.defaultSeoTitle || "");
-  const [defaultSeoDescription, setDefaultSeoDescription] = useState(
-    initialSettings.defaultSeoDescription || ""
-  );
-  const [resumeUrl, setResumeUrl] = useState(initialSettings.resumeUrl || null);
-  const [resumeLoading, setResumeLoading] = useState(false);
+    const [heroTitle, setHeroTitle] = useState(initialSettings.heroTitle);
+    const [heroSubtitle, setHeroSubtitle] = useState(
+      initialSettings.heroSubtitle
+    );
+    const [availableForWork, setAvailableForWork] = useState(
+      initialSettings.availableForWork
+    );
+    const [availabilityText, setAvailabilityText] = useState(
+      initialSettings.availabilityText
+    );
+    const [email, setEmail] = useState(initialSettings.email);
+    const [githubUrl, setGithubUrl] = useState(initialSettings.githubUrl || "");
+    const [linkedinUrl, setLinkedinUrl] = useState(
+      initialSettings.linkedinUrl || ""
+    );
+    const [defaultSeoTitle, setDefaultSeoTitle] = useState(
+      initialSettings.defaultSeoTitle || ""
+    );
+    const [defaultSeoDescription, setDefaultSeoDescription] = useState(
+      initialSettings.defaultSeoDescription || ""
+    );
+    const [resumeUrl, setResumeUrl] = useState(
+      initialSettings.resumeUrl || null
+    );
+    const [resumeLoading, setResumeLoading] = useState(false);
 
-  async function handleResumeUpload(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (!file) return;
+    async function handleResumeUpload(e: React.ChangeEvent<HTMLInputElement>) {
+      const file = e.target.files?.[0];
+      if (!file) return;
 
-    setResumeLoading(true);
-    const formData = new FormData();
-    formData.append("file", file);
+      setResumeLoading(true);
+      const formData = new FormData();
+      formData.append("file", file);
 
-    try {
-      const res = await uploadResumeAction(formData);
-      setResumeUrl(res.url);
-      toast.success("Resume PDF uploaded successfully!");
-      router.refresh();
-    } catch {
-      toast.error("Failed to upload resume PDF");
-    } finally {
-      setResumeLoading(false);
+      try {
+        const res = await uploadResumeAction(formData);
+        setResumeUrl(res.url);
+        toast.success("Uploaded new Resume PDF to /api/resume");
+        router.refresh();
+      } catch {
+        toast.error("Failed to upload resume PDF");
+      } finally {
+        setResumeLoading(false);
+      }
     }
-  }
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setLoading(true);
+    async function handleSubmit(e: React.FormEvent) {
+      e.preventDefault();
+      setLoading(true);
 
-    try {
-      await updateSiteSettingsAction({
-        heroTitle,
-        heroSubtitle,
-        availableForWork,
-        availabilityText,
-        email,
-        githubUrl: githubUrl || undefined,
-        linkedinUrl: linkedinUrl || undefined,
-        defaultSeoTitle: defaultSeoTitle || undefined,
-        defaultSeoDescription: defaultSeoDescription || undefined,
-      });
+      try {
+        await updateSiteSettingsAction({
+          heroTitle,
+          heroSubtitle,
+          availableForWork,
+          availabilityText,
+          email,
+          githubUrl: githubUrl || undefined,
+          linkedinUrl: linkedinUrl || undefined,
+          defaultSeoTitle: defaultSeoTitle || undefined,
+          defaultSeoDescription: defaultSeoDescription || undefined,
+        });
 
-      toast.success("Site settings updated successfully");
-      router.refresh();
-    } catch {
-      toast.error("Failed to update site settings");
-    } finally {
-      setLoading(false);
+        toast.success("Settings saved! Public hero updated");
+        router.refresh();
+      } catch {
+        toast.error("Failed to update site settings");
+      } finally {
+        setLoading(false);
+      }
     }
-  }
 
-  return (
-    <form onSubmit={handleSubmit} className="space-y-6 max-w-4xl">
-      <div className="flex justify-end">
-        <Button
-          type="submit"
-          disabled={loading}
-          className="bg-blue-600 hover:bg-blue-700 text-white font-medium"
-        >
-          {loading ? (
-            <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              Saving...
-            </>
-          ) : (
-            <>
-              <Save className="mr-2 h-4 w-4" />
-              Save Settings
-            </>
-          )}
-        </Button>
-      </div>
+    const inputCls =
+      "w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-indigo-500";
 
-      {/* Availability Status */}
-      <Card className="border-slate-200 bg-white shadow-sm">
-        <CardHeader>
-          <CardTitle className="text-base">Availability & Status</CardTitle>
-          <CardDescription>
-            Controls the green availability pill on the homepage and navbar.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="flex items-center justify-between">
-            <div className="space-y-0.5">
-              <Label htmlFor="available">Available for Work Toggle</Label>
-              <div className="text-xs text-slate-500">
-                Displays green pulsing status badge
-              </div>
-            </div>
-            <Switch
-              id="available"
-              checked={availableForWork}
-              onCheckedChange={setAvailableForWork}
-            />
-          </div>
+    return (
+                <form onSubmit={handleSubmit} className="space-y-5 max-w-4xl">
+                  {/* Availability & Hero Settings */}
+                  <div className="p-5 rounded-2xl bento-card space-y-4">
+                    <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-white/[0.06]">
+                      <div>
+                        <div className="text-xs sm:text-sm font-semibold text-zinc-900 dark:text-white">
+                          Availability Status Pill
+                        </div>
+                        <div className="text-[11px] text-zinc-400">
+                          Controls the green pulsing status badge in navbar &amp; hero
+                        </div>
+                      </div>
+                      <Switch
+                        id="available"
+                        checked={availableForWork}
+                        onCheckedChange={setAvailableForWork}
+                      />
+                    </div>
 
-          <div className="space-y-1.5 pt-2">
-            <Label htmlFor="availabilityText">Availability Badge Text</Label>
-            <Input
-              id="availabilityText"
-              value={availabilityText}
-              onChange={(e) => setAvailabilityText(e.target.value)}
-              placeholder="e.g. Available for new projects"
-            />
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Hero Copy */}
-      <Card className="border-slate-200 bg-white shadow-sm">
-        <CardHeader>
-          <CardTitle className="text-base">Homepage Hero</CardTitle>
-          <CardDescription>
-            Main headline and supporting description on the homepage.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-1.5">
-            <Label htmlFor="heroTitle">Hero Headline</Label>
-            <Input
-              id="heroTitle"
-              value={heroTitle}
-              onChange={(e) => setHeroTitle(e.target.value)}
-              required
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <Label htmlFor="heroSubtitle">Hero Subtitle</Label>
-            <Textarea
-              id="heroSubtitle"
-              rows={3}
-              value={heroSubtitle}
-              onChange={(e) => setHeroSubtitle(e.target.value)}
-              required
-            />
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Contact & Socials */}
-      <Card className="border-slate-200 bg-white shadow-sm">
-        <CardHeader>
-          <CardTitle className="text-base">Contact & Social Profiles</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-1.5">
-            <Label htmlFor="email">Public Contact Email</Label>
-            <Input
-              id="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <Label htmlFor="github">GitHub Profile URL</Label>
-              <Input
-                id="github"
-                type="url"
-                value={githubUrl}
-                onChange={(e) => setGithubUrl(e.target.value)}
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <Label htmlFor="linkedin">LinkedIn Profile URL</Label>
-              <Input
-                id="linkedin"
-                type="url"
-                value={linkedinUrl}
-                onChange={(e) => setLinkedinUrl(e.target.value)}
-              />
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Default SEO */}
-      <Card className="border-slate-200 bg-white shadow-sm">
-        <CardHeader>
-          <CardTitle className="text-base">Search Engine Optimization (SEO)</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-1.5">
-            <Label htmlFor="defaultSeoTitle">Default Meta Title</Label>
-            <Input
-              id="defaultSeoTitle"
-              value={defaultSeoTitle}
-              onChange={(e) => setDefaultSeoTitle(e.target.value)}
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <Label htmlFor="defaultSeoDescription">Default Meta Description</Label>
-            <Textarea
-              id="defaultSeoDescription"
-              rows={3}
-              value={defaultSeoDescription}
-              onChange={(e) => setDefaultSeoDescription(e.target.value)}
-            />
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Curriculum Vitae (Resume) */}
-      <Card className="border-slate-200 bg-white shadow-sm">
-        <CardHeader>
-          <CardTitle className="text-base flex items-center justify-between">
-            <span>Curriculum Vitae (Resume)</span>
-            <span className="text-xs font-normal text-slate-500 flex items-center">
-              <Download className="mr-1 h-3.5 w-3.5" />
-              {initialSettings.resumeDownloads || 0} total downloads
-            </span>
-          </CardTitle>
-          <CardDescription>
-            Upload your CV PDF. The public &quot;Download Resume&quot; link and &lt;code&gt;/api/resume&lt;/code&gt; endpoint always serve the latest uploaded file and track download metrics.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          {resumeUrl ? (
-            <div className="p-3 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-between">
-              <div className="flex items-center space-x-2">
-                <FileText className="h-5 w-5 text-blue-600" />
                 <div>
-                  <div className="text-xs font-medium text-slate-800">Current Resume Active</div>
-                  <a
-                    href={resumeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[11px] text-blue-600 hover:underline flex items-center"
+                  <label
+                    htmlFor="availabilityText"
+                    className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
                   >
-                    <span>View current file</span>
-                    <ExternalLink className="h-3 w-3 ml-1" />
-                  </a>
+                    Availability Badge Copy
+                  </label>
+                  <input
+                    id="availabilityText"
+                    type="text"
+                    value={availabilityText}
+                    onChange={(e) => setAvailabilityText(e.target.value)}
+                    className={inputCls}
+                  />
+                </div>
+
+                    <div>
+                      <label
+                        htmlFor="heroTitle"
+                        className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+                      >
+                        Hero Headline
+                      </label>
+                      <input
+                        id="heroTitle"
+                        type="text"
+                        value={heroTitle}
+                        onChange={(e) => setHeroTitle(e.target.value)}
+                        required
+                        className={inputCls}
+                      />
+                    </div>
+
+                <div>
+                  <label
+                    htmlFor="heroSubtitle"
+                    className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+                  >
+                    Hero Subtitle
+                  </label>
+                  <textarea
+                    id="heroSubtitle"
+                    rows={2}
+                    value={heroSubtitle}
+                    onChange={(e) => setHeroSubtitle(e.target.value)}
+                    required
+                    className={inputCls}
+                  />
                 </div>
               </div>
-              <a
-                href="/api/resume"
-                target="_blank"
-                className="text-xs font-medium text-slate-700 bg-white border border-slate-200 px-2.5 py-1 rounded shadow-xs hover:bg-slate-50"
-              >
-                Test Download URL
-              </a>
-            </div>
-          ) : (
-            <div className="text-xs text-amber-600 bg-amber-50 p-2.5 rounded-lg border border-amber-200">
-              No resume PDF currently uploaded.
-            </div>
-          )}
 
-          <div className="space-y-1.5">
-            <Label htmlFor="resumeFile" className="text-xs">
-              Upload New Resume PDF
-            </Label>
-            <div className="flex items-center space-x-3">
-              <Input
-                id="resumeFile"
-                type="file"
-                accept=".pdf,application/pdf"
-                onChange={handleResumeUpload}
-                disabled={resumeLoading}
-                className="text-xs cursor-pointer"
-              />
-              {resumeLoading && <Loader2 className="h-4 w-4 animate-spin text-blue-600" />}
+              {/* Contact & Socials */}
+                  <div className="p-5 rounded-2xl bento-card space-y-4">
+                    <h2 className="font-display text-sm font-bold text-zinc-900 dark:text-white">
+                      Contact &amp; Social Profiles
+                    </h2>
+
+                      <div>
+                        <label
+                          htmlFor="email"
+                          className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+                        >
+                          Public Contact Email
+                        </label>
+                        <input
+                          id="email"
+                          type="email"
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          required
+                          className={inputCls}
+                        />
+                      </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      <div>
+                        <label
+                          htmlFor="github"
+                          className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+                        >
+                          GitHub Profile URL
+                        </label>
+                        <input
+                          id="github"
+                          type="url"
+                          value={githubUrl}
+                          onChange={(e) => setGithubUrl(e.target.value)}
+                          className={inputCls}
+                        />
+                      </div>
+
+          <div>
+                          <label
+                            htmlFor="linkedin"
+                            className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+                          >
+                            LinkedIn Profile URL
+                          </label>
+                          <input
+                            id="linkedin"
+                            type="url"
+                            value={linkedinUrl}
+                            onChange={(e) => setLinkedinUrl(e.target.value)}
+                            className={inputCls}
+                          />
+                        </div>
+                  </div>
+                </div>
+
+                {/* SEO Defaults */}
+                <div className="p-5 rounded-2xl bento-card space-y-4">
+                  <h2 className="font-display text-sm font-bold text-zinc-900 dark:text-white">
+                    Search Engine Optimization (SEO)
+                  </h2>
+
+                  <div>
+                    <label
+                      htmlFor="defaultSeoTitle"
+                      className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+                    >
+                      Default Meta Title
+                    </label>
+                    <input
+                      id="defaultSeoTitle"
+                      type="text"
+                      value={defaultSeoTitle}
+                      onChange={(e) => setDefaultSeoTitle(e.target.value)}
+                      className={inputCls}
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="defaultSeoDescription"
+                      className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+                    >
+                      Default Meta Description
+                    </label>
+                    <textarea
+                      id="defaultSeoDescription"
+                      rows={2}
+                      value={defaultSeoDescription}
+                      onChange={(e) => setDefaultSeoDescription(e.target.value)}
+                      className={inputCls}
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 disabled:opacity-60"
+                  >
+                    {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+                    <span>Save &amp; Purge Cache Tag: settings</span>
+                  </button>
+                </div>
+
+                {/* Curriculum Vitae (Resume) */}
+                    <div className="p-5 rounded-2xl bento-card space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="font-display text-sm font-bold text-zinc-900 dark:text-white">
+                          Active Curriculum Vitae
+                        </span>
+                        <span className="font-mono text-xs text-emerald-500">
+                          {initialSettings.resumeDownloads || 0} downloads
+                        </span>
+                      </div>
+
+                <div className="font-mono text-xs text-zinc-400">
+                  {resumeUrl
+                    ? initialSettings.resumeLabel || resumeUrl
+                    : "No resume PDF currently uploaded."}
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                  <a
+                    href="/api/resume"
+                    target="_blank"
+                    className="py-2.5 px-3 rounded-xl bg-zinc-100 dark:bg-white/[0.07] text-xs font-medium text-zinc-900 dark:text-zinc-100 text-center hover:bg-zinc-200 dark:hover:bg-white/15 transition"
+                  >
+                    Test /api/resume
+                  </a>
+
+                  <label className="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold text-center cursor-pointer transition flex items-center justify-center gap-2">
+                    {resumeLoading ? (
+                      <>
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        <span>Uploading PDF...</span>
+                      </>
+                    ) : (
+                      <span>Upload New PDF</span>
+                    )}
+                    <input
+                      id="resumeFile"
+                      type="file"
+                      accept=".pdf,application/pdf"
+                      onChange={handleResumeUpload}
+                      disabled={resumeLoading}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
             </div>
-          </div>
-        </CardContent>
-      </Card>
-    </form>
-  );
+          </form>
+          );
 }
-

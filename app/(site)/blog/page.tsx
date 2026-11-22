@@ -1,13 +1,12 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { getPosts, getAllTags } from "@/lib/queries/site";
-import { Badge } from "@/components/ui/badge";
-import { Clock, Calendar, ChevronRight } from "lucide-react";
+import { BlogExplorer } from "@/components/site/blog-explorer";
 
 export const metadata = {
-  title: "Blog & Engineering Notes | Rahul Tanwar",
+  title: "Engineering Blog & Notes | Rahul Tanwar",
   description:
-    "Practical guides and technical notes on full-stack development, Next.js 16, TypeScript, database architecture, and building production applications.",
+    "Notes on systems architecture, Next.js internals, PostgreSQL scalability, and production performance.",
 };
 
 export default function BlogPage({
@@ -16,15 +15,13 @@ export default function BlogPage({
   searchParams?: Promise<{ tag?: string }>;
 }) {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-12">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6 md:py-12">
       <Suspense
         fallback={
-          <div className="space-y-8 animate-pulse">
-            <div className="h-10 w-64 bg-slate-200 rounded" />
-            <div className="space-y-4">
-              <div className="h-24 bg-slate-100 rounded-xl" />
-              <div className="h-24 bg-slate-100 rounded-xl" />
-            </div>
+          <div className="space-y-4 animate-pulse">
+            <div className="h-7 w-52 bg-zinc-200 dark:bg-white/10 rounded" />
+            <div className="h-10 w-full bg-zinc-200 dark:bg-white/10 rounded-xl" />
+            <div className="h-32 bg-zinc-200 dark:bg-white/10 rounded-2xl" />
           </div>
         }
       >
@@ -41,126 +38,32 @@ async function BlogContent({
 }) {
   const params = await searchParams;
   const activeTag = params?.tag;
-  const [posts, tags] = await Promise.all([
-    getPosts(activeTag),
-    getAllTags(),
-  ]);
+  const [posts, tags] = await Promise.all([getPosts(), getAllTags()]);
 
   return (
-    <div className="space-y-12">
-      <div className="space-y-4">
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
-          Engineering Notes & Articles
-        </h1>
-        <p className="text-base text-slate-600 leading-relaxed max-w-2xl">
-          Thoughts on full-stack architecture, software craftsmanship, scalable database design, and real-world lessons from shipping production code.
-        </p>
-
-        {/* Tag Filters */}
-        {tags.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2 pt-2">
-            <Link
-              href="/blog"
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                !activeTag
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-              }`}
-            >
-              All Articles
-            </Link>
-            {tags.map((t) => {
-              const isSelected = activeTag === t.slug;
-              return (
-                <Link
-                  key={t.id}
-                  href={`/blog?tag=${t.slug}`}
-                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                    isSelected
-                      ? "bg-blue-600 text-white shadow-sm"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                  }`}
-                >
-                  #{t.name}
-                  {t._count.posts > 0 && (
-                    <span className="ml-1 opacity-70">({t._count.posts})</span>
-                  )}
-                </Link>
-              );
-            })}
-          </div>
-        )}
-      </div>
-
-      {/* Post List */}
-      <div className="divide-y divide-slate-100">
-        {posts.map((post) => (
-          <article
-            key={post.id}
-            className="group py-8 sm:py-10 first:pt-0 space-y-3"
+    <div className="space-y-4">
+      <div>
+        <div className="flex items-center justify-between mb-1">
+          <span className="font-mono text-[10.5px] text-indigo-500 dark:text-indigo-400">
+            /blog
+          </span>
+          <Link
+            href="/feed.xml"
+            className="font-mono text-[10.5px] text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition"
           >
-            <div className="flex items-center space-x-3 text-xs text-slate-500">
-              <span className="flex items-center">
-                <Clock className="mr-1.5 h-3.5 w-3.5" />
-                {post.readingTime}
-              </span>
-              <span>•</span>
-              <span className="flex items-center">
-                <Calendar className="mr-1.5 h-3.5 w-3.5" />
-                {post.publishedAt
-                  ? new Intl.DateTimeFormat("en-US", {
-                      month: "short",
-                      day: "numeric",
-                      year: "numeric",
-                    }).format(new Date(post.publishedAt))
-                  : "Recently"}
-              </span>
-            </div>
+            RSS /feed.xml ↗
+          </Link>
+        </div>
 
-            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
-              <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-            </h2>
-
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              {post.excerpt}
-            </p>
-
-            <div className="flex items-center justify-between pt-2">
-              <div className="flex flex-wrap gap-1.5">
-                {post.tags.map(({ tag }) => (
-                  <Badge
-                    key={tag.id}
-                    variant="outline"
-                    className="bg-slate-50 text-slate-600 border-slate-200 text-xs font-normal"
-                  >
-                    #{tag.name}
-                  </Badge>
-                ))}
-              </div>
-
-              <Link
-                href={`/blog/${post.slug}`}
-                className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center"
-              >
-                <span>Read article</span>
-                <ChevronRight className="ml-0.5 h-3.5 w-3.5" />
-              </Link>
-            </div>
-          </article>
-        ))}
-
-        {posts.length === 0 && (
-          <div className="text-center py-16 space-y-3">
-            <p className="text-slate-500 text-sm">No articles found in this category.</p>
-            <Link
-              href="/blog"
-              className="text-xs font-semibold text-blue-600 hover:underline"
-            >
-              Clear filter
-            </Link>
-          </div>
-        )}
+        <h1 className="font-display text-xl md:text-3xl font-extrabold text-zinc-900 dark:text-white mb-1.5">
+          Engineering Blog
+        </h1>
+        <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+          Notes on systems architecture, Next.js internals, and performance.
+        </p>
       </div>
+
+      <BlogExplorer posts={posts} tags={tags} initialTag={activeTag} />
     </div>
   );
 }

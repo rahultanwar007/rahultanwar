@@ -1,12 +1,10 @@
 import Link from "next/link";
 import { getServicesData } from "@/lib/queries/site";
-import { buttonVariants } from "@/components/ui/button";
-import { CheckCircle2, ChevronRight } from "lucide-react";
 
 export const metadata = {
-  title: "Services & Engineering Capabilities | Rahul Tanwar",
+  title: "Engineering Services & Engagement Models | Rahul Tanwar",
   description:
-    "Full-stack software engineering services: startup MVP development, API and backend architecture, Next.js web applications, and performance tuning.",
+    "High-leverage engineering sprints tailored to product stage: Startup MVP Sprints, Full-Stack Feature Development, and Technical Advisory.",
 };
 
 export default async function ServicesPage() {
@@ -14,179 +12,146 @@ export default async function ServicesPage() {
 
   const engagementModels = [
     {
-      title: "Startup MVP Sprint",
-      duration: "2 - 4 Weeks",
-      description:
-        "Fast-paced sprint turning product specifications or Figma wireframes into a deployed, production-ready MVP with auth, database, and payment integration.",
-      features: [
-        "Complete Next.js App Router architecture",
-        "PostgreSQL database design & migrations",
-        "Authentication & role management",
-        "Pluggable media/file storage",
-        "Deployment to Docker / VPS / Cloud",
+      name: "Startup MVP Sprint",
+      duration: "3–4 Weeks",
+      badge: "Most Popular",
+      deliverables: [
+        "Full-stack Next.js + Postgres architecture",
+        "Auth, Stripe billing & custom Admin CMS",
+        "Automated CI/CD & Vercel/AWS deployment",
       ],
     },
     {
-      title: "Full-Stack Feature Development",
-      duration: "Flexible / Milestone-based",
-      description:
-        "Augmenting your current engineering team to build complex full-stack features, refactor performance bottlenecks, or implement critical integrations.",
-      features: [
-        "Type-safe end-to-end APIs",
-        "Database query optimization & indexing",
-        "Background job & queue integration",
-        "Automated unit & integration tests",
-        "Clean, documented code handover",
+      name: "Full-Stack Feature Development",
+      duration: "Monthly Retainer",
+      badge: "Embedded",
+      deliverables: [
+        "Senior autonomous feature ownership",
+        "End-to-end TypeScript & API implementation",
+        "Async Linear/GitHub sprint velocity",
       ],
     },
     {
-      title: "Technical Advisory & Code Audit",
-      duration: "Ad-hoc / Weekly",
-      description:
-        "In-depth architectural review of your existing web application codebase, identifying scalability bottlenecks, SEO gaps, and security risks.",
-      features: [
-        "Lighthouse & Core Web Vitals audit",
-        "Database schema & query review",
-        "Security & authentication analysis",
-        "Concrete, actionable fix roadmap",
+      name: "Technical Advisory & Code Audit",
+      duration: "1 Week Fixed",
+      badge: "Deep Dive",
+      deliverables: [
+        "PostgreSQL query & p99 latency profiling",
+        "Auth, rate-limiting & security hardening",
+        "Prioritized architectural roadmap",
       ],
     },
   ];
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-20">
-      {/* Header */}
-      <div className="max-w-3xl space-y-4">
-        <div className="text-xs font-bold text-blue-600 uppercase tracking-wider">
-          Offerings
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6 md:py-12 space-y-8">
+      <div>
+        <div className="font-mono text-[10.5px] text-emerald-500 mb-1">
+          /services
         </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
-          Software Engineering Services
+        <h1 className="font-display text-xl md:text-3xl font-extrabold text-zinc-900 dark:text-white mb-1.5">
+          Engineering Services &amp; Engagement Models
         </h1>
-        <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-          I partner with early-stage founders, agencies, and engineering teams to design, build, and ship robust full-stack applications on modern cloud infrastructure.
+        <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+          High-leverage engineering sprints tailored to product stage.
         </p>
       </div>
-
-      {/* Services Grid */}
-      <section className="space-y-6">
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900">
-          Core Capabilities
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {services.map((service, idx) => (
-            <div
-              key={service.id}
-              className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm flex flex-col justify-between"
-            >
-              <div className="space-y-4">
-                <div className="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
-                  0{idx + 1}
-                </div>
-                <h3 className="text-xl font-bold text-slate-900">
-                  {service.title}
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  {service.description}
-                </p>
-              </div>
-
-              {service.features && service.features.length > 0 && (
-                <div className="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-1.5">
-                  {service.features.map((f, i) => (
-                    <span
-                      key={i}
-                      className="text-xs bg-slate-50 text-slate-700 px-2.5 py-1 rounded-md border border-slate-100"
-                    >
-                      {f}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
 
       {/* Engagement Models */}
-      <section className="space-y-8 pt-8 border-t border-slate-200">
-        <div>
-          <div className="text-xs font-bold text-blue-600 uppercase tracking-wider">
-            Collaboration
-          </div>
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900 mt-1">
-            Engagement Formats
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {engagementModels.map((model) => (
-            <div
-              key={model.title}
-              className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm flex flex-col justify-between"
-            >
-              <div className="space-y-4">
-                <div className="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-medium">
-                  {model.duration}
-                </div>
-                <h3 className="text-lg font-bold text-slate-900">
-                  {model.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  {model.description}
-                </p>
-
-                <ul className="space-y-2 pt-2 border-t border-slate-100">
-                  {model.features.map((feat, i) => (
-                    <li
-                      key={i}
-                      className="text-xs text-slate-600 flex items-start"
-                    >
-                      <CheckCircle2 className="mr-2 h-3.5 w-3.5 text-blue-600 shrink-0 mt-0.5" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-3.5 md:gap-6">
+        {engagementModels.map((m) => (
+          <div
+            key={m.name}
+            className="p-5 rounded-2xl bento-card flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <span className="font-mono text-xs text-indigo-600 dark:text-indigo-400 font-medium">
+                  {m.duration}
+                </span>
+                <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-mono text-[10.5px]">
+                  {m.badge}
+                </span>
               </div>
 
-              <div className="mt-6 pt-4">
-                <Link
-                  href="/contact"
-                  className={buttonVariants({
-                    variant: "outline",
-                    size: "sm",
-                    className: "w-full justify-center",
-                  })}
-                >
-                  Inquire About This
-                </Link>
-              </div>
+              <h2 className="font-display text-base font-bold text-zinc-900 dark:text-white mb-3">
+                {m.name}
+              </h2>
+
+              <ul className="space-y-2 mb-5">
+                {m.deliverables.map((d) => (
+                  <li
+                    key={d}
+                    className="flex items-start gap-2 text-xs text-zinc-600 dark:text-zinc-300"
+                  >
+                    <span className="text-emerald-500 font-bold">✓</span>
+                    <span>{d}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-          ))}
-        </div>
+
+            <Link
+              href={`/contact?type=${encodeURIComponent(m.name)}`}
+              className="block w-full py-2.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 text-xs font-semibold text-center hover:opacity-90 transition"
+            >
+              Select {m.name.split(" ")[0]} Sprint →
+            </Link>
+          </div>
+        ))}
       </section>
 
-      {/* CTA Banner */}
-      <div className="rounded-3xl border border-slate-200 bg-slate-900 text-white p-8 sm:p-12 text-center space-y-4">
-        <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-          Ready to kick off your project?
-        </h2>
-        <p className="text-sm text-slate-400 max-w-lg mx-auto">
-          Share your product requirements and timeline. I provide upfront estimates with zero obligation.
-        </p>
-        <div className="pt-2">
-          <Link
-            href="/contact"
-            className={buttonVariants({
-              className:
-                "bg-blue-600 hover:bg-blue-500 text-white font-medium inline-flex items-center",
-            })}
-          >
-            <span>Start a Project</span>
-            <ChevronRight className="ml-1 h-4 w-4" />
-          </Link>
-        </div>
-      </div>
+      {/* Core Capabilities from DB */}
+      {services.length > 0 && (
+        <section className="space-y-4 pt-6 border-t border-zinc-200/70 dark:border-white/[0.07]">
+          <div>
+            <div className="font-mono text-[10.5px] uppercase tracking-widest text-indigo-500 dark:text-indigo-400">
+              Core Capabilities
+            </div>
+            <h2 className="font-display text-base md:text-2xl font-bold text-zinc-900 dark:text-white mt-0.5">
+              Technical Domains
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 md:gap-5">
+            {services.map((s, idx) => (
+              <div
+                key={s.id}
+                className="p-4 sm:p-5 rounded-2xl bento-card flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-mono text-[10.5px] font-semibold">
+                      0{idx + 1}
+                    </span>
+                    <span className="font-mono text-[10.5px] text-zinc-400">
+                      {s.icon && s.icon.includes("Week") ? s.icon : "2–4 Wks"}
+                    </span>
+                  </div>
+                  <h3 className="font-display text-sm sm:text-base font-bold text-zinc-900 dark:text-white mb-1.5">
+                    {s.title}
+                  </h3>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
+                    {s.description}
+                  </p>
+                </div>
+                {s.features && s.features.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {s.features.map((f, i) => (
+                      <span
+                        key={i}
+                        className="px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-300 font-mono text-[10px]"
+                      >
+                        {f}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

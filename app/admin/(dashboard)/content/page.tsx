@@ -15,17 +15,23 @@ export default async function AdminContentPage() {
   ]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-          Site Content & Profile
+        <h1 className="font-display text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-white">
+          Site Content &amp; Blocks
         </h1>
-        <p className="text-sm text-slate-500 mt-0.5">
-          Manage services offered, technical skills, career experience, and client testimonials.
+        <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+          No-code structured homepage sections synced directly to PostgreSQL.
         </p>
       </div>
 
-      <Suspense fallback={<div className="p-8 text-center text-slate-400">Loading content...</div>}>
+      <Suspense
+        fallback={
+          <div className="p-8 text-center text-xs text-zinc-400">
+            Loading content blocks...
+          </div>
+        }
+      >
         <ContentManager
           services={services}
           skills={skills}
@@ -36,4 +42,3 @@ export default async function AdminContentPage() {
     </div>
   );
 }
-

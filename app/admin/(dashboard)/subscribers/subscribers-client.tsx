@@ -2,12 +2,11 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { deleteSubscriberAction, toggleSubscriberStatusAction } from "@/lib/actions/admin";
-import { Badge } from "@/components/ui/badge";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import {
+  deleteSubscriberAction,
+  toggleSubscriberStatusAction,
+} from "@/lib/actions/admin";
 import { toast } from "sonner";
-import { Download, Trash2, Mail, CheckCircle2, XCircle, Search } from "lucide-react";
 
 interface SubscriberItem {
   id: string;
@@ -31,7 +30,7 @@ export function SubscribersClient({
   async function handleToggleStatus(id: string, current: boolean) {
     try {
       await toggleSubscriberStatusAction(id, !current);
-      toast.success(!current ? "Marked as subscribed" : "Marked as unsubscribed");
+      toast.success(!current ? "Status → Subscribed" : "Status → Unsubscribed");
       router.refresh();
     } catch {
       toast.error("Failed to update status");
@@ -51,118 +50,74 @@ export function SubscribersClient({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-        <div className="relative w-full sm:w-72">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
-          <Input
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <input
+            type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search subscribers..."
-            className="pl-9 text-xs"
+            placeholder="Search subscriber email..."
+            aria-label="Search subscriber email"
+            className="flex-1 sm:max-w-sm px-3.5 py-2.5 rounded-xl bento-card text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-indigo-500"
           />
+
+          <a
+            href="/api/admin/subscribers/export"
+            download="subscribers.csv"
+            className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold text-center transition shrink-0"
+          >
+            Export CSV
+          </a>
         </div>
 
-        <a
-          href="/api/admin/subscribers/export"
-          download="subscribers.csv"
-          className={buttonVariants({
-            variant: "outline",
-            size: "sm",
-            className: "flex items-center space-x-1.5 text-xs font-semibold",
-          })}
-        >
-          <Download className="h-4 w-4" />
-          <span>Export CSV</span>
-        </a>
-      </div>
-
-      <div className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-slate-50 text-slate-500 border-b border-slate-200 text-xs uppercase font-semibold">
-              <tr>
-                <th className="py-3.5 px-4 sm:px-6">Subscriber</th>
-                <th className="py-3.5 px-4">Status</th>
-                <th className="py-3.5 px-4">Subscribed At</th>
-                <th className="py-3.5 px-4 sm:px-6 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {filtered.map((sub) => (
-                <tr key={sub.id} className="hover:bg-slate-50/50 transition-colors">
-                  <td className="py-4 px-4 sm:px-6">
-                    <div className="flex items-center space-x-2.5">
-                      <div className="h-8 w-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center">
-                        <Mail className="h-4 w-4" />
-                      </div>
-                      <span className="font-medium text-slate-900">{sub.email}</span>
-                    </div>
-                  </td>
-                  <td className="py-4 px-4">
-                    <button
-                      onClick={() => handleToggleStatus(sub.id, sub.subscribed)}
-                      className="cursor-pointer"
+                <div className="divide-y divide-zinc-100 dark:divide-white/[0.06] rounded-2xl bento-card px-4">
+                  {filtered.map((sub) => (
+                    <div
+                      key={sub.id}
+                      className="py-3.5 flex items-center justify-between gap-3"
                     >
-                      <Badge
-                        variant="outline"
-                        className={`text-xs ${
-                          sub.subscribed
-                            ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                            : "bg-slate-100 text-slate-600 border-slate-200"
-                        }`}
-                      >
-                        {sub.subscribed ? "Subscribed" : "Unsubscribed"}
-                      </Badge>
-                    </button>
-                  </td>
-                  <td className="py-4 px-4 text-xs text-slate-500">
-                    {new Date(sub.createdAt).toLocaleDateString("en-US", {
-                      month: "short",
-                      day: "numeric",
-                      year: "numeric",
-                    })}
-                  </td>
-                  <td className="py-4 px-4 sm:px-6 text-right">
-                    <div className="flex items-center justify-end space-x-1">
-                      <Button
-                        variant="ghost"
-                        size="xs"
-                        onClick={() => handleToggleStatus(sub.id, sub.subscribed)}
-                        className="text-slate-400 hover:text-slate-600"
-                        title={sub.subscribed ? "Unsubscribe" : "Re-subscribe"}
-                      >
-                        {sub.subscribed ? (
-                          <XCircle className="h-4 w-4 text-amber-500" />
-                        ) : (
-                          <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-                        )}
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="xs"
-                        onClick={() => handleDelete(sub.id)}
-                        className="text-slate-400 hover:text-rose-600"
-                        title="Delete subscriber"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
+                      <div className="min-w-0">
+                        <div className="text-xs sm:text-sm font-medium text-zinc-900 dark:text-white truncate">
+                          {sub.email}
+                        </div>
+                        <div className="text-[11px] text-zinc-400">
+                          Added{" "}
+                          {new Date(sub.createdAt).toLocaleDateString("en-US", {
+                            month: "short",
+                            day: "numeric",
+                            year: "numeric",
+                          })}
+                        </div>
+                      </div>
 
-              {filtered.length === 0 && (
-                <tr>
-                  <td colSpan={4} className="py-12 text-center text-slate-400">
-                    No subscribers found.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => handleToggleStatus(sub.id, sub.subscribed)}
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${sub.subscribed
+                      ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/25"
+                      : "bg-zinc-500/15 text-zinc-500 dark:text-zinc-400"
+                    }`}
+                >
+                  {sub.subscribed ? "Subscribed" : "Unsubscribed"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDelete(sub.id)}
+                  className="px-2 py-1 rounded-lg text-xs text-rose-500 hover:bg-rose-500/10 transition"
+                  title="Delete subscriber"
+                >
+                  ✕
+                </button>
+              </div>
+          </div>
+        ))}
+
+          {filtered.length === 0 && (
+            <div className="py-10 text-center text-xs text-zinc-400">
+              No subscribers found.
+            </div>
+          )}
         </div>
       </div>
-    </div>
-  );
+      );
 }
-

@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://rahultanwar.dev";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tnwr.in";
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
@@ -43,11 +43,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  // Dynamic projects
-  const projects = await prisma.project.findMany({
-    where: { status: "PUBLISHED" },
-    select: { slug: true, updatedAt: true },
-  });
+  // Dynamic projects & posts
+  let projects: { slug: string; updatedAt: Date }[] = [];
+  let posts: { slug: string; updatedAt: Date; publishedAt: Date | null }[] = [];
+
+  try {
+    [projects, posts] = await Promise.all([
+      prisma.project.findMany({
+        where: { status: "PUBLISHED" },
+        select: { slug: true, updatedAt: true },
+      }),
+      prisma.post.findMany({
+        where: { status: "PUBLISHED" },
+        select: { slug: true, updatedAt: true, publishedAt: true },
+      }),
+    ]);
+  } catch (err) {
+    console.warn("[sitemap] DB unavailable during build:", (err as Error).message);
+  }
 
   const projectRoutes: MetadataRoute.Sitemap = projects.map((p) => ({
     url: `${baseUrl}/projects/${p.slug}`,
@@ -55,12 +68,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "weekly",
     priority: 0.8,
   }));
-
-  // Dynamic posts
-  const posts = await prisma.post.findMany({
-    where: { status: "PUBLISHED" },
-    select: { slug: true, updatedAt: true, publishedAt: true },
-  });
 
   const postRoutes: MetadataRoute.Sitemap = posts.map((p) => ({
     url: `${baseUrl}/blog/${p.slug}`,

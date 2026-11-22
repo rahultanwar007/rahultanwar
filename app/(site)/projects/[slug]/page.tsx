@@ -2,14 +2,9 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getProjectBySlug, getProjects } from "@/lib/queries/site";
 import { ProjectJsonLd } from "@/components/site/json-ld";
-import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
-import {
-  ArrowLeft,
-  ExternalLink,
-  Terminal,
-  ChevronRight,
-} from "lucide-react";
+import { JsonLdInspector } from "@/components/site/json-ld-inspector";
+import { ProjectArchitectureGallery } from "@/components/site/project-architecture-gallery";
+import { getProjectAccent } from "@/components/site/project-diagram";
 
 export async function generateStaticParams() {
   try {
@@ -20,7 +15,7 @@ export async function generateStaticParams() {
   } catch {
     // DB connection offline during build
   }
-  return [{ slug: "flowmetrics-saas-analytics" }];
+  return [{ slug: "careertiger-enterprise-career-platform" }];
 }
 
 export async function generateMetadata({
@@ -44,6 +39,24 @@ export async function generateMetadata({
   };
 }
 
+function splitCaseStudySections(
+  html: string
+): { heading: string; bodyHtml: string }[] {
+  const sections: { heading: string; bodyHtml: string }[] = [];
+  const regex = /<h2[^>]*>([\s\S]*?)<\/h2>([\s\S]*?)(?=<h2[^>]*>|$)/gi;
+  let match: RegExpExecArray | null;
+
+  while ((match = regex.exec(html)) !== null) {
+    const heading = match[1].replace(/<[^>]+>/g, "").trim();
+    const bodyHtml = match[2].trim();
+    if (heading && bodyHtml) {
+      sections.push({ heading, bodyHtml });
+    }
+  }
+
+  return sections;
+}
+
 export default async function ProjectDetailPage({
   params,
 }: {
@@ -56,148 +69,219 @@ export default async function ProjectDetailPage({
     notFound();
   }
 
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tnwr.in";
+  const projectUrl = `${baseUrl}/projects/${project.slug}`;
+  const accent = getProjectAccent(project.category, project.slug);
+  const metricParts = project.metrics ? project.metrics.split("·") : [];
+  const primaryMetric = metricParts[0]?.trim() || "Production Ready";
+  const secondaryMetric = metricParts[1]?.trim() || "99.99% SLA";
+  const parsedSections = project.content
+    ? splitCaseStudySections(project.content)
+    : [];
+
   return (
-    <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-12">
+    <article className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6 md:py-12">
       <ProjectJsonLd
         title={project.title}
         description={project.summary}
-        url={`https://rahultanwar.dev/projects/${project.slug}`}
+        url={projectUrl}
       />
 
-      {/* Back link */}
-      <div>
-        <Link
-          href="/projects"
-          className="inline-flex items-center text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors"
+      {/* Desktop Back Link */}
+      <Link
+        href="/projects"
+        className="hidden md:inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-white mb-6 transition"
+      >
+        <svg
+          className="w-3.5 h-3.5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          viewBox="0 0 24 24"
         >
-          <ArrowLeft className="mr-1.5 h-3.5 w-3.5" />
-          <span>Back to Projects</span>
-        </Link>
-      </div>
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M19 12H5m7-7l-7 7 7 7"
+          />
+        </svg>
+        <span>Back to Projects Directory</span>
+      </Link>
 
-      {/* Header */}
-      <header className="space-y-6">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge
-            variant="outline"
-            className="bg-blue-50 text-blue-700 border-blue-200 uppercase text-[10px] tracking-wider"
-          >
-            {project.category}
-          </Badge>
-          {project.metrics && (
-            <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-100">
-              {project.metrics}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+        {/* Main Editorial Column */}
+        <div className="lg:col-span-8">
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <span className="px-2.5 py-0.5 rounded-md bg-indigo-500/10 border border-indigo-500/25 text-indigo-600 dark:text-indigo-300 text-[11px] font-medium">
+              {project.category}
             </span>
-          )}
-        </div>
-
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
-          {project.title}
-        </h1>
-
-        <p className="text-lg text-slate-600 leading-relaxed font-normal">
-          {project.summary}
-        </p>
-
-        {/* Links & Stack */}
-        <div className="flex flex-wrap items-center gap-3 pt-2">
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonVariants({
-                className: "bg-blue-600 hover:bg-blue-700 text-white flex items-center",
-              })}
-            >
-              <span>Visit Live Application</span>
-              <ExternalLink className="ml-1.5 h-4 w-4" />
-            </a>
-          )}
-
-          {project.repoUrl && (
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonVariants({
-                variant: "outline",
-                className:
-                  "border-slate-300 text-slate-700 hover:bg-slate-50 flex items-center",
-              })}
-            >
-              <Terminal className="mr-1.5 h-4 w-4" />
-              <span>Source Code</span>
-            </a>
-          )}
-        </div>
-
-        {/* Tech Stack Pills */}
-        <div className="pt-4 border-t border-slate-100">
-          <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
-            Technologies Used
+            <JsonLdInspector
+              type="CreativeWork"
+              schema={{
+                "@context": "https://schema.org",
+                "@type": "CreativeWork",
+                name: project.title,
+                description: project.summary,
+                url: projectUrl,
+                author: "Rahul Tanwar",
+              }}
+            />
           </div>
-          <div className="flex flex-wrap gap-2">
-            {project.techStack.map((tech) => (
-              <span
-                key={tech}
-                className="text-xs bg-slate-100 text-slate-700 px-3 py-1 rounded-lg font-medium"
-              >
-                {tech}
-              </span>
-            ))}
+
+          <h1 className="font-display text-xl md:text-3xl font-extrabold text-zinc-900 dark:text-white leading-tight mb-3">
+            {project.title}
+          </h1>
+          <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5">
+            {project.summary}
+          </p>
+
+          {/* Interactive Gallery Switcher */}
+          <div className="mb-6">
+            <ProjectArchitectureGallery
+              accent={accent}
+              title={project.title}
+              metrics={project.metrics}
+            />
           </div>
-        </div>
-      </header>
 
-      {/* Case Study Content */}
-      {project.content && (
-        <section
-          className="prose prose-slate max-w-none pt-8 border-t border-slate-200 prose-headings:font-bold prose-headings:text-slate-900 prose-p:text-slate-600 prose-p:leading-relaxed prose-a:text-blue-600 prose-code:text-slate-800"
-          dangerouslySetInnerHTML={{ __html: project.content }}
-        />
-      )}
+          {/* Case Study Breakdown */}
+          {parsedSections.length > 0 ? (
+            <div className="space-y-4">
+              {parsedSections.map((sec) => (
+                <div
+                  key={sec.heading}
+                  className="p-4 sm:p-5 rounded-2xl bento-card"
+                >
+                  <h2 className="font-display text-sm font-bold text-zinc-900 dark:text-white mb-1.5">
+                    {sec.heading}
+                  </h2>
+                  <div
+                    className="text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 prose prose-sm prose-zinc dark:prose-invert max-w-none prose-p:my-1"
+                    dangerouslySetInnerHTML={{ __html: sec.bodyHtml }}
+                  />
+                </div>
+              ))}
+            </div>
+          ) : (
+            project.content && (
+              <section
+                className="p-4 sm:p-5 rounded-2xl bento-card prose prose-sm prose-zinc dark:prose-invert max-w-none"
+                dangerouslySetInnerHTML={{ __html: project.content }}
+              />
+            )
+          )}
 
-      {/* Gallery Images if present */}
-      {project.images && project.images.length > 0 && (
-        <section className="space-y-6 pt-10 border-t border-slate-200">
-          <h2 className="text-2xl font-bold text-slate-900">Project Gallery</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {project.images.map(({ media }, idx) => (
-              <div
-                key={media.id || idx}
-                className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={media.url}
-                  alt={media.alt || project.title}
-                  className="w-full h-auto object-cover"
-                />
+          {/* Uploaded Project Gallery Images */}
+          {project.images && project.images.length > 0 && (
+            <section className="space-y-3 pt-6">
+              <div className="font-mono text-[10.5px] uppercase tracking-wider text-zinc-400">
+                Project Gallery
               </div>
-            ))}
-          </div>
-        </section>
-      )}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {project.images.map(({ media }, idx) => (
+                  <div
+                    key={media.id || idx}
+                    className="overflow-hidden rounded-2xl bento-card"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={media.url}
+                      alt={media.alt || project.title}
+                      className="w-full h-auto object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
 
-      {/* CTA Footer */}
-      <footer className="rounded-2xl border border-slate-200 bg-slate-50 p-8 sm:p-10 text-center space-y-4 mt-16">
-        <h3 className="text-xl font-bold text-slate-900">
-          Interested in building a similar solution?
-        </h3>
-        <p className="text-sm text-slate-600 max-w-md mx-auto">
-          Let&apos;s discuss your application requirements, timeline, and architectural roadmap.
-        </p>
-        <Link
-          href="/contact"
-          className={buttonVariants({
-            className: "bg-blue-600 hover:bg-blue-700 text-white flex items-center mx-auto w-fit",
-          })}
-        >
-          <span>Schedule a Discussion</span>
-          <ChevronRight className="ml-1 h-4 w-4" />
-        </Link>
-      </footer>
+        {/* Sticky Metadata & Action Sidebar */}
+        <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+          <div className="grid grid-cols-2 lg:grid-cols-1 gap-2.5 lg:gap-3">
+            <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25">
+              <div className="font-mono text-[10px] uppercase text-emerald-700 dark:text-emerald-400">
+                Primary Impact
+              </div>
+              <div className="font-mono text-base font-bold text-emerald-800 dark:text-emerald-300 mt-0.5">
+                {primaryMetric}
+              </div>
+            </div>
+            <div className="p-3.5 rounded-2xl bento-card">
+              <div className="font-mono text-[10px] uppercase text-zinc-400">
+                Scale Benchmark
+              </div>
+              <div className="font-mono text-base font-bold text-zinc-900 dark:text-white mt-0.5">
+                {secondaryMetric}
+              </div>
+            </div>
+          </div>
+
+          <div className="p-4 rounded-2xl bento-card">
+            <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-400 mb-2.5">
+              Stack &amp; Infrastructure
+            </div>
+            <div className="flex flex-wrap gap-1.5 mb-4">
+              {project.techStack.map((t) => (
+                <span
+                  key={t}
+                  className="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-white/[0.06] font-mono text-[11px] text-zinc-700 dark:text-zinc-200"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+
+            {(project.liveUrl || project.repoUrl) && (
+              <div className="space-y-2">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-2.5 px-3 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 text-xs font-semibold flex items-center justify-center gap-1.5 hover:opacity-95 transition"
+                  >
+                    <span>Live Application</span>
+                    <span>↗</span>
+                  </a>
+                )}
+                {project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-2.5 px-3 rounded-xl bento-card bento-card-interactive text-xs font-medium text-zinc-900 dark:text-zinc-100 flex items-center justify-center gap-1.5"
+                  >
+                    <svg
+                      className="w-3.5 h-3.5"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path d="M12 .5C5.37.5 0 5.78 0 12.29c0 5.21 3.43 9.63 8.2 11.19.6.11.82-.26.82-.57v-2.02c-3.34.72-4.04-1.58-4.04-1.58-.55-1.36-1.33-1.72-1.33-1.72-1.09-.73.08-.72.08-.72 1.2.08 1.84 1.22 1.84 1.22 1.07 1.81 2.81 1.29 3.5.98.11-.76.42-1.29.76-1.58-2.67-.3-5.47-1.31-5.47-5.85 0-1.29.47-2.35 1.24-3.18-.12-.3-.54-1.51.12-3.14 0 0 1.01-.32 3.3 1.21a11.6 11.6 0 0 1 6 0c2.29-1.53 3.3-1.21 3.3-1.21.66 1.63.24 2.84.12 3.14.77.83 1.24 1.89 1.24 3.18 0 4.55-2.81 5.55-5.48 5.84.43.37.81 1.09.81 2.2v3.26c0 .31.22.68.82.57C20.57 21.92 24 17.5 24 12.29 24 5.78 18.63.5 12 .5z" />
+                    </svg>
+                    <span>Source Code</span>
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+
+          <div className="p-4 rounded-2xl bg-gradient-to-br from-indigo-600 to-indigo-500 text-white text-center shadow-lg shadow-indigo-500/20">
+            <div className="font-display text-sm font-bold mb-1">
+              Need similar throughput?
+            </div>
+            <p className="text-[11.5px] text-indigo-100 mb-3">
+              Let&apos;s architect your roadmap together.
+            </p>
+            <Link
+              href="/contact"
+              className="block w-full py-2.5 rounded-xl bg-white text-zinc-950 text-xs font-semibold hover:bg-zinc-100 transition"
+            >
+              Schedule Technical Consult →
+            </Link>
+          </div>
+        </aside>
+      </div>
     </article>
   );
 }

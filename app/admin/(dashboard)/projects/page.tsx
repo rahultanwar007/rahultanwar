@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
 import { DeleteProjectButton } from "./delete-button";
-import { Plus, Edit3, ExternalLink, FolderGit2 } from "lucide-react";
+import { ProjectQuickToggles } from "./project-quick-toggles";
 
 export const metadata = {
   title: "Projects CMS | Admin",
@@ -11,149 +9,94 @@ export const metadata = {
 
 export default async function AdminProjectsPage() {
   const projects = await prisma.project.findMany({
-    orderBy: [{ featured: "desc" }, { createdAt: "desc" }],
+    orderBy: [{ featured: "desc" }, { order: "asc" }, { createdAt: "desc" }],
     include: { coverMedia: true },
   });
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Projects & Case Studies
-          </h1>
-          <p className="text-sm text-slate-500 mt-0.5">
-            Manage your featured portfolio work, tech stacks, and case studies.
-          </p>
-        </div>
+        <div className="space-y-5">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+                <h1 className="font-display text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-white">
+                  Projects ({projects.length})
+                </h1>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                    Tap status pill to publish/unpublish live
+                  </p>
+                </div>
 
-        <Link
-          href="/admin/projects/new"
-          className={buttonVariants({
-            size: "sm",
-            className: "bg-blue-600 hover:bg-blue-700 text-white shadow-sm flex items-center",
-          })}
-        >
-          <Plus className="mr-1.5 h-4 w-4" />
-          <span>Add Project</span>
-        </Link>
-      </div>
+                <Link
+                  href="/admin/projects/new"
+                  className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition shrink-0"
+                >
+                  + New Project
+                </Link>
+            </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-slate-50 text-slate-500 border-b border-slate-200 text-xs uppercase font-semibold">
-              <tr>
-                <th className="py-3.5 px-4 sm:px-6">Title</th>
-                <th className="py-3.5 px-4">Category</th>
-                <th className="py-3.5 px-4">Status</th>
-                <th className="py-3.5 px-4">Tech Stack</th>
-                <th className="py-3.5 px-4 sm:px-6 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {projects.map((project) => (
-                <tr key={project.id} className="hover:bg-slate-50/50 transition-colors">
-                  <td className="py-4 px-4 sm:px-6">
-                    <div className="flex items-center space-x-3">
-                      <div className="h-9 w-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold shrink-0">
-                        <FolderGit2 className="h-4 w-4" />
-                      </div>
-                      <div>
-                        <Link
-                          href={`/admin/projects/${project.id}/edit`}
-                          className="font-semibold text-slate-900 hover:text-blue-600 transition-colors"
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {projects.map((project) => (
+                        <div
+                          key={project.id}
+                          className="p-4 rounded-2xl bento-card flex flex-col justify-between"
                         >
-                          {project.title}
-                        </Link>
-                        {project.featured && (
-                          <span className="ml-2 inline-flex items-center text-[10px] bg-amber-50 text-amber-700 border border-amber-200 px-1.5 py-0.2 rounded font-medium">
-                            Featured
-                          </span>
-                        )}
-                        <div className="text-xs text-slate-400">
-                          /projects/{project.slug}
-                        </div>
-                      </div>
-                    </div>
-                  </td>
-                  <td className="py-4 px-4">
-                    <Badge variant="outline" className="text-xs capitalize">
-                      {project.category}
-                    </Badge>
-                  </td>
-                  <td className="py-4 px-4">
-                    <Badge
-                      variant="outline"
-                      className={`text-xs ${
-                        project.status === "PUBLISHED"
-                          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                          : "bg-slate-100 text-slate-600 border-slate-200"
-                      }`}
+                          <div>
+                            <ProjectQuickToggles
+                              id={project.id}
+                              status={project.status}
+                              featured={project.featured}
+                              category={project.category}
+                            />
+
+                    <Link
+                      href={`/admin/projects/${project.id}/edit`}
+                      className="text-sm font-bold text-zinc-900 dark:text-white hover:text-indigo-500 dark:hover:text-indigo-400 transition block"
                     >
-                      {project.status}
-                    </Badge>
-                  </td>
-                  <td className="py-4 px-4">
-                    <div className="flex flex-wrap gap-1 max-w-xs">
-                      {project.techStack.slice(0, 3).map((t) => (
+                      {project.title}
+                    </Link>
+                    <div className="font-mono text-[10.5px] text-zinc-400 mt-0.5 mb-3">
+                      /projects/{project.slug}
+                    </div>
+
+                    <div className="flex flex-wrap gap-1 mb-3">
+                      {project.techStack.slice(0, 4).map((t) => (
                         <span
                           key={t}
-                          className="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded"
+                          className="px-2 py-0.5 rounded bg-zinc-100 dark:bg-white/[0.06] font-mono text-[10px] text-zinc-600 dark:text-zinc-300"
                         >
                           {t}
                         </span>
                       ))}
-                      {project.techStack.length > 3 && (
-                        <span className="text-[10px] text-slate-400">
-                          +{project.techStack.length - 3}
-                        </span>
-                      )}
                     </div>
-                  </td>
-                  <td className="py-4 px-4 sm:px-6 text-right">
-                    <div className="flex items-center justify-end space-x-1">
-                      <Link
-                        href={`/projects/${project.slug}`}
-                        target="_blank"
-                        className={buttonVariants({
-                          variant: "ghost",
-                          size: "xs",
-                          className: "text-slate-400 hover:text-slate-700",
-                        })}
-                        title="View Live"
-                      >
-                        <ExternalLink className="h-3.5 w-3.5" />
-                      </Link>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-3 border-t border-zinc-100 dark:border-white/[0.06]">
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      target="_blank"
+                      className="text-xs text-indigo-500 dark:text-indigo-400 font-medium hover:underline"
+                    >
+                      Inspect ↗
+                    </Link>
+
+                    <div className="flex items-center gap-1.5">
                       <Link
                         href={`/admin/projects/${project.id}/edit`}
-                        className={buttonVariants({
-                          variant: "ghost",
-                          size: "xs",
-                          className: "text-slate-400 hover:text-blue-600",
-                        })}
-                        title="Edit Project"
+                        className="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-white/[0.07] text-xs font-medium text-zinc-800 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-white/15 transition"
                       >
-                        <Edit3 className="h-3.5 w-3.5" />
+                        Edit
                       </Link>
                       <DeleteProjectButton id={project.id} title={project.title} />
                     </div>
-                  </td>
-                </tr>
-              ))}
+                  </div>
+              </div>
+        ))}
 
               {projects.length === 0 && (
-                <tr>
-                  <td colSpan={5} className="py-12 text-center text-slate-400">
-                    No projects found. Click &quot;Add Project&quot; to create your first case study.
-                  </td>
-                </tr>
+                <div className="col-span-full p-12 rounded-2xl bento-card text-center text-sm text-zinc-500">
+                  No projects found. Click &quot;+ New Project&quot; to create your first case study.
+                </div>
               )}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  );
+            </div>
+          </div>
+          );
 }
-

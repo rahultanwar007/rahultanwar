@@ -11,13 +11,13 @@ export default async function AdminMediaPage() {
   });
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+        <h1 className="font-display text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-white">
           Media Library
         </h1>
-        <p className="text-sm text-slate-500 mt-0.5">
-          Upload and manage images and downloadable assets for your portfolio and blog.
+        <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+          Unified StorageProvider (S3 / Cloudinary) for portfolio images and PDF assets.
         </p>
       </div>
 
@@ -25,4 +25,3 @@ export default async function AdminMediaPage() {
     </div>
   );
 }
-
