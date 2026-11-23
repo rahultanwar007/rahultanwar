@@ -2,6 +2,9 @@
 
 import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
+import { Moon, Sun } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { cn } from "cn";
 
 const emptySubscribe = () => () => {};
 
@@ -16,17 +19,23 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
   const isDark = !mounted || resolvedTheme === "dark";
 
   return (
-    <button
+    <Button
       type="button"
+      variant="outline"
+      size="icon"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label="Toggle Dark or Light Theme"
-      title="Toggle Dark/Light Theme"
-      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200/80 dark:bg-zinc-800/90 dark:hover:bg-zinc-700/80 border border-zinc-200/80 dark:border-white/10 text-zinc-800 dark:text-zinc-200 text-xs font-medium transition active:scale-95 ${className}`}
+      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      className={cn(
+        "w-8 h-8 md:w-9 md:h-9 rounded-xl bg-zinc-100 hover:bg-zinc-200/80 dark:bg-white/[0.06] dark:hover:bg-white/10 border-zinc-200/80 dark:border-white/10 text-zinc-700 dark:text-zinc-200 transition active:scale-95",
+        className
+      )}
     >
-      <span aria-hidden="true">{isDark ? "☾" : "☀"}</span>
-      <span className="font-mono text-[11px]">
-        {isDark ? "Obsidian" : "Studio Light"}
-      </span>
-    </button>
+      {isDark ? (
+        <Sun className="size-4 text-amber-400" aria-hidden="true" />
+      ) : (
+        <Moon className="size-4 text-zinc-700" aria-hidden="true" />
+      )}
+    </Button>
   );
 }

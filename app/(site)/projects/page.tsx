@@ -5,11 +5,13 @@ import {
   ProjectDiagram,
   getProjectAccent,
 } from "@/components/site/project-diagram";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 export const metadata = {
-  title: "Projects & Production Archive | Rahul Tanwar",
+  title: "Projects & Case Studies | Rahul Tanwar",
   description:
-    "Filterable portfolio of shipped systems, distributed APIs, applied AI studios, and full-stack architecture breakdowns.",
+    "Filterable portfolio of shipped web platforms, e-commerce storefronts, authentication systems, and full-stack architecture breakdowns.",
 };
 
 export default function ProjectsPage({
@@ -84,14 +86,11 @@ async function ProjectsContent({
   return (
     <div className="space-y-5">
       <div>
-        <div className="font-mono text-[10.5px] text-indigo-500 dark:text-indigo-400 mb-1">
-          /projects?category={activeCategory}
-        </div>
         <h1 className="font-display text-xl md:text-3xl font-extrabold text-zinc-900 dark:text-white mb-1.5">
-          Selected Projects &amp; Production Archive
+          Selected Projects &amp; Case Studies
         </h1>
         <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
-          Filterable portfolio of shipped systems &amp; architecture breakdowns.
+          Filterable portfolio of shipped applications &amp; architecture breakdowns.
         </p>
       </div>
 
@@ -130,9 +129,9 @@ async function ProjectsContent({
             ? project.metrics.split("·")[0].trim()
             : "Production";
           return (
-            <div
+            <Card
               key={project.id}
-              className="p-4 sm:p-5 rounded-2xl bento-card bento-card-interactive flex flex-col justify-between"
+              className="gap-0 ring-0 p-4 sm:p-5 rounded-2xl bento-card bento-card-interactive flex flex-col justify-between"
             >
               <div>
                 <div className="mb-3.5">
@@ -145,13 +144,19 @@ async function ProjectsContent({
                 </div>
 
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-white/[0.07] text-zinc-700 dark:text-zinc-300 text-[10.5px] font-medium">
+                  <Badge
+                    variant="secondary"
+                    className="h-auto px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-white/[0.07] text-zinc-700 dark:text-zinc-300 text-[10.5px] font-medium"
+                  >
                     {project.category}
-                  </span>
+                  </Badge>
                   {project.metrics && (
-                    <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 font-mono text-[10px] font-semibold">
+                    <Badge
+                      variant="outline"
+                      className="h-auto px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25 font-mono text-[10px] font-semibold"
+                    >
                       {metricLabel}
-                    </span>
+                    </Badge>
                   )}
                 </div>
 
@@ -170,12 +175,13 @@ async function ProjectsContent({
 
                 <div className="flex flex-wrap gap-1.5 mb-3.5">
                   {project.techStack.map((t) => (
-                    <span
+                    <Badge
                       key={t}
-                      className="px-2 py-0.5 rounded bg-zinc-100/80 dark:bg-white/[0.05] border border-zinc-200/70 dark:border-white/[0.06] font-mono text-[10px] text-zinc-700 dark:text-zinc-300"
+                      variant="outline"
+                      className="h-auto px-2 py-0.5 rounded bg-zinc-100/80 dark:bg-white/[0.05] border-zinc-200/70 dark:border-white/[0.06] font-mono text-[10px] font-normal text-zinc-700 dark:text-zinc-300"
                     >
                       {t}
-                    </span>
+                    </Badge>
                   ))}
                 </div>
               </div>
@@ -232,12 +238,12 @@ async function ProjectsContent({
                   )}
                 </div>
               </div>
-            </div>
+            </Card>
           );
         })}
 
         {filtered.length === 0 && (
-          <div className="col-span-full p-10 rounded-2xl bento-card text-center space-y-2">
+          <Card className="col-span-full gap-2 ring-0 p-10 rounded-2xl bento-card text-center">
             <p className="text-xs text-zinc-500 dark:text-zinc-400">
               No projects found in this category.
             </p>
@@ -247,7 +253,7 @@ async function ProjectsContent({
             >
               Show all projects →
             </Link>
-          </div>
+          </Card>
         )}
       </div>
     </div>

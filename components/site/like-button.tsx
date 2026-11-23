@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { toggleLikeAction } from "@/lib/actions/likes";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 
 function getVisitorId(): string {
   if (typeof window === "undefined") return "";
@@ -56,7 +57,7 @@ export function LikeButton({
       setLikes(finalLikes);
       setLiked(finalLiked);
       if (finalLiked) {
-        toast.success("Optimistic like persisted");
+        toast.success("Thanks for liking this article!");
       }
     } catch {
       setLiked(previousLiked);
@@ -66,18 +67,21 @@ export function LikeButton({
   }
 
   return (
-    <button
+    <Button
       type="button"
+      variant="outline"
+      size="sm"
       onClick={handleToggle}
-      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${liked
-            ? "bg-rose-500/15 border-rose-500/30 text-rose-500"
-            : "bg-zinc-100 dark:bg-white/[0.06] border-transparent text-zinc-700 dark:text-zinc-200 hover:border-rose-500/30"
-        }`}
+      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 h-auto rounded-full text-xs font-semibold border transition ${
+        liked
+          ? "bg-rose-500/15 border-rose-500/30 text-rose-500 hover:bg-rose-500/20"
+          : "bg-zinc-100 dark:bg-white/[0.06] border-transparent text-zinc-700 dark:text-zinc-200 hover:border-rose-500/30"
+      }`}
     >
-        <span className={animating ? "heart-pop inline-block" : ""}>
-          {liked ? "♥" : "♡"}
-        </span>
-        <span className="font-mono">{likes}</span>
-    </button>
+      <span className={animating ? "heart-pop inline-block" : ""}>
+        {liked ? "♥" : "♡"}
+      </span>
+      <span className="font-mono">{likes}</span>
+    </Button>
   );
 }

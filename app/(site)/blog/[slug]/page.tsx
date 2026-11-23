@@ -9,12 +9,11 @@ import { getPosts, getPostBySlug } from "@/lib/queries/site";
 import { incrementPostView, getPostLikes } from "@/lib/views";
 import { LikeButton } from "@/components/site/like-button";
 import { ArticleJsonLd } from "@/components/site/json-ld";
-import {
-  JsonLdInspector,
-  ShareArticleButton,
-} from "@/components/site/json-ld-inspector";
+import { ShareArticleButton } from "@/components/site/json-ld-inspector";
 import { ReadingProgress } from "@/components/site/reading-progress";
 import { ArticleContent } from "@/components/site/article-content";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 
 export async function generateStaticParams() {
   try {
@@ -84,7 +83,7 @@ export default async function BlogPostPage({
 
         <PostHeader slug={slug} baseUrl={baseUrl} />
 
-        {/* Dynamic Hole: Request-Time Stats Bar (Deduplicated Views + Optimistic Heart Like) */}
+        {/* Dynamic Hole: Request-Time Stats Bar (Views + Like Button) */}
         <Suspense
           fallback={
             <div className="px-4 py-2.5 rounded-2xl bento-card flex items-center justify-between animate-pulse">
@@ -98,9 +97,9 @@ export default async function BlogPostPage({
 
         <PostBodyContent slug={slug} />
 
-        {/* Cache Tag & Share Bar */}
+        {/* Author & Share Bar */}
         <div className="pt-4 border-t border-zinc-200/70 dark:border-white/[0.07] flex items-center justify-between text-[11px] font-mono text-zinc-400">
-          <span>Cached via tag: post:{slug}</span>
+          <span>Written by Rahul Tanwar</span>
           <ShareArticleButton url={`${baseUrl}/blog/${slug}`} />
         </div>
       </article>
@@ -156,28 +155,16 @@ async function PostHeader({
       />
 
       <header className="space-y-3">
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <div className="flex flex-wrap gap-1.5">
-            {post.tags.map(({ tag }) => (
-              <span
-                key={tag.id}
-                className="px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 font-mono text-[10.5px]"
-              >
-                #{tag.name}
-              </span>
-            ))}
-          </div>
-
-          <JsonLdInspector
-            type="BlogPosting"
-            schema={{
-              "@context": "https://schema.org",
-              "@type": "BlogPosting",
-              headline: post.title,
-              datePublished: publishedIso,
-              author: "Rahul Tanwar",
-            }}
-          />
+        <div className="flex flex-wrap gap-1.5">
+          {post.tags.map(({ tag }) => (
+            <Badge
+              key={tag.id}
+              variant="secondary"
+              className="h-auto px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 font-mono text-[10.5px] font-normal"
+            >
+              #{tag.name}
+            </Badge>
+          ))}
         </div>
 
         <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white leading-snug">
@@ -236,16 +223,16 @@ async function PostStatsHole({ slug }: { slug: string }) {
   const { likes } = await getPostLikes(slug);
 
   return (
-    <div className="px-3.5 py-2.5 rounded-2xl bento-card flex items-center justify-between">
+    <Card className="gap-0 ring-0 px-3.5 py-2.5 rounded-2xl bento-card flex flex-row items-center justify-between">
       <div className="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-300">
         <span className="w-2 h-2 rounded-full bg-emerald-400" />
         <span className="font-mono font-semibold">
           {views.toLocaleString()}
         </span>
-        <span className="text-[11px] text-zinc-400">deduplicated views</span>
+        <span className="text-[11px] text-zinc-400">views</span>
       </div>
 
       <LikeButton slug={slug} initialLikes={likes} />
-    </div>
+    </Card>
   );
 }

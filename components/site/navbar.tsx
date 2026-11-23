@@ -3,6 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/site/theme-toggle";
+import { cn } from "cn";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -14,12 +19,12 @@ const NAV_LINKS = [
 ];
 
 const DRAWER_LINKS = [
-  { label: "Home Overview", href: "/", tag: "/" },
-  { label: "Projects & Case Studies", href: "/projects", tag: "/projects" },
-  { label: "Engineering Blog", href: "/blog", tag: "/blog" },
-  { label: "Services & Sprints", href: "/services", tag: "/services" },
-  { label: "About & Philosophy", href: "/about", tag: "/about" },
-  { label: "Start a Project", href: "/contact", tag: "/contact" },
+  { label: "Home Overview", href: "/" },
+  { label: "Projects & Case Studies", href: "/projects" },
+  { label: "Engineering Blog", href: "/blog" },
+  { label: "Services", href: "/services" },
+  { label: "About", href: "/about" },
+  { label: "Start a Project", href: "/contact" },
 ];
 
 const DOCK_ITEMS = [
@@ -56,7 +61,7 @@ function isActivePath(pathname: string, href: string) {
 
 export function Navbar({
   availableForWork = true,
-  availabilityText = "Available for Q4/Q1 Engineering",
+  availabilityText = "Available for Full-Stack Projects",
 }: {
   availableForWork?: boolean;
   availabilityText?: string;
@@ -73,7 +78,7 @@ export function Navbar({
 
   return (
     <>
-      <header className="sticky top-[51px] z-30 w-full bg-white/80 dark:bg-obsidian-950/80 backdrop-blur-xl border-b border-zinc-200/70 dark:border-white/[0.07]">
+      <header className="sticky top-0 z-30 w-full bg-white/80 dark:bg-obsidian-950/80 backdrop-blur-xl border-b border-zinc-200/70 dark:border-white/[0.07]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-4">
           {/* Left: mobile detail back-link, otherwise brand */}
           {isDetail && (
@@ -113,15 +118,12 @@ export function Navbar({
                 Rahul Tanwar
               </div>
               <div className="font-mono text-[9.5px] md:text-[10px] text-zinc-500 dark:text-zinc-400 mt-0.5 md:mt-1">
-                <span className="md:hidden">v4.2 • Next.js SSR</span>
-                <span className="hidden md:inline">
-                  Staff Full-Stack &amp; AI Systems
-                </span>
+                <span>Full-Stack Software Engineer</span>
               </div>
             </div>
           </Link>
 
-          {/* Center: desktop primary navigation (only <nav> on public pages) */}
+          {/* Center: desktop primary navigation */}
           <nav
             aria-label="Primary Navigation"
             className="hidden md:flex items-center gap-1 p-1 rounded-2xl bg-zinc-100/80 dark:bg-white/[0.04] border border-zinc-200/70 dark:border-white/[0.06]"
@@ -144,61 +146,57 @@ export function Navbar({
             })}
           </nav>
 
-          {/* Right: availability, CV, mobile menu */}
+          {/* Right: theme toggle, availability, CV, mobile menu */}
           <div className="flex items-center gap-2 md:gap-2.5 shrink-0">
+            <ThemeToggle />
+
             {availableForWork && (
-              <Link
-                href="/contact"
-                title={availabilityText}
-                className="inline-flex items-center gap-1.5 md:gap-2 px-2.5 md:px-3 py-1 md:py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[10.5px] md:text-xs font-medium text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/15 transition"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="sm:hidden">Open</span>
-                <span className="hidden sm:inline max-w-[210px] truncate">
-                  {availabilityText}
-                </span>
+              <Link href="/contact" title={availabilityText}>
+                <Badge
+                  variant="outline"
+                  className="h-auto px-2.5 md:px-3 py-1 md:py-1.5 rounded-full bg-emerald-500/10 border-emerald-500/25 text-[10.5px] md:text-xs font-medium text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/15 transition gap-1.5 md:gap-2"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="sm:hidden">Open</span>
+                  <span className="hidden sm:inline max-w-[210px] truncate">
+                    {availabilityText}
+                  </span>
+                </Badge>
               </Link>
             )}
 
             <a
               href="/api/resume"
-              className="hidden md:flex px-3.5 py-2 rounded-xl bento-card bento-card-interactive text-xs font-semibold text-zinc-800 dark:text-zinc-200 items-center gap-1.5"
+              className={cn(
+                buttonVariants({ variant: "outline", size: "sm" }),
+                "hidden md:inline-flex h-9 px-3.5 rounded-xl bento-card bento-card-interactive text-xs font-semibold text-zinc-800 dark:text-zinc-200 gap-1.5"
+              )}
             >
               <span className="text-emerald-500">↓</span>
               <span>CV</span>
             </a>
 
-            <button
+            <Button
               type="button"
+              variant="outline"
+              size="icon"
               onClick={() => setDrawerOpen((prev) => !prev)}
               aria-label="Command Menu"
               aria-expanded={drawerOpen}
-              className="md:hidden w-8 h-8 rounded-xl bg-zinc-100 dark:bg-white/[0.06] border border-zinc-200/80 dark:border-white/10 flex items-center justify-center text-zinc-700 dark:text-zinc-200 active:scale-95 hover:border-indigo-500/40 transition"
+              className="md:hidden w-8 h-8 rounded-xl bg-zinc-100 dark:bg-white/[0.06] border-zinc-200/80 dark:border-white/10 text-zinc-700 dark:text-zinc-200 active:scale-95 hover:border-indigo-500/40"
             >
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d={drawerOpen ? "M6 18L18 6M6 6l12 12" : "M4 7h16M4 12h16M4 17h10"}
-                />
-              </svg>
-            </button>
+              {drawerOpen ? <X className="size-4" /> : <Menu className="size-4" />}
+            </Button>
           </div>
         </div>
       </header>
 
-      {/* Mobile command drawer */}
+      {/* Mobile navigation drawer */}
       {drawerOpen && (
         <div
           role="dialog"
-          aria-label="Command Navigation"
-          className="md:hidden fixed inset-0 z-40 bg-zinc-950/60 backdrop-blur-sm flex items-start justify-center pt-28 px-4 fade-slide"
+          aria-label="Navigation Menu"
+          className="md:hidden fixed inset-0 z-40 bg-zinc-950/60 backdrop-blur-sm flex items-start justify-center pt-20 px-4 fade-slide"
           onClick={() => setDrawerOpen(false)}
         >
           <div
@@ -207,15 +205,18 @@ export function Navbar({
           >
             <div className="flex items-center justify-between px-2">
               <div className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
-                Command Navigation
+                Navigation
               </div>
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                size="icon-xs"
+                aria-label="Close navigation menu"
                 onClick={() => setDrawerOpen(false)}
-                className="font-mono text-[10px] px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-white/[0.07] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+                className="text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
               >
-                ESC ✕
-              </button>
+                <X className="size-3.5" />
+              </Button>
             </div>
 
             <div className="space-y-1">
@@ -231,35 +232,26 @@ export function Navbar({
                   }`}
                 >
                   <span className="text-xs">{l.label}</span>
-                  <span className="font-mono text-[10.5px] text-zinc-400">
-                    {l.tag}
-                  </span>
+                  <span className="text-xs text-zinc-400">→</span>
                 </Link>
               ))}
             </div>
 
-            <div className="space-y-2 pt-3 border-t border-zinc-200/80 dark:border-white/10">
+            <div className="pt-3 border-t border-zinc-200/80 dark:border-white/10">
               <a
                 href="/api/resume"
                 onClick={() => setDrawerOpen(false)}
-                className="w-full py-2.5 px-4 rounded-xl bento-card text-xs font-medium flex items-center justify-between text-zinc-900 dark:text-zinc-100"
+                className={cn(
+                  buttonVariants({ variant: "outline" }),
+                  "w-full h-10 px-4 rounded-xl bento-card text-xs font-medium flex items-center justify-between text-zinc-900 dark:text-zinc-100"
+                )}
               >
                 <span className="flex items-center gap-2">
                   <span className="text-emerald-500">↓</span>
                   <span>Download Resume PDF</span>
                 </span>
-                <span className="font-mono text-[10px] text-zinc-400">
-                  /api/resume
-                </span>
+                <span className="text-xs text-zinc-400">PDF</span>
               </a>
-              <Link
-                href="/admin"
-                onClick={() => setDrawerOpen(false)}
-                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 text-white text-xs font-semibold flex items-center justify-between shadow-lg shadow-indigo-500/20"
-              >
-                <span>Launch Headless Admin CMS</span>
-                <span className="font-mono text-[10.5px]">/admin →</span>
-              </Link>
             </div>
           </div>
         </div>

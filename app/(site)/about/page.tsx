@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { getAboutData } from "@/lib/queries/site";
 import { TestimonialsCarousel } from "@/components/site/testimonials-carousel";
+import { Card } from "@/components/ui/card";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "cn";
 
 export const metadata = {
-  title: "About & Engineering Manifesto | Rahul Tanwar",
+  title: "About | Rahul Tanwar",
   description:
-    "Learn about Rahul Tanwar's engineering philosophy, career track record, technical stack, and client endorsements.",
+    "Learn about Rahul Tanwar's engineering philosophy, experience, technical stack, and client endorsements.",
 };
 
 export default async function AboutPage() {
@@ -19,13 +22,13 @@ export default async function AboutPage() {
     },
     {
       num: "02",
-      title: "Sub-50ms Performance",
-      desc: "Speed builds user trust. Every route is engineered with surgical cache tags, edge middleware, and indexed queries.",
+      title: "Performance First",
+      desc: "Speed builds user trust. Every route is engineered with intelligent caching, streaming boundaries, and indexed queries.",
     },
     {
       num: "03",
-      title: "Zero-Downtime Systems",
-      desc: "Idempotent webhooks, sliding-window rate limiters, and non-blocking migrations ensure effortless production scale.",
+      title: "Resilient Systems",
+      desc: "Clean validation, role-based access control, rate limiting, and graceful fallbacks keep production apps reliable.",
     },
   ];
 
@@ -43,23 +46,20 @@ export default async function AboutPage() {
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6 md:py-12 space-y-8">
       {/* Intro */}
       <section className="space-y-4">
-        <div className="font-mono text-[10.5px] text-indigo-500 dark:text-indigo-400">
-          /about
-        </div>
         <h1 className="font-display text-xl md:text-3xl font-extrabold text-zinc-900 dark:text-white">
-          Engineering Manifesto — Rahul Tanwar
+          About Rahul Tanwar
         </h1>
         <p className="text-xs sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-3xl">
-          I&apos;m Rahul Tanwar—a full-stack software engineer obsessed with the
-          intersection of systems reliability and refined product design. I help
-          startups, founders, and engineering teams ship resilient platforms
-          without unnecessary bloat.
+          I&apos;m Rahul Tanwar—a full-stack software engineer focused on systems
+          reliability and refined product design. I help startups, founders, and
+          clients ship resilient web platforms and custom CMS tools without
+          unnecessary bloat.
         </p>
 
         {/* Engineering Pillars */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-5 pt-2">
           {pillars.map((p) => (
-            <div key={p.num} className="p-4 sm:p-5 rounded-2xl bento-card">
+            <Card key={p.num} className="gap-0 ring-0 p-4 sm:p-5 rounded-2xl bento-card">
               <div className="font-mono text-[10.5px] text-indigo-500 dark:text-indigo-400 mb-1">
                 PILLAR {p.num}
               </div>
@@ -69,20 +69,26 @@ export default async function AboutPage() {
               <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
                 {p.desc}
               </p>
-            </div>
+            </Card>
           ))}
         </div>
 
         <div className="flex flex-wrap gap-3 pt-2">
           <a
             href="/api/resume"
-            className="py-2.5 px-5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 text-xs font-semibold text-center hover:opacity-90 transition"
+            className={cn(
+              buttonVariants({ size: "default" }),
+              "h-10 py-2.5 px-5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 text-xs font-semibold hover:opacity-90 transition"
+            )}
           >
             Download CV ↓
           </a>
           <Link
             href="/contact"
-            className="py-2.5 px-5 rounded-xl bento-card bento-card-interactive text-xs font-medium text-zinc-900 dark:text-zinc-100 text-center"
+            className={cn(
+              buttonVariants({ variant: "outline", size: "default" }),
+              "h-10 py-2.5 px-5 rounded-xl bento-card bento-card-interactive text-xs font-medium text-zinc-900 dark:text-zinc-100"
+            )}
           >
             Contact Me →
           </Link>
@@ -96,10 +102,10 @@ export default async function AboutPage() {
             <div className="lg:col-span-7 space-y-4">
               <div>
                 <div className="font-mono text-[10.5px] uppercase tracking-widest text-zinc-400">
-                  Track Record
+                  Background
                 </div>
                 <h2 className="font-display text-base md:text-xl font-bold text-zinc-900 dark:text-white">
-                  Career Experience
+                  Experience &amp; Education
                 </h2>
               </div>
 
@@ -155,7 +161,7 @@ export default async function AboutPage() {
         <section className="space-y-4 pt-6 border-t border-zinc-200/70 dark:border-white/[0.07]">
           <div>
             <div className="font-mono text-[10.5px] uppercase tracking-widest text-zinc-400">
-              Production Matrix
+              Skills &amp; Tools
             </div>
             <h2 className="font-display text-base md:text-2xl font-bold text-zinc-900 dark:text-white">
               Technical Stack
@@ -164,7 +170,7 @@ export default async function AboutPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-5">
             {Object.entries(skillsByCategory).map(([category, catSkills]) => (
-              <div key={category} className="p-4 sm:p-5 rounded-2xl bento-card">
+              <Card key={category} className="gap-0 ring-0 p-4 sm:p-5 rounded-2xl bento-card">
                 <div className="text-[11px] font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-3">
                   {category}
                 </div>
@@ -191,7 +197,7 @@ export default async function AboutPage() {
                     );
                   })}
                 </div>
-              </div>
+              </Card>
             ))}
           </div>
         </section>

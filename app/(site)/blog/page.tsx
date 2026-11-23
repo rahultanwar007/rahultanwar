@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import Link from "next/link";
 import { getPosts, getAllTags } from "@/lib/queries/site";
 import { BlogExplorer } from "@/components/site/blog-explorer";
 
@@ -43,18 +42,6 @@ async function BlogContent({
   return (
     <div className="space-y-4">
       <div>
-        <div className="flex items-center justify-between mb-1">
-          <span className="font-mono text-[10.5px] text-indigo-500 dark:text-indigo-400">
-            /blog
-          </span>
-          <Link
-            href="/feed.xml"
-            className="font-mono text-[10.5px] text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition"
-          >
-            RSS /feed.xml ↗
-          </Link>
-        </div>
-
         <h1 className="font-display text-xl md:text-3xl font-extrabold text-zinc-900 dark:text-white mb-1.5">
           Engineering Blog
         </h1>

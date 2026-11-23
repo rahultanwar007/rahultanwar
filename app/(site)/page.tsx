@@ -5,11 +5,15 @@ import {
   getProjectAccent,
 } from "@/components/site/project-diagram";
 import { TestimonialsCarousel } from "@/components/site/testimonials-carousel";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "cn";
 
 export const metadata = {
-  title: "Rahul Tanwar — Executive Portfolio & Headless CMS",
+  title: "Rahul Tanwar — Full-Stack Software Engineer",
   description:
-    "Full-stack software engineer crafting sub-50ms distributed APIs, Next.js products, applied AI systems, and high-craft interfaces.",
+    "Portfolio of Rahul Tanwar — Full-Stack Software Engineer building production Next.js, React, TypeScript, Node.js, Laravel, PostgreSQL, and Redis applications.",
 };
 
 export default async function HomePage() {
@@ -56,43 +60,49 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Editorial Column */}
             <div className="lg:col-span-7">
-              <div className="flex items-center gap-3 mb-4">
-                {settings?.availableForWork !== false && (
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-[11px] sm:text-xs font-medium">
+              {settings?.availableForWork !== false && (
+                <div className="mb-4">
+                  <Badge
+                    variant="outline"
+                    className="h-auto px-3 py-1 rounded-full bg-emerald-500/10 border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-[11px] sm:text-xs font-medium gap-2"
+                  >
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                     <span>
                       {settings?.availabilityText ||
-                        "Available for Q4/Q1 Engineering"}
+                        "Available for Full-Stack & Backend Projects"}
                     </span>
-                  </div>
-                )}
-                <span className="font-mono text-[11px] text-zinc-400">
-                  IN / UTC+5:30
-                </span>
-              </div>
+                  </Badge>
+                </div>
+              )}
 
               <h1 className="font-display text-[25px] leading-[1.16] sm:text-4xl lg:text-[46px] lg:leading-[1.1] font-extrabold tracking-tight text-zinc-900 dark:text-white mb-4">
                 {settings?.heroTitle ||
-                  "Architecting resilient web platforms & applied AI."}
+                  "Full-Stack Software Engineer building scalable web platforms & custom CMS architectures."}
               </h1>
 
               <p className="text-[13px] sm:text-base max-w-xl leading-relaxed text-zinc-600 dark:text-zinc-400 mb-6">
                 {settings?.heroSubtitle ||
-                  "Staff-level full-stack engineer crafting sub-50ms distributed APIs, Next.js products, and high-craft interfaces for ambitious teams."}
+                  "Specializing in Next.js, React, TypeScript, Node.js, Laravel/PHP, PostgreSQL, Redis, and Docker — crafting high-performance storefronts, secure authentication systems, and resilient APIs."}
               </p>
 
               {/* Primary CTAs */}
               <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-2.5 sm:gap-3 mb-6">
                 <Link
                   href="/contact"
-                  className="py-2.5 px-4 md:py-3 md:px-6 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 text-xs md:text-sm font-semibold hover:opacity-95 active:scale-[0.99] transition shadow-lg shadow-indigo-500/15 flex items-center justify-center gap-2"
+                  className={cn(
+                    buttonVariants({ size: "lg" }),
+                    "h-auto py-2.5 px-4 md:py-3 md:px-6 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 text-xs md:text-sm font-semibold hover:opacity-95 active:scale-[0.99] transition shadow-lg shadow-indigo-500/15 gap-2"
+                  )}
                 >
                   <span>Start a Project</span>
                   <span>→</span>
                 </Link>
                 <a
                   href="/api/resume"
-                  className="py-2.5 px-4 md:py-3 md:px-5 rounded-xl bento-card bento-card-interactive text-zinc-800 dark:text-zinc-200 text-xs md:text-sm font-medium flex items-center justify-center gap-2"
+                  className={cn(
+                    buttonVariants({ variant: "outline", size: "lg" }),
+                    "h-auto py-2.5 px-4 md:py-3 md:px-5 rounded-xl bento-card bento-card-interactive text-zinc-800 dark:text-zinc-200 text-xs md:text-sm font-medium gap-2"
+                  )}
                 >
                   <span className="text-emerald-500">↓</span>
                   <span>Download Resume</span>
@@ -101,55 +111,55 @@ export default async function HomePage() {
 
               {/* 3-Column Bento KPI Strip */}
               <div className="grid grid-cols-3 gap-2.5 max-w-lg">
-                <div className="p-3 rounded-2xl bento-card text-center">
+                <Card className="gap-0 ring-0 p-3 rounded-2xl bento-card text-center">
                   <div className="font-mono text-[13px] md:text-lg font-bold text-emerald-600 dark:text-emerald-400">
-                    99.98%
+                    Next.js 16
                   </div>
                   <div className="text-[10px] sm:text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
-                    Uptime SLA
+                    &amp; React 19
                   </div>
-                </div>
-                <div className="p-3 rounded-2xl bento-card text-center">
+                </Card>
+                <Card className="gap-0 ring-0 p-3 rounded-2xl bento-card text-center">
                   <div className="font-mono text-[13px] md:text-lg font-bold text-zinc-900 dark:text-white">
-                    40+
+                    Full-Stack
                   </div>
                   <div className="text-[10px] sm:text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
-                    Shipped
+                    Node &amp; Laravel
                   </div>
-                </div>
-                <div className="p-3 rounded-2xl bento-card text-center">
+                </Card>
+                <Card className="gap-0 ring-0 p-3 rounded-2xl bento-card text-center">
                   <div className="font-mono text-[13px] md:text-lg font-bold text-indigo-600 dark:text-indigo-400">
-                    &lt;45ms
+                    PostgreSQL
                   </div>
                   <div className="text-[10px] sm:text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
-                    P99 Latency
+                    Redis &amp; Docker
                   </div>
-                </div>
+                </Card>
               </div>
             </div>
 
-            {/* Right Desktop Architecture Telemetry Card */}
+            {/* Right Desktop Engineering Stack Overview Card */}
             <div className="hidden lg:block lg:col-span-5">
-              <div className="p-5 rounded-3xl bento-card shadow-2xl">
+              <Card className="gap-0 ring-0 p-5 rounded-3xl bento-card shadow-2xl">
                 <div className="flex items-center justify-between pb-3 mb-3 border-b border-zinc-200/70 dark:border-white/[0.07]">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-                    <span className="font-mono text-[11px] text-zinc-400 ml-1">
-                      edge-runtime.ts
-                    </span>
-                  </div>
-                  <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 font-mono text-[10px]">
-                    ● SSR 18ms
+                  <span className="font-display text-xs font-bold tracking-tight text-zinc-900 dark:text-white">
+                    Engineering Stack Overview
                   </span>
+                  <Badge
+                    variant="outline"
+                    className="h-auto px-2 py-0.5 rounded bg-emerald-500/10 border-emerald-500/25 text-emerald-600 dark:text-emerald-400 font-mono text-[10px]"
+                  >
+                    Production Ready
+                  </Badge>
                 </div>
 
                 <div className="mb-3.5">
                   <ProjectDiagram
                     accent="indigo"
-                    title="Edge Runtime Architecture"
-                    centerMetric="18ms SSR"
+                    title="Full-Stack Architecture"
+                    centerMetric="Full-Stack"
+                    leftLabel="FRONTEND"
+                    rightLabel="BACKEND"
                     heightClass="h-28"
                   />
                 </div>
@@ -158,29 +168,35 @@ export default async function HomePage() {
                   <div className="flex justify-between gap-2">
                     <span className="text-zinc-500 dark:text-zinc-400">Architecture</span>
                     <span className="text-indigo-600 dark:text-indigo-400">
-                      Next.js App Router + RSC
+                      Full-Stack Architecture
                     </span>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <span className="text-zinc-500 dark:text-zinc-400">Data Layer</span>
+                    <span className="text-zinc-500 dark:text-zinc-400">Frontend</span>
                     <span className="text-emerald-600 dark:text-emerald-400">
-                      PostgreSQL + Redis Cache
+                      Next.js &amp; React
                     </span>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <span className="text-zinc-500 dark:text-zinc-400">AI Retrieval</span>
+                    <span className="text-zinc-500 dark:text-zinc-400">Backend</span>
                     <span className="text-cyan-600 dark:text-cyan-400">
-                      Hybrid pgvector + BM25
+                      Node.js &amp; Laravel
                     </span>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <span className="text-zinc-500 dark:text-zinc-400">Revalidation</span>
+                    <span className="text-zinc-500 dark:text-zinc-400">Database</span>
                     <span className="text-zinc-800 dark:text-zinc-200">
-                      Surgical Tag Purge (&lt;15ms)
+                      PostgreSQL &amp; Redis
+                    </span>
+                  </div>
+                  <div className="flex justify-between gap-2">
+                    <span className="text-zinc-500 dark:text-zinc-400">Cloud</span>
+                    <span className="text-zinc-800 dark:text-zinc-200">
+                      Docker, Cloudinary &amp; AWS
                     </span>
                   </div>
                 </div>
-              </div>
+              </Card>
             </div>
           </div>
         </div>
@@ -192,10 +208,10 @@ export default async function HomePage() {
           <div className="flex items-end justify-between mb-6">
             <div>
               <div className="font-mono text-[10.5px] uppercase tracking-widest text-indigo-500 dark:text-indigo-400">
-                Selected Systems
+                Selected Work
               </div>
               <h2 className="font-display text-base md:text-2xl font-bold text-zinc-900 dark:text-white mt-0.5">
-                Featured Case Studies
+                Featured Projects
               </h2>
             </div>
             <Link
@@ -213,9 +229,9 @@ export default async function HomePage() {
                 ? project.metrics.split("·")[0].trim()
                 : "Production";
               return (
-                <div
+                <Card
                   key={project.id}
-                  className="p-4 sm:p-5 rounded-2xl bento-card bento-card-interactive flex flex-col justify-between"
+                  className="gap-0 ring-0 p-4 sm:p-5 rounded-2xl bento-card bento-card-interactive flex flex-col justify-between"
                 >
                   <div>
                     <div className="mb-3.5">
@@ -228,13 +244,19 @@ export default async function HomePage() {
                     </div>
 
                     <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-white/[0.07] text-zinc-700 dark:text-zinc-300 text-[10.5px] font-medium">
+                      <Badge
+                        variant="secondary"
+                        className="h-auto px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-white/[0.07] text-zinc-700 dark:text-zinc-300 text-[10.5px] font-medium"
+                      >
                         {project.category}
-                      </span>
+                      </Badge>
                       {project.metrics && (
-                        <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 font-mono text-[10.5px] font-semibold truncate">
+                        <Badge
+                          variant="outline"
+                          className="h-auto px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25 font-mono text-[10.5px] font-semibold truncate"
+                        >
                           {metricLabel}
-                        </span>
+                        </Badge>
                       )}
                     </div>
 
@@ -255,12 +277,13 @@ export default async function HomePage() {
                   <div>
                     <div className="flex flex-wrap gap-1.5 mb-3.5">
                       {project.techStack.map((t) => (
-                        <span
+                        <Badge
                           key={t}
-                          className="px-2 py-0.5 rounded bg-zinc-100/80 dark:bg-white/[0.05] border border-zinc-200/70 dark:border-white/[0.06] font-mono text-[10px] text-zinc-700 dark:text-zinc-300"
+                          variant="outline"
+                          className="h-auto px-2 py-0.5 rounded bg-zinc-100/80 dark:bg-white/[0.05] border-zinc-200/70 dark:border-white/[0.06] font-mono text-[10px] font-normal text-zinc-700 dark:text-zinc-300"
                         >
                           {t}
-                        </span>
+                        </Badge>
                       ))}
                     </div>
 
@@ -317,7 +340,7 @@ export default async function HomePage() {
                       </div>
                     </div>
                   </div>
-                </div>
+                </Card>
               );
             })}
           </div>
@@ -346,15 +369,18 @@ export default async function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-5">
             {services.map((s, idx) => (
-              <div
+              <Card
                 key={s.id}
-                className="p-4 sm:p-5 rounded-2xl bento-card flex flex-col justify-between"
+                className="gap-0 ring-0 p-4 sm:p-5 rounded-2xl bento-card flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-mono text-[10.5px] font-semibold">
+                    <Badge
+                      variant="secondary"
+                      className="h-auto px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-mono text-[10.5px] font-semibold"
+                    >
                       0{idx + 1}
-                    </span>
+                    </Badge>
                     <span className="font-mono text-[10.5px] text-zinc-400">
                       {s.icon && s.icon.includes("Week") ? s.icon : "2–4 Wks"}
                     </span>
@@ -369,16 +395,17 @@ export default async function HomePage() {
                 {s.features && s.features.length > 0 && (
                   <div className="flex flex-wrap gap-1.5">
                     {s.features.map((f, i) => (
-                      <span
+                      <Badge
                         key={i}
-                        className="px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-300 font-mono text-[10px]"
+                        variant="secondary"
+                        className="h-auto px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-300 font-mono text-[10px] font-normal"
                       >
                         {f}
-                      </span>
+                      </Badge>
                     ))}
                   </div>
                 )}
-              </div>
+              </Card>
             ))}
           </div>
         </div>
@@ -389,7 +416,7 @@ export default async function HomePage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-14">
           <div className="mb-6">
             <div className="font-mono text-[10.5px] uppercase tracking-widest text-zinc-400">
-              Production Matrix
+              Skills &amp; Tools
             </div>
             <h2 className="font-display text-base md:text-2xl font-bold text-zinc-900 dark:text-white mt-0.5">
               Technical Stack
@@ -398,9 +425,9 @@ export default async function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-5">
             {Object.entries(skillsByCategory).map(([category, catSkills]) => (
-              <div
+              <Card
                 key={category}
-                className="p-4 sm:p-5 rounded-2xl bento-card"
+                className="gap-0 ring-0 p-4 sm:p-5 rounded-2xl bento-card"
               >
                 <div className="text-[11px] font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-3">
                   {category}
@@ -428,7 +455,7 @@ export default async function HomePage() {
                     );
                   })}
                 </div>
-              </div>
+              </Card>
             ))}
           </div>
         </div>
@@ -442,17 +469,17 @@ export default async function HomePage() {
             <div className="flex items-center justify-between mb-5">
               <div>
                 <div className="font-mono text-[10.5px] uppercase tracking-widest text-zinc-400">
-                  Track Record
+                  Background
                 </div>
                 <h2 className="font-display text-base md:text-xl font-bold text-zinc-900 dark:text-white">
-                  Career Experience
+                  Experience &amp; Education
                 </h2>
               </div>
               <Link
                 href="/about"
                 className="text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition"
               >
-                Philosophy →
+                About Me →
               </Link>
             </div>
 
@@ -529,31 +556,34 @@ export default async function HomePage() {
                 <Link
                   key={post.id}
                   href={`/blog/${post.slug}`}
-                  className="w-full p-4 sm:p-5 rounded-2xl bento-card bento-card-interactive text-left flex flex-col justify-between group"
+                  className="group block"
                 >
-                  <div>
-                    <div className="flex items-center justify-between font-mono text-[10.5px] text-zinc-400 mb-2">
-                      <span>{formatDate(post.publishedAt)}</span>
-                      <span>{post.views.toLocaleString()} views</span>
+                  <Card className="h-full gap-0 ring-0 w-full p-4 sm:p-5 rounded-2xl bento-card bento-card-interactive text-left flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between font-mono text-[10.5px] text-zinc-400 mb-2">
+                        <span>{formatDate(post.publishedAt)}</span>
+                        <span>{post.views.toLocaleString()} views</span>
+                      </div>
+                      <h3 className="font-display text-sm font-bold text-zinc-900 dark:text-white group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-colors leading-snug mb-2">
+                        {post.title}
+                      </h3>
+                      <p className="text-xs text-zinc-600 dark:text-zinc-400 line-clamp-2 mb-3.5">
+                        {post.excerpt}
+                      </p>
                     </div>
-                    <h3 className="font-display text-sm font-bold text-zinc-900 dark:text-white group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-colors leading-snug mb-2">
-                      {post.title}
-                    </h3>
-                    <p className="text-xs text-zinc-600 dark:text-zinc-400 line-clamp-2 mb-3.5">
-                      {post.excerpt}
-                    </p>
-                  </div>
 
-                  <div className="flex flex-wrap gap-1.5">
-                    {post.tags.slice(0, 3).map(({ tag }) => (
-                      <span
-                        key={tag.id}
-                        className="px-2 py-0.5 rounded bg-zinc-100 dark:bg-white/[0.06] text-zinc-600 dark:text-zinc-300 font-mono text-[10px]"
-                      >
-                        #{tag.name}
-                      </span>
-                    ))}
-                  </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {post.tags.slice(0, 3).map(({ tag }) => (
+                        <Badge
+                          key={tag.id}
+                          variant="secondary"
+                          className="h-auto px-2 py-0.5 rounded bg-zinc-100 dark:bg-white/[0.06] text-zinc-600 dark:text-zinc-300 font-mono text-[10px] font-normal"
+                        >
+                          #{tag.name}
+                        </Badge>
+                      ))}
+                    </div>
+                  </Card>
                 </Link>
               ))}
             </div>
@@ -568,10 +598,10 @@ export default async function HomePage() {
             <div>
               <div className="inline-flex items-center gap-1.5 font-mono text-[10.5px] text-emerald-400 mb-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>SLA: &lt; 24H RESPONSE</span>
+                <span>Available for New Projects</span>
               </div>
               <h3 className="font-display text-base md:text-2xl font-bold mb-1.5">
-                Ready to ship your next system?
+                Ready to build your next product?
               </h3>
               <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed max-w-lg">
                 Share your scope, architecture goals, or target launch date.
@@ -579,9 +609,12 @@ export default async function HomePage() {
             </div>
             <Link
               href="/contact"
-              className="w-full md:w-auto shrink-0 py-2.5 px-4 md:py-3.5 md:px-6 rounded-xl bg-white text-zinc-950 text-xs md:text-sm font-semibold text-center hover:bg-zinc-100 transition"
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "w-full md:w-auto shrink-0 h-auto py-2.5 px-4 md:py-3.5 md:px-6 rounded-xl bg-white text-zinc-950 text-xs md:text-sm font-semibold text-center hover:bg-zinc-100 transition"
+              )}
             >
-              Open Project Brief →
+              Get in Touch →
             </Link>
           </div>
         </div>

@@ -1,5 +1,9 @@
 import Link from "next/link";
 import { getServicesData } from "@/lib/queries/site";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "cn";
 
 export const metadata = {
   title: "Engineering Services & Engagement Models | Rahul Tanwar",
@@ -17,8 +21,8 @@ export default async function ServicesPage() {
       badge: "Most Popular",
       deliverables: [
         "Full-stack Next.js + Postgres architecture",
-        "Auth, Stripe billing & custom Admin CMS",
-        "Automated CI/CD & Vercel/AWS deployment",
+        "Auth, payment workflows & custom Admin CMS",
+        "Automated CI/CD & Vercel/Docker deployment",
       ],
     },
     {
@@ -26,9 +30,9 @@ export default async function ServicesPage() {
       duration: "Monthly Retainer",
       badge: "Embedded",
       deliverables: [
-        "Senior autonomous feature ownership",
-        "End-to-end TypeScript & API implementation",
-        "Async Linear/GitHub sprint velocity",
+        "Autonomous end-to-end feature ownership",
+        "Strict TypeScript & REST API implementation",
+        "Clear GitHub PRs and async sprint updates",
       ],
     },
     {
@@ -36,7 +40,7 @@ export default async function ServicesPage() {
       duration: "1 Week Fixed",
       badge: "Deep Dive",
       deliverables: [
-        "PostgreSQL query & p99 latency profiling",
+        "PostgreSQL query & API latency profiling",
         "Auth, rate-limiting & security hardening",
         "Prioritized architectural roadmap",
       ],
@@ -46,9 +50,6 @@ export default async function ServicesPage() {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6 md:py-12 space-y-8">
       <div>
-        <div className="font-mono text-[10.5px] text-emerald-500 mb-1">
-          /services
-        </div>
         <h1 className="font-display text-xl md:text-3xl font-extrabold text-zinc-900 dark:text-white mb-1.5">
           Engineering Services &amp; Engagement Models
         </h1>
@@ -60,18 +61,21 @@ export default async function ServicesPage() {
       {/* Engagement Models */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-3.5 md:gap-6">
         {engagementModels.map((m) => (
-          <div
+          <Card
             key={m.name}
-            className="p-5 rounded-2xl bento-card flex flex-col justify-between"
+            className="gap-0 ring-0 p-5 rounded-2xl bento-card flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
                 <span className="font-mono text-xs text-indigo-600 dark:text-indigo-400 font-medium">
                   {m.duration}
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-mono text-[10.5px]">
+                <Badge
+                  variant="secondary"
+                  className="h-auto px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-mono text-[10.5px] font-normal"
+                >
                   {m.badge}
-                </span>
+                </Badge>
               </div>
 
               <h2 className="font-display text-base font-bold text-zinc-900 dark:text-white mb-3">
@@ -93,11 +97,14 @@ export default async function ServicesPage() {
 
             <Link
               href={`/contact?type=${encodeURIComponent(m.name)}`}
-              className="block w-full py-2.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 text-xs font-semibold text-center hover:opacity-90 transition"
+              className={cn(
+                buttonVariants({ size: "default" }),
+                "w-full h-10 py-2.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 text-xs font-semibold text-center hover:opacity-90 transition"
+              )}
             >
               Select {m.name.split(" ")[0]} Sprint →
             </Link>
-          </div>
+          </Card>
         ))}
       </section>
 
@@ -115,15 +122,18 @@ export default async function ServicesPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 md:gap-5">
             {services.map((s, idx) => (
-              <div
+              <Card
                 key={s.id}
-                className="p-4 sm:p-5 rounded-2xl bento-card flex flex-col justify-between"
+                className="gap-0 ring-0 p-4 sm:p-5 rounded-2xl bento-card flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-mono text-[10.5px] font-semibold">
+                    <Badge
+                      variant="secondary"
+                      className="h-auto px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-mono text-[10.5px] font-semibold"
+                    >
                       0{idx + 1}
-                    </span>
+                    </Badge>
                     <span className="font-mono text-[10.5px] text-zinc-400">
                       {s.icon && s.icon.includes("Week") ? s.icon : "2–4 Wks"}
                     </span>
@@ -138,16 +148,17 @@ export default async function ServicesPage() {
                 {s.features && s.features.length > 0 && (
                   <div className="flex flex-wrap gap-1.5">
                     {s.features.map((f, i) => (
-                      <span
+                      <Badge
                         key={i}
-                        className="px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-300 font-mono text-[10px]"
+                        variant="secondary"
+                        className="h-auto px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-300 font-mono text-[10px] font-normal"
                       >
                         {f}
-                      </span>
+                      </Badge>
                     ))}
                   </div>
                 )}
-              </div>
+              </Card>
             ))}
           </div>
         </section>

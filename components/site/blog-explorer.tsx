@@ -2,6 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 export interface BlogPostSummary {
   id: string;
@@ -63,12 +67,14 @@ export function BlogExplorer({
       {/* Filter Pills & Search */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-4 pb-4 mb-5 border-b border-zinc-200/70 dark:border-white/[0.07]">
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="sm"
             onClick={() => setActiveTag("All")}
-            className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-medium transition ${
+            className={`shrink-0 h-auto px-3 py-1.5 rounded-full text-xs font-medium transition ${
               activeTag === "All"
-                ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-950"
+                ? "bg-zinc-900 text-white hover:bg-zinc-900 hover:text-white dark:bg-white dark:text-zinc-950 dark:hover:bg-white dark:hover:text-zinc-950"
                 : "bento-card text-zinc-600 dark:text-zinc-300 hover:border-indigo-500/40"
             }`}
           >
@@ -76,7 +82,7 @@ export function BlogExplorer({
             <span className="font-mono text-[10px] opacity-70">
               ({posts.length})
             </span>
-          </button>
+          </Button>
 
           {tags
             .filter((t) =>
@@ -88,13 +94,15 @@ export function BlogExplorer({
               ).length;
               const isSelected = activeTag === t.slug || activeTag === t.name;
               return (
-                <button
+                <Button
                   key={t.id}
                   type="button"
+                  variant="ghost"
+                  size="sm"
                   onClick={() => setActiveTag(t.slug)}
-                  className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-medium transition ${
+                  className={`shrink-0 h-auto px-3 py-1.5 rounded-full text-xs font-medium transition ${
                     isSelected
-                      ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-950"
+                      ? "bg-zinc-900 text-white hover:bg-zinc-900 hover:text-white dark:bg-white dark:text-zinc-950 dark:hover:bg-white dark:hover:text-zinc-950"
                       : "bento-card text-zinc-600 dark:text-zinc-300 hover:border-indigo-500/40"
                   }`}
                 >
@@ -102,78 +110,80 @@ export function BlogExplorer({
                   <span className="font-mono text-[10px] opacity-70">
                     ({count})
                   </span>
-                </button>
+                </Button>
               );
             })}
         </div>
 
-        <input
+        <Input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search articles..."
           aria-label="Search blog articles"
-          className="w-full md:max-w-xs px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-indigo-500 transition-colors"
+          className="w-full md:max-w-xs h-10 px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border-zinc-200 dark:border-white/10 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus-visible:border-indigo-500 focus-visible:ring-0 transition-colors"
         />
       </div>
 
       {/* Article Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-5">
         {filtered.map((post) => (
-          <Link
-            key={post.id}
-            href={`/blog/${post.slug}`}
-            className="w-full p-4 sm:p-5 rounded-2xl bento-card bento-card-interactive text-left flex flex-col justify-between group"
-          >
-            <div>
-              <div className="flex items-center justify-between font-mono text-[10.5px] text-zinc-400 mb-2">
-                <span>
-                  {formatDate(post.publishedAt)} ·{" "}
-                  {post.readingTime || "4 min read"}
-                </span>
-                <span>
-                  {post.views.toLocaleString()} views · ♥ {post.likes}
-                </span>
+          <Link key={post.id} href={`/blog/${post.slug}`} className="group block">
+            <Card className="h-full gap-0 ring-0 p-4 sm:p-5 rounded-2xl bento-card bento-card-interactive text-left flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between font-mono text-[10.5px] text-zinc-400 mb-2">
+                  <span>
+                    {formatDate(post.publishedAt)} ·{" "}
+                    {post.readingTime || "4 min read"}
+                  </span>
+                  <span>
+                    {post.views.toLocaleString()} views · ♥ {post.likes}
+                  </span>
+                </div>
+
+                <h2 className="font-display text-sm sm:text-base font-bold text-zinc-900 dark:text-white group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-colors leading-snug mb-2">
+                  {post.title}
+                </h2>
+
+                <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
+                  {post.excerpt}
+                </p>
               </div>
 
-              <h2 className="font-display text-sm sm:text-base font-bold text-zinc-900 dark:text-white group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-colors leading-snug mb-2">
-                {post.title}
-              </h2>
-
-              <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
-                {post.excerpt}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-1.5">
-              {post.tags.map(({ tag }) => (
-                <span
-                  key={tag.id}
-                  className="px-2 py-0.5 rounded bg-zinc-100 dark:bg-white/[0.06] text-zinc-600 dark:text-zinc-300 font-mono text-[10px]"
-                >
-                  #{tag.name}
-                </span>
-              ))}
-            </div>
+              <div className="flex flex-wrap gap-1.5">
+                {post.tags.map(({ tag }) => (
+                  <Badge
+                    key={tag.id}
+                    variant="secondary"
+                    className="h-auto px-2 py-0.5 rounded bg-zinc-100 dark:bg-white/[0.06] text-zinc-600 dark:text-zinc-300 font-mono text-[10px] font-normal"
+                  >
+                    #{tag.name}
+                  </Badge>
+                ))}
+              </div>
+            </Card>
           </Link>
         ))}
 
         {filtered.length === 0 && (
-          <div className="col-span-full p-10 rounded-2xl bento-card text-center space-y-2">
+          <Card className="col-span-full gap-2 ring-0 p-10 rounded-2xl bento-card text-center">
             <p className="text-sm text-zinc-500 dark:text-zinc-400">
               No articles found matching your filter.
             </p>
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTag("All");
-                setSearch("");
-              }}
-              className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
-            >
-              Reset filters
-            </button>
-          </div>
+            <div>
+              <Button
+                type="button"
+                variant="link"
+                onClick={() => {
+                  setActiveTag("All");
+                  setSearch("");
+                }}
+                className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 h-auto p-0"
+              >
+                Reset filters
+              </Button>
+            </div>
+          </Card>
         )}
       </div>
     </div>

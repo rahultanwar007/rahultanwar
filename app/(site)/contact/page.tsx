@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { ContactForm, CopyEmailCard } from "@/components/site/contact-form";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { getSiteSettings } from "@/lib/queries/site";
+import { Card } from "@/components/ui/card";
 
 export const metadata = {
   title: "Project Inquiry & Contact | Rahul Tanwar",
@@ -34,14 +35,11 @@ export default async function ContactPage({
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6 md:py-12">
-      <div className="font-mono text-[10.5px] text-emerald-500 mb-1">
-        /contact
-      </div>
       <h1 className="font-display text-xl md:text-3xl font-extrabold text-zinc-900 dark:text-white mb-1.5">
         Project Inquiry &amp; Contact
       </h1>
       <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mb-6">
-        Submissions sync directly into the Admin Inquiries Inbox.
+        Have a project in mind or want to collaborate? Send a message below.
       </p>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
@@ -49,14 +47,14 @@ export default async function ContactPage({
         <div className="lg:col-span-5 space-y-5">
           <div className="grid grid-cols-2 lg:grid-cols-1 gap-2.5 lg:gap-3">
             <CopyEmailCard email={contactEmail} />
-            <div className="p-3.5 rounded-2xl bento-card">
+            <Card className="gap-0 ring-0 p-3.5 rounded-2xl bento-card">
               <div className="font-mono text-[10px] uppercase text-zinc-400">
-                Response SLA
+                Typical Response Time
               </div>
               <div className="text-xs sm:text-sm font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">
-                &lt; 24 Hours · IN
+                Within 24 Hours
               </div>
-            </div>
+            </Card>
           </div>
 
           <div className="space-y-2.5">
@@ -68,7 +66,7 @@ export default async function ContactPage({
         </div>
 
         {/* Right: Interactive Inquiry Form */}
-        <div className="lg:col-span-7 p-4 sm:p-6 rounded-2xl bento-card">
+        <Card className="lg:col-span-7 gap-0 ring-0 p-4 sm:p-6 rounded-2xl bento-card">
           <Suspense
             fallback={
               <div className="h-72 rounded-xl bg-zinc-100 dark:bg-white/5 animate-pulse" />
@@ -76,7 +74,7 @@ export default async function ContactPage({
           >
             <ContactFormWrapper searchParams={searchParams} />
           </Suspense>
-        </div>
+        </Card>
       </div>
     </div>
   );

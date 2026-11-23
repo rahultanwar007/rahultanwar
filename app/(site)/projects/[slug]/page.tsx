@@ -2,9 +2,12 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getProjectBySlug, getProjects } from "@/lib/queries/site";
 import { ProjectJsonLd } from "@/components/site/json-ld";
-import { JsonLdInspector } from "@/components/site/json-ld-inspector";
 import { ProjectArchitectureGallery } from "@/components/site/project-architecture-gallery";
 import { getProjectAccent } from "@/components/site/project-diagram";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "cn";
 
 export async function generateStaticParams() {
   try {
@@ -74,7 +77,7 @@ export default async function ProjectDetailPage({
   const accent = getProjectAccent(project.category, project.slug);
   const metricParts = project.metrics ? project.metrics.split("·") : [];
   const primaryMetric = metricParts[0]?.trim() || "Production Ready";
-  const secondaryMetric = metricParts[1]?.trim() || "99.99% SLA";
+  const secondaryMetric = metricParts[1]?.trim() || "Full-Stack";
   const parsedSections = project.content
     ? splitCaseStudySections(project.content)
     : [];
@@ -111,21 +114,13 @@ export default async function ProjectDetailPage({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
         {/* Main Editorial Column */}
         <div className="lg:col-span-8">
-          <div className="flex items-center justify-between gap-2 mb-3">
-            <span className="px-2.5 py-0.5 rounded-md bg-indigo-500/10 border border-indigo-500/25 text-indigo-600 dark:text-indigo-300 text-[11px] font-medium">
+          <div className="mb-3">
+            <Badge
+              variant="outline"
+              className="h-auto px-2.5 py-0.5 rounded-md bg-indigo-500/10 border-indigo-500/25 text-indigo-600 dark:text-indigo-300 text-[11px] font-medium"
+            >
               {project.category}
-            </span>
-            <JsonLdInspector
-              type="CreativeWork"
-              schema={{
-                "@context": "https://schema.org",
-                "@type": "CreativeWork",
-                name: project.title,
-                description: project.summary,
-                url: projectUrl,
-                author: "Rahul Tanwar",
-              }}
-            />
+            </Badge>
           </div>
 
           <h1 className="font-display text-xl md:text-3xl font-extrabold text-zinc-900 dark:text-white leading-tight mb-3">
@@ -148,9 +143,9 @@ export default async function ProjectDetailPage({
           {parsedSections.length > 0 ? (
             <div className="space-y-4">
               {parsedSections.map((sec) => (
-                <div
+                <Card
                   key={sec.heading}
-                  className="p-4 sm:p-5 rounded-2xl bento-card"
+                  className="gap-0 ring-0 p-4 sm:p-5 rounded-2xl bento-card"
                 >
                   <h2 className="font-display text-sm font-bold text-zinc-900 dark:text-white mb-1.5">
                     {sec.heading}
@@ -159,15 +154,17 @@ export default async function ProjectDetailPage({
                     className="text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 prose prose-sm prose-zinc dark:prose-invert max-w-none prose-p:my-1"
                     dangerouslySetInnerHTML={{ __html: sec.bodyHtml }}
                   />
-                </div>
+                </Card>
               ))}
             </div>
           ) : (
             project.content && (
-              <section
-                className="p-4 sm:p-5 rounded-2xl bento-card prose prose-sm prose-zinc dark:prose-invert max-w-none"
-                dangerouslySetInnerHTML={{ __html: project.content }}
-              />
+              <Card className="gap-0 ring-0 p-4 sm:p-5 rounded-2xl bento-card">
+                <section
+                  className="prose prose-sm prose-zinc dark:prose-invert max-w-none"
+                  dangerouslySetInnerHTML={{ __html: project.content }}
+                />
+              </Card>
             )
           )}
 
@@ -179,9 +176,9 @@ export default async function ProjectDetailPage({
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {project.images.map(({ media }, idx) => (
-                  <div
+                  <Card
                     key={media.id || idx}
-                    className="overflow-hidden rounded-2xl bento-card"
+                    className="gap-0 ring-0 p-0 overflow-hidden rounded-2xl bento-card"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -189,7 +186,7 @@ export default async function ProjectDetailPage({
                       alt={media.alt || project.title}
                       className="w-full h-auto object-cover"
                     />
-                  </div>
+                  </Card>
                 ))}
               </div>
             </section>
@@ -197,38 +194,39 @@ export default async function ProjectDetailPage({
         </div>
 
         {/* Sticky Metadata & Action Sidebar */}
-        <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+        <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
           <div className="grid grid-cols-2 lg:grid-cols-1 gap-2.5 lg:gap-3">
-            <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25">
+            <Card className="gap-0 ring-0 p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25">
               <div className="font-mono text-[10px] uppercase text-emerald-700 dark:text-emerald-400">
-                Primary Impact
+                Key Highlight
               </div>
               <div className="font-mono text-base font-bold text-emerald-800 dark:text-emerald-300 mt-0.5">
                 {primaryMetric}
               </div>
-            </div>
-            <div className="p-3.5 rounded-2xl bento-card">
+            </Card>
+            <Card className="gap-0 ring-0 p-3.5 rounded-2xl bento-card">
               <div className="font-mono text-[10px] uppercase text-zinc-400">
-                Scale Benchmark
+                Architecture
               </div>
               <div className="font-mono text-base font-bold text-zinc-900 dark:text-white mt-0.5">
                 {secondaryMetric}
               </div>
-            </div>
+            </Card>
           </div>
 
-          <div className="p-4 rounded-2xl bento-card">
+          <Card className="gap-0 ring-0 p-4 rounded-2xl bento-card">
             <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-400 mb-2.5">
-              Stack &amp; Infrastructure
+              Tech Stack
             </div>
             <div className="flex flex-wrap gap-1.5 mb-4">
               {project.techStack.map((t) => (
-                <span
+                <Badge
                   key={t}
-                  className="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-white/[0.06] font-mono text-[11px] text-zinc-700 dark:text-zinc-200"
+                  variant="secondary"
+                  className="h-auto px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-white/[0.06] font-mono text-[11px] font-normal text-zinc-700 dark:text-zinc-200"
                 >
                   {t}
-                </span>
+                </Badge>
               ))}
             </div>
 
@@ -239,7 +237,10 @@ export default async function ProjectDetailPage({
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-2.5 px-3 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 text-xs font-semibold flex items-center justify-center gap-1.5 hover:opacity-95 transition"
+                    className={cn(
+                      buttonVariants({ size: "default" }),
+                      "w-full h-10 py-2.5 px-3 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 text-xs font-semibold gap-1.5 hover:opacity-95 transition"
+                    )}
                   >
                     <span>Live Application</span>
                     <span>↗</span>
@@ -250,7 +251,10 @@ export default async function ProjectDetailPage({
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-2.5 px-3 rounded-xl bento-card bento-card-interactive text-xs font-medium text-zinc-900 dark:text-zinc-100 flex items-center justify-center gap-1.5"
+                    className={cn(
+                      buttonVariants({ variant: "outline", size: "default" }),
+                      "w-full h-10 py-2.5 px-3 rounded-xl bento-card bento-card-interactive text-xs font-medium text-zinc-900 dark:text-zinc-100 gap-1.5"
+                    )}
                   >
                     <svg
                       className="w-3.5 h-3.5"
@@ -264,20 +268,23 @@ export default async function ProjectDetailPage({
                 )}
               </div>
             )}
-          </div>
+          </Card>
 
           <div className="p-4 rounded-2xl bg-gradient-to-br from-indigo-600 to-indigo-500 text-white text-center shadow-lg shadow-indigo-500/20">
             <div className="font-display text-sm font-bold mb-1">
-              Need similar throughput?
+              Have a similar project in mind?
             </div>
             <p className="text-[11.5px] text-indigo-100 mb-3">
-              Let&apos;s architect your roadmap together.
+              Let&apos;s plan and build your product together.
             </p>
             <Link
               href="/contact"
-              className="block w-full py-2.5 rounded-xl bg-white text-zinc-950 text-xs font-semibold hover:bg-zinc-100 transition"
+              className={cn(
+                buttonVariants({ size: "default" }),
+                "w-full h-10 py-2.5 rounded-xl bg-white text-zinc-950 text-xs font-semibold hover:bg-zinc-100 transition"
+              )}
             >
-              Schedule Technical Consult →
+              Schedule a Discussion →
             </Link>
           </div>
         </aside>
