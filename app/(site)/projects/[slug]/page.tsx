@@ -15,7 +15,7 @@ export async function generateStaticParams() {
   } catch {
     // DB connection offline during build
   }
-  return [{ slug: "careertiger-enterprise-career-platform" }];
+  return [{ slug: "the-vow-atelier-ecommerce-cms" }];
 }
 
 export async function generateMetadata({

@@ -18,7 +18,7 @@ const prisma = new PrismaClient({ adapter });
 async function main() {
   console.log("🌱 Starting database seed...");
 
-  // 0. Clean up prior sample/seeded data so re-seeding leaves zero stale records
+  // 0. Clean up prior records so re-seeding leaves zero stale data
   await prisma.projectImage.deleteMany({});
   await prisma.project.deleteMany({});
   await prisma.postTag.deleteMany({});
@@ -82,38 +82,38 @@ async function main() {
     where: { id: "singleton" },
     update: {
       heroTitle:
-        "Full-Stack Software Engineer building scalable web platforms & AI workflows.",
+        "Full-Stack Software Engineer building scalable web platforms & custom CMS architectures.",
       heroSubtitle:
-        "Experienced in PHP, Laravel, React, Next.js, PostgreSQL, Redis, ClickHouse, and Docker — architecting enterprise career platforms, ATS & AI interview pipelines, and high-performance data systems.",
+        "Specializing in Next.js, React, TypeScript, Node.js, Laravel/PHP, PostgreSQL, Redis, and Docker — crafting high-performance storefronts, secure authentication systems, and resilient APIs.",
       availableForWork: true,
-      availabilityText: "Available for Full-Stack & Backend Engineering",
+      availabilityText: "Available for Full-Stack & Backend Projects",
       email: "tanwar.rahul95@gmail.com",
       githubUrl: "https://github.com/rahultanwar007",
       linkedinUrl: "https://linkedin.com/in/rahultanwar",
       resumeMediaId: null,
       resumeDownloads: 0,
       defaultSeoTitle:
-        "Rahul Tanwar — Full-Stack Software Engineer (Laravel, React, Next.js)",
+        "Rahul Tanwar — Full-Stack Software Engineer (Next.js, React, Laravel, PostgreSQL)",
       defaultSeoDescription:
-        "Portfolio of Rahul Tanwar — Full-Stack Software Engineer specializing in Laravel, React, Next.js, PostgreSQL, Redis, ClickHouse, and Docker.",
+        "Portfolio of Rahul Tanwar — Full-Stack Software Engineer building production Next.js, React, TypeScript, Node.js, Laravel, PostgreSQL, and Redis applications.",
     },
     create: {
       id: "singleton",
       heroTitle:
-        "Full-Stack Software Engineer building scalable web platforms & AI workflows.",
+        "Full-Stack Software Engineer building scalable web platforms & custom CMS architectures.",
       heroSubtitle:
-        "Experienced in PHP, Laravel, React, Next.js, PostgreSQL, Redis, ClickHouse, and Docker — architecting enterprise career platforms, ATS & AI interview pipelines, and high-performance data systems.",
+        "Specializing in Next.js, React, TypeScript, Node.js, Laravel/PHP, PostgreSQL, Redis, and Docker — crafting high-performance storefronts, secure authentication systems, and resilient APIs.",
       availableForWork: true,
-      availabilityText: "Available for Full-Stack & Backend Engineering",
+      availabilityText: "Available for Full-Stack & Backend Projects",
       email: "tanwar.rahul95@gmail.com",
       githubUrl: "https://github.com/rahultanwar007",
       linkedinUrl: "https://linkedin.com/in/rahultanwar",
       resumeMediaId: null,
       resumeDownloads: 0,
       defaultSeoTitle:
-        "Rahul Tanwar — Full-Stack Software Engineer (Laravel, React, Next.js)",
+        "Rahul Tanwar — Full-Stack Software Engineer (Next.js, React, Laravel, PostgreSQL)",
       defaultSeoDescription:
-        "Portfolio of Rahul Tanwar — Full-Stack Software Engineer specializing in Laravel, React, Next.js, PostgreSQL, Redis, ClickHouse, and Docker.",
+        "Portfolio of Rahul Tanwar — Full-Stack Software Engineer building production Next.js, React, TypeScript, Node.js, Laravel, PostgreSQL, and Redis applications.",
     },
   });
   console.log("✅ Site settings seeded");
@@ -122,29 +122,29 @@ async function main() {
   const services = [
     {
       slug: "full-stack-web-platforms",
-      title: "Full-Stack Web Applications",
+      title: "Full-Stack Web Platforms & Storefronts",
       description:
-        "End-to-end web platforms built with Laravel, React, Inertia.js, and Next.js with role-based access control and clean responsive UI.",
+        "End-to-end web applications, custom e-commerce storefronts, and bespoke admin CMS/CRM portals built with Next.js, React, TypeScript, and PostgreSQL.",
       icon: "3–6 Weeks",
-      features: ["Laravel / Next.js", "React & TypeScript", "PostgreSQL"],
+      features: ["Next.js 16 & React 19", "TypeScript & Drizzle/Prisma", "PostgreSQL"],
       order: 1,
     },
     {
-      slug: "backend-apis-integrations",
-      title: "Backend Architecture & Integrations",
+      slug: "backend-apis-auth-systems",
+      title: "Backend APIs, Auth & Cloud Media",
       description:
-        "REST APIs, queued background jobs, webhook workflows, and third-party integrations including Moodle LMS, Razorpay, Microsoft Graph, and Google Calendar.",
+        "Secure REST APIs with Zod validation, JWT/NextAuth/Better Auth RBAC, device session tracking, and provider-agnostic Cloudinary/S3 media pipelines.",
       icon: "2–4 Weeks",
-      features: ["Laravel Octane", "REST APIs & Webhooks", "Queue Processing"],
+      features: ["Node.js / Laravel", "RBAC & JWT Security", "Cloudinary & AWS S3"],
       order: 2,
     },
     {
-      slug: "data-pipelines-ai-workflows",
-      title: "Analytics Pipelines & AI Workflows",
+      slug: "caching-performance-devops",
+      title: "Performance, Caching & Docker DevOps",
       description:
-        "High-throughput Redis-to-ClickHouse activity pipelines, ATS resume analyzers, and queued AI mock interview systems with Ollama & cloud fallback.",
-      icon: "2–5 Weeks",
-      features: ["Redis & ClickHouse", "AI / LLM Workflows", "Docker Compose"],
+        "Sub-50ms server rendering with React Suspense streaming, Redis remote cache handlers, sliding-window rate limiting, and containerized Docker deployments.",
+      icon: "2–4 Weeks",
+      features: ["Redis Caching", "Suspense Streaming", "Docker & Caddy"],
       order: 3,
     },
   ];
@@ -160,15 +160,60 @@ async function main() {
 
   // 4. Skills
   const skillsData = [
-    { category: "Backend & APIs", name: "PHP / Laravel / Octane", level: 95, order: 1 },
-    { category: "Backend & APIs", name: "Node.js / Express / REST APIs", level: 90, order: 2 },
-    { category: "Backend & APIs", name: "Inertia.js / Queue Processing / RBAC", level: 92, order: 3 },
-    { category: "Frontend", name: "React.js / Next.js", level: 94, order: 1 },
-    { category: "Frontend", name: "JavaScript / TypeScript", level: 92, order: 2 },
-    { category: "Frontend", name: "Tailwind CSS / shadcn/ui", level: 95, order: 3 },
-    { category: "Databases, DevOps & Integrations", name: "PostgreSQL / MySQL / MongoDB", level: 93, order: 1 },
-    { category: "Databases, DevOps & Integrations", name: "Redis / ClickHouse Analytics", level: 91, order: 2 },
-    { category: "Databases, DevOps & Integrations", name: "Docker / FrankenPHP / AWS S3 / Git", level: 90, order: 3 },
+    {
+      category: "Frontend",
+      name: "Next.js (App Router) / React 19",
+      level: 95,
+      order: 1,
+    },
+    {
+      category: "Frontend",
+      name: "TypeScript / JavaScript",
+      level: 93,
+      order: 2,
+    },
+    {
+      category: "Frontend",
+      name: "Tailwind CSS v4 / Radix & shadcn/ui",
+      level: 95,
+      order: 3,
+    },
+    {
+      category: "Backend & APIs",
+      name: "Node.js / Express.js / REST APIs",
+      level: 92,
+      order: 1,
+    },
+    {
+      category: "Backend & APIs",
+      name: "PHP / Laravel / Inertia.js",
+      level: 93,
+      order: 2,
+    },
+    {
+      category: "Backend & APIs",
+      name: "Auth (NextAuth v5, Better Auth, JWT, RBAC)",
+      level: 94,
+      order: 3,
+    },
+    {
+      category: "Databases, Cloud & DevOps",
+      name: "PostgreSQL / Drizzle ORM / Prisma",
+      level: 94,
+      order: 1,
+    },
+    {
+      category: "Databases, Cloud & DevOps",
+      name: "Redis / MongoDB / MySQL",
+      level: 91,
+      order: 2,
+    },
+    {
+      category: "Databases, Cloud & DevOps",
+      name: "Docker / Cloudinary / AWS S3 / Git",
+      level: 90,
+      order: 3,
+    },
   ];
 
   for (const skill of skillsData) {
@@ -176,92 +221,58 @@ async function main() {
   }
   console.log(`✅ ${skillsData.length} skills seeded`);
 
-  // 5. Projects (Real projects from both resumes)
+  // 5. Projects (Genuine client, freelance & personal projects)
   const projectsData = [
     {
-      slug: "careertiger-enterprise-career-platform",
-      title: "CareerTiger — Enterprise Career & Placement Platform",
+      slug: "the-vow-atelier-ecommerce-cms",
+      title: "The Vow Atelier — Full-Stack E-Commerce Storefront & Admin CMS",
       category: "Full-Stack",
       summary:
-        "Multi-tenant career and placement platform supporting students, educational institutions, recruiters, and career experts across ATS analysis, AI interviews, job matching, and LMS workflows.",
+        "Full-stack luxury bouquet storefront, 4-step interactive custom-order configurator, and role-protected admin CMS/CRM built with Next.js 16, React 19, TypeScript, PostgreSQL, Drizzle ORM, NextAuth v5, and Cloudinary.",
       content: `
         <h2>01 // Problem Statement</h2>
-        <p>Universities, recruiters, and career counselors needed a unified multi-tenant platform to evaluate candidate resumes accurately, automate interview preparation, ingest listings across multiple external ATS providers, and sync academic courses without overwhelming transactional databases.</p>
-        <h2>02 // Architecture &amp; Integrations</h2>
-        <p>Built core backend and frontend workflows in Laravel Octane (FrankenPHP), React, and Inertia.js backed by PostgreSQL, Redis, and ClickHouse—all orchestrated with Docker Compose alongside Moodle LMS and dedicated queue workers.</p>
+        <p>The Vow Atelier, a handcrafted satin-ribbon bouquet studio, relied on manual catalog sharing and unstructured chat messages to collect custom order specifications, pricing preferences, and delivery notes—leading to slow response cycles and lost enquiries.</p>
+        <h2>02 // Architecture &amp; Technical Highlights</h2>
+        <p>Engineered a full-stack e-commerce storefront and admin CMS/CRM spanning ~5,860+ lines of TypeScript, TSX, and CSS across 67 source files, 8 Zod v4-validated REST API route handlers, 4 normalized PostgreSQL tables with Drizzle ORM, and 15 custom Radix/Tailwind v4 UI primitives.</p>
         <ul>
-          <li><strong>ATS Resume Builder &amp; Analyzer:</strong> Implemented keyword extraction, deterministic scoring, resume-profile synchronization, and SHA-256-based result caching.</li>
-          <li><strong>AI Mock Interview Preparation:</strong> Engineered candidate- and job-context interview flows with queued processing, strict output validation, local Ollama inference, and automatic cloud API fallback.</li>
-          <li><strong>Job Ingestion &amp; Matching:</strong> Integrated six ATS platforms and external aggregators with filtering across skills, role, location, experience, and academic eligibility.</li>
-          <li><strong>Ecosystem Integrations:</strong> Connected Moodle LMS via REST APIs (course sync, enrollment, SSO access, certificate verification) plus Razorpay, Microsoft Graph, and Google Calendar for payments and bookings.</li>
+          <li><strong>4-Step Bespoke Bouquet Configurator:</strong> Guided shoppers through occasion selection, curated color palette swatches, bouquet size tiers (7 to 50+ roses), and personalized calligraphy notes with live summary previews and fault-tolerant dual-channel lead capture (PostgreSQL persistence + pre-filled WhatsApp order handoff).</li>
+          <li><strong>Split Edge/Node NextAuth v5 Security:</strong> Separated Edge-safe JWT middleware config (<code>auth.config.ts</code>) from Node-runtime Drizzle/<code>bcryptjs</code> verification (<code>auth.ts</code>), paired with defense-in-depth session checks on all mutating endpoints.</li>
+          <li><strong>6-Stage Order CRM &amp; Cloud Media Pipeline:</strong> Built a protected <code>/admin</code> portal featuring real-time SQL KPI aggregations, inline category editing, parallel drag-and-drop Cloudinary v2 multi-image uploads behind a Strategy-pattern storage interface (S3-ready) with remote asset cleanup, and an interactive 6-stage order enquiry lifecycle (<code>new</code> → <code>read</code> → <code>confirmed</code> → <code>shipped</code> → <code>delivered</code> | <code>cancelled</code>).</li>
         </ul>
-        <h2>03 // Execution &amp; Performance Results</h2>
-        <p>Introduced Redis-buffered activity tracking with batch ingestion into ClickHouse, cutting PostgreSQL write load by 85% and dropping complex analytics query latency from over 8 seconds to under 120 ms.</p>
+        <h2>03 // Execution &amp; Results</h2>
+        <p>Delivered zero-downtime user journeys using React Server Components with <code>&lt;Suspense&gt;</code> streaming, Embla touch/keyboard image carousels with per-product ambient CSS theming, graceful static catalog fallback when the database is unreachable, and seamless WhatsApp commerce continuity.</p>
       `,
       techStack: [
-        "Laravel Octane",
-        "React",
-        "Inertia.js",
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
         "PostgreSQL",
-        "Redis",
-        "ClickHouse",
-        "Docker",
+        "Drizzle ORM",
+        "NextAuth v5",
+        "Tailwind CSS v4",
+        "Cloudinary",
       ],
-      metrics: "-85% PG Write Load · <120ms Analytics",
+      metrics: "4-Step Configurator · 6-Stage Order CRM",
       featured: true,
       status: "PUBLISHED",
       order: 1,
       liveUrl: null,
       repoUrl: null,
       seoTitle:
-        "CareerTiger — Enterprise Career & Placement Platform Case Study",
+        "The Vow Atelier — Full-Stack E-Commerce Storefront & Admin CMS",
       seoDescription:
-        "Multi-tenant career and placement platform built with Laravel Octane, React, PostgreSQL, Redis, ClickHouse, and Docker.",
-      publishedAt: new Date("2026-03-15T10:00:00Z"),
-    },
-    {
-      slug: "careertiger-clickhouse-telemetry-pipeline",
-      title: "Redis-to-ClickHouse Activity & Analytics Pipeline",
-      category: "Backend & API",
-      summary:
-        "High-throughput Redis-buffered activity tracking and batch ingestion pipeline into ClickHouse, offloading PostgreSQL writes by 85% and accelerating complex analytics from 8s+ to under 120ms.",
-      content: `
-        <h2>01 // Problem Statement</h2>
-        <p>High-frequency user activity events and multi-tenant placement analytics queries directly against PostgreSQL created heavy write pressure and caused dashboard queries to exceed 8 seconds.</p>
-        <h2>02 // Architecture &amp; Data Flow</h2>
-        <p>Decoupled transactional writes from analytical storage by buffering incoming activity events in Redis and flushing structured batches into ClickHouse via background workers running inside the Dockerized Laravel Octane / FrankenPHP stack.</p>
-        <h2>03 // Execution &amp; Results</h2>
-        <p>Offloaded high-volume event ingestion from the primary relational database, reducing PostgreSQL write load by 85% while lowering complex institutional analytics queries from over 8 seconds to under 120 ms.</p>
-      `,
-      techStack: [
-        "PHP",
-        "Laravel",
-        "Redis",
-        "ClickHouse",
-        "PostgreSQL",
-        "Docker Compose",
-      ],
-      metrics: "8s → <120ms Queries · -85% Write Load",
-      featured: true,
-      status: "PUBLISHED",
-      order: 2,
-      liveUrl: null,
-      repoUrl: null,
-      seoTitle:
-        "Redis-to-ClickHouse Activity & Analytics Pipeline — Backend Case Study",
-      seoDescription:
-        "Redis-buffered batch ingestion pipeline into ClickHouse cutting PostgreSQL write load by 85% and analytics query latency below 120ms.",
-      publishedAt: new Date("2026-04-10T10:00:00Z"),
+        "Case study on building The Vow Atelier with Next.js 16, React 19, PostgreSQL, Drizzle ORM, NextAuth v5, Cloudinary, and a 4-step custom bouquet configurator.",
+      publishedAt: new Date("2026-10-20T10:00:00Z"),
     },
     {
       slug: "loginify-authentication-system",
-      title: "Loginify — Secure User Authentication & Session System",
+      title: "Loginify — Secure User Authentication & Device Session System",
       category: "Backend & API",
       summary:
         "Full-stack authentication and authorization platform with HttpOnly JWT cookies, role-based access control (RBAC), email verification, and device-level session tracking.",
       content: `
         <h2>01 // Problem Statement</h2>
-        <p>Modern web applications require strict session security, token revocation granularity across devices, and role-based access control without exposing tokens to client-side XSS vectors.</p>
+        <p>Modern web applications require strict session security, per-device token revocation granularity, and role-based access control without exposing authentication tokens to client-side XSS vectors.</p>
         <h2>02 // Architecture &amp; Security Design</h2>
         <p>Designed a full-stack authentication service using Next.js, Node.js, Express.js, and MongoDB with HttpOnly JWT cookies, strict backend validation middleware, and Role-Based Access Control (RBAC).</p>
         <ul>
@@ -282,7 +293,7 @@ async function main() {
       metrics: "Device Session Tracking · RBAC & JWT",
       featured: true,
       status: "PUBLISHED",
-      order: 3,
+      order: 2,
       liveUrl: null,
       repoUrl: "https://github.com/rahultanwar007",
       seoTitle:
@@ -315,13 +326,53 @@ async function main() {
       metrics: "Live Production · Responsive UX",
       featured: true,
       status: "PUBLISHED",
-      order: 4,
+      order: 3,
       liveUrl: "https://tour-and-travel-71ur.vercel.app/",
       repoUrl: "https://github.com/rahultanwar007",
       seoTitle: "Valley Vibes — Tour & Travel Platform Case Study",
       seoDescription:
         "Scalable tour and travel platform built with Next.js, Tailwind CSS, shadcn/ui, markdown blogs, and Cloudinary media management.",
       publishedAt: new Date("2025-05-15T10:00:00Z"),
+    },
+    {
+      slug: "tnwr-headless-portfolio-cms",
+      title: "tnwr.in — Next.js 16 Headless Portfolio & Engineering CMS",
+      category: "Full-Stack",
+      summary:
+        "Production headless portfolio and engineering blog CMS utilizing Next.js 16 Cache Components, Redis Hole Punching, Tiptap rich-text editor, Better Auth, and pluggable Cloudinary/S3 media storage.",
+      content: `
+        <h2>01 // Problem Statement</h2>
+        <p>Traditional static developer portfolios require full code rebuilds for every project or article edit, while fully dynamic SSR apps sacrifice edge-like response speeds and database efficiency.</p>
+        <h2>02 // Architecture &amp; Caching Design</h2>
+        <p>Architected on Next.js 16 (App Router) with <code>cacheComponents: true</code>, <code>partialPrefetching: true</code>, and a custom Redis remote cache handler paired with Prisma 7 on PostgreSQL.</p>
+        <ul>
+          <li><strong>Hole Punching &amp; Surgical Revalidation:</strong> Cached static article shells in Redis (<code>'use cache: remote'</code> + entity cache tags) while streaming real-time views and interactive likes inside isolated <code>&lt;Suspense&gt;</code> holes.</li>
+          <li><strong>Admin CMS &amp; Pluggable Storage:</strong> Built a Better Auth-protected dashboard with a Tiptap rich-text editor, inquiry inbox, subscriber CSV export, sliding-window Redis rate limiting, and a Strategy-pattern Cloudinary/S3 media layer.</li>
+        </ul>
+        <h2>03 // Execution &amp; Results</h2>
+        <p>Containerized with multi-stage Docker + Caddy HTTPS alongside automated Vitest unit tests (50/50 passing) and Playwright end-to-end verification.</p>
+      `,
+      techStack: [
+        "Next.js 16",
+        "TypeScript",
+        "PostgreSQL",
+        "Prisma",
+        "Redis",
+        "Better Auth",
+        "Tiptap",
+        "Docker",
+      ],
+      metrics: "50/50 Automated Tests · Redis Cache Tags",
+      featured: true,
+      status: "PUBLISHED",
+      order: 4,
+      liveUrl: "https://tnwr.in",
+      repoUrl: "https://github.com/rahultanwar007/rahultanwar",
+      seoTitle:
+        "tnwr.in — Next.js 16 Headless Portfolio & Engineering CMS",
+      seoDescription:
+        "Production Next.js 16 headless portfolio and CMS using Cache Components, Redis hole punching, Prisma, Better Auth, Tiptap, and Docker.",
+      publishedAt: new Date("2026-11-12T10:00:00Z"),
     },
   ];
 
@@ -337,27 +388,26 @@ async function main() {
   // 6. Experience & Education Timeline
   const experiences = [
     {
-      role: "Software Engineer",
-      company: "ZSapiens Softech Private Limited",
-      location: "Solan, Himachal Pradesh",
-      period: "Oct 2025 — Present",
+      role: "Independent Full-Stack Software Engineer & Consultant",
+      company: "Freelance & Client Engineering",
+      location: "Himachal Pradesh, India · Remote",
+      period: "2025 — Present",
       description:
-        "Contributing to full-stack application development, feature implementation, and integration work across backend services, frontend interfaces, and data infrastructure.",
+        "Architecting and delivering full-stack web platforms, custom e-commerce storefronts, admin CMS/CRM systems, and scalable backend APIs for clients and independent products.",
       achievements: [
-        "Architected CareerTiger workflows including an ATS resume builder & analyzer with deterministic scoring, keyword extraction, and SHA-256 result caching.",
-        "Implemented AI mock interview preparation with queued processing, output validation, local Ollama inference, and cloud API fallback.",
-        "Built Redis-buffered activity tracking with batch ClickHouse ingestion, reducing PostgreSQL write load by 85% and cutting analytics query time from >8s to <120ms.",
-        "Integrated 6 ATS platforms, Moodle LMS REST APIs (SSO, enrollment, certificates), Razorpay payments, Microsoft Graph, and Google Calendar APIs.",
-        "Containerized multi-service environment with Docker Compose across Laravel Octane, FrankenPHP, PostgreSQL, Redis, ClickHouse, and Moodle.",
+        "Architected and delivered The Vow Atelier—a full-stack e-commerce storefront, 4-step custom bouquet configurator, and 6-stage admin order CRM using Next.js 16, React 19, TypeScript, PostgreSQL, Drizzle ORM, and NextAuth v5.",
+        "Engineered provider-agnostic cloud media pipelines with Cloudinary v2 (auto-WebP optimization and lifecycle asset cleanup) and AWS S3 adapter readiness.",
+        "Built production full-stack applications with Redis remote caching, sliding-window rate limiting, RBAC authentication, and automated test suites (Vitest & Playwright).",
       ],
       skills: [
-        "Laravel",
-        "React",
-        "Inertia.js",
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
         "PostgreSQL",
+        "Drizzle ORM",
+        "Prisma",
         "Redis",
-        "ClickHouse",
-        "Docker",
+        "Tailwind CSS v4",
       ],
       order: 1,
     },
@@ -367,9 +417,9 @@ async function main() {
       location: "Solan, Himachal Pradesh",
       period: "2021 — 2025",
       description:
-        "Graduated with 8.0 CGPA specializing in Artificial Intelligence, Machine Learning, Data Structures & Algorithms, and Full-Stack Web Development.",
+        "Graduated with 8.0 CGPA specializing in Computer Science, Data Structures & Algorithms, and Full-Stack Web Development.",
       achievements: [
-        "Solved 150+ Data Structures and Algorithms problems on GeeksforGeeks and built production full-stack applications (Loginify & Valley Vibes).",
+        "Solved 150+ Data Structures and Algorithms problems on GeeksforGeeks and built full-stack web platforms including Loginify (JWT & device-session auth) and Valley Vibes (tour & travel platform).",
         "Earned IBM Design Thinking Certificate and Sprint Participation Certificate.",
         "Volunteered at the International Conference on Applied Artificial Intelligence, supporting event operations and coordination.",
       ],
@@ -379,8 +429,9 @@ async function main() {
         "React.js",
         "Next.js",
         "Node.js",
+        "Express.js",
+        "MongoDB",
         "SQL",
-        "DSA",
       ],
       order: 2,
     },
@@ -391,14 +442,14 @@ async function main() {
   }
   console.log(`✅ ${experiences.length} experiences seeded`);
 
-  // 7. Endorsement Highlight
+  // 7. Client Testimonial (Placeholder highlight for The Vow Atelier)
   const testimonials = [
     {
-      clientName: "Engineering Team",
-      clientRole: "Enterprise Platform Architecture",
-      company: "ZSapiens Softech Pvt. Ltd.",
+      clientName: "Founder & Creative Director",
+      clientRole: "Client Partner",
+      company: "The Vow Atelier",
       content:
-        "Rahul consistently delivers complex end-to-end systems—from cutting our PostgreSQL analytics load by 85% with Redis and ClickHouse to integrating Moodle LMS, ATS pipelines, and local/cloud AI interview workflows.",
+        "Rahul transformed our handcrafted bouquet studio from manual DM catalog sharing into a seamless digital storefront. The 4-step custom bouquet builder and WhatsApp order integration made ordering effortless for our customers, and the admin dashboard lets us manage products and enquiries in seconds.",
       rating: 5,
       order: 1,
     },
@@ -430,65 +481,65 @@ async function main() {
 
   const postsData = [
     {
-      slug: "redis-buffered-clickhouse-analytics-pipeline",
+      slug: "fault-tolerant-hybrid-commerce-nextjs-drizzle-whatsapp",
       title:
-        "Cutting PostgreSQL Write Load by 85% with Redis-Buffered ClickHouse Ingestion",
+        "Architecting Fault-Tolerant E-Commerce Funnels with Next.js 16, Drizzle ORM & WhatsApp Handoff",
       excerpt:
-        "How decoupling high-frequency activity tracking through Redis queues and batch ClickHouse inserts reduced complex analytics query time from 8+ seconds to under 120 ms.",
+        "How combining PostgreSQL enquiry persistence, Suspense-streamed catalogs with static fallbacks, and pre-filled WhatsApp briefs ensures zero lost customer leads.",
       contentHtml: `
-        <h2>The Transactional Write Bottleneck</h2>
-        <p>Writing every user activity event directly into PostgreSQL creates lock contention and index bloat as multi-tenant traffic grows. Running analytical aggregations over those same OLTP tables quickly pushes reporting queries past 8 seconds.</p>
-        <h2>Buffering in Redis, Querying in ClickHouse</h2>
-        <p>By pushing lightweight activity payloads into Redis and draining them in scheduled batches into ClickHouse via background workers, PostgreSQL stays focused on consistent relational state while columnar scans complete in milliseconds.</p>
-        <pre><code class="language-php">// Buffer activity event in Redis for asynchronous batch flush
-Redis::rpush('telemetry:activity_buffer', json_encode([
-    'tenant_id' => $tenantId,
-    'user_id'   => $userId,
-    'event'     => $eventName,
-    'occurred_at' => now()->toIso8601String(),
-]));</code></pre>
-        <h2>Measured Impact</h2>
-        <p>This architecture reduced PostgreSQL write load by 85% and brought institutional analytics queries down from over 8 seconds to under 120 ms.</p>
+        <h2>Never Dropping a Customer Lead</h2>
+        <p>For bespoke storefronts, transient database hiccups or cold starts should never block a shopper from placing a custom order. In The Vow Atelier configurator, enquiries are first validated with Zod v4 and persisted to PostgreSQL via Drizzle ORM, while always degrading gracefully to a structured WhatsApp order handoff.</p>
+        <h2>Dual-Channel Submission Flow</h2>
+        <pre><code class="language-ts">try {
+  await fetch("/api/enquiries", {
+    method: "POST",
+    body: JSON.stringify(orderPayload),
+  });
+} catch {
+  // Graceful degradation: preserve lead capture via WhatsApp even if DB write fails
+} finally {
+  window.open(buildWhatsAppOrderUrl(orderPayload), "_blank");
+}</code></pre>
+        <h2>Streaming with Graceful Catalog Fallbacks</h2>
+        <p>Wrapping the async product query in a React <code>&lt;Suspense&gt;</code> boundary lets the hero and brand story render immediately while database items stream in—with an automatic fallback dataset if PostgreSQL is unreachable.</p>
       `,
       readingTime: "4 min read",
       status: "PUBLISHED",
       views: 0,
       likes: 0,
       seoTitle:
-        "Cutting PostgreSQL Write Load by 85% with Redis & ClickHouse",
+        "Fault-Tolerant E-Commerce Funnels with Next.js 16 & Drizzle ORM",
       seoDescription:
-        "How Redis-buffered batch ingestion into ClickHouse reduced PostgreSQL write load by 85% and analytics latency from >8s to <120ms.",
-      publishedAt: new Date("2026-10-15T10:00:00Z"),
-      tags: ["Architecture", "Performance"],
+        "Designing resilient custom-order configurators with Next.js 16 Suspense streaming, PostgreSQL Drizzle persistence, and WhatsApp commerce fallbacks.",
+      publishedAt: new Date("2026-10-25T10:00:00Z"),
+      tags: ["Architecture", "Next.js"],
     },
     {
-      slug: "hybrid-ai-interview-workflows-ollama-cloud-fallback",
+      slug: "nextjs-edge-compatible-auth-pluggable-cloud-storage",
       title:
-        "Building Resilient AI Interview Workflows with Queued Processing & Ollama Fallback",
+        "Edge-Compatible NextAuth v5 & Strategy-Pattern Cloud Storage in Next.js App Router",
       excerpt:
-        "Designing context-aware mock interview preparation combining queued workers, schema validation, local Ollama inference, and automatic cloud API fallback.",
+        "Splitting Edge middleware auth from Node database drivers and isolating Cloudinary v2 behind an S3-ready storage interface.",
       contentHtml: `
-        <h2>Why Synchronous LLM Calls Fail in Production</h2>
-        <p>Generating structured mock interview evaluations grounded in candidate resumes and job descriptions involves variable inference latency and occasional provider failures. Running inference inline inside web requests hurts UX and ties up PHP/Node workers.</p>
-        <h2>Queued Workers with Local + Cloud Inference</h2>
-        <p>Moving interview evaluation into background queues enables deterministic retries, strict schema validation on model outputs, cost-effective local inference via Ollama, and seamless cloud API fallback when local capacity peaks.</p>
-        <pre><code class="language-ts">const result = await generateWithFallback({
-  primary: "ollama",
-  fallback: "cloud-llm",
-  context: { resumeKeywords, jobDescription },
-  validateOutput: interviewFeedbackSchema.parse,
-});</code></pre>
+        <h2>Splitting Edge and Node Auth Configurations</h2>
+        <p>Edge middleware cannot bundle Node-native dependencies such as <code>pg</code> or <code>bcryptjs</code>. By keeping stateless JWT authorization callbacks in <code>auth.config.ts</code> and extending them in <code>auth.ts</code> for Node API routes, protected <code>/admin/*</code> routes stay fast and secure.</p>
+        <h2>Zero-Lock-In Media Uploads</h2>
+        <pre><code class="language-ts">export interface StorageProvider {
+  upload(buffer: Buffer, filename: string): Promise&lt;{ url: string; publicId: string }&gt;;
+  delete(publicId: string): Promise&lt;void&gt;;
+}</code></pre>
+        <p>Storing both the CDN <code>url</code> and provider <code>publicId</code> lets admins upload auto-optimized WebP assets in parallel and cleanly delete remote cloud objects when products are updated.</p>
       `,
       readingTime: "4 min read",
       status: "PUBLISHED",
       views: 0,
       likes: 0,
       seoTitle:
-        "Resilient AI Interview Workflows with Queues & Ollama Fallback",
+        "Edge-Compatible NextAuth v5 & Strategy-Pattern Cloud Storage",
       seoDescription:
-        "Engineering queued AI interview workflows using candidate and job context, output validation, local Ollama inference, and cloud API fallback.",
-      publishedAt: new Date("2026-10-28T10:00:00Z"),
-      tags: ["Architecture", "Distributed Systems"],
+        "Practical patterns for splitting Edge NextAuth v5 config and decoupling Cloudinary/S3 media uploads in Next.js App Router.",
+      publishedAt: new Date("2026-11-05T10:00:00Z"),
+      tags: ["Architecture", "Web Development"],
     },
     {
       slug: "building-production-ready-web-applications-with-nextjs",
@@ -501,8 +552,8 @@ Redis::rpush('telemetry:activity_buffer', json_encode([
         <p>Building high-performing web applications in modern production environments demands clean architecture, solid database schemas, and intelligent caching.</p>
         <h2>Why Next.js App Router?</h2>
         <p>The App Router unlocks React Server Components (RSC), allowing data fetching directly on the server without shipping bulky client JavaScript bundles.</p>
-        <h2>Database Integrity with Prisma</h2>
-        <p>Using Prisma with PostgreSQL provides end-to-end type safety, reliable migrations, and declarative schema management.</p>
+        <h2>Database Integrity with Prisma &amp; Drizzle</h2>
+        <p>Using schema-first ORMs with PostgreSQL provides end-to-end type safety, reliable migrations, and predictable runtime queries.</p>
       `,
       readingTime: "3 min read",
       status: "PUBLISHED",
