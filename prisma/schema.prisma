@@ -290,7 +290,7 @@ model SiteSettings {
   heroSubtitle          String   @default("Full-stack engineer specializing in Next.js, TypeScript, PostgreSQL, and scalable cloud architectures.")
   availableForWork      Boolean  @default(true)
   availabilityText      String   @default("Available for new projects")
-  email                 String   @default("tanwar.rahul95@gmail.com")
+  email                 String   @default("rahul@tnwr.in")
   githubUrl             String?  @default("https://github.com/tanwar95")
   linkedinUrl           String?  @default("https://linkedin.com/in/rahultanwar")
   twitterUrl            String?

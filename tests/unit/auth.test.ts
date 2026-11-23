@@ -4,8 +4,8 @@ import { proxy } from "@/proxy";
 import { NextRequest } from "next/server";
 
 describe("Phase 4: Authentication & Security", () => {
-  const adminEmail = process.env.ADMIN_EMAIL || "tanwar.rahul95@gmail.com";
-  const adminPassword = process.env.ADMIN_PASSWORD || "AdminPassword123!";
+  const adminEmail = process.env.ADMIN_EMAIL || "rahul@tnwr.in";
+  const adminPassword = process.env.ADMIN_PASSWORD || "tnwr@123!";
 
   describe("Better Auth Configuration", () => {
     it("disables public email sign-up", async () => {

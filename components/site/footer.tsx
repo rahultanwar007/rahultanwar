@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
 export function Footer({
-  email = "tanwar.rahul95@gmail.com",
+  email = "rahul@tnwr.in",
   githubUrl = "https://github.com/rahultanwar007",
   linkedinUrl = "https://linkedin.com/in/rahultanwar",
 }: {

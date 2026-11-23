@@ -21,7 +21,7 @@ export default async function AdminSettingsPage() {
     availableForWork: settings?.availableForWork ?? true,
     availabilityText:
       settings?.availabilityText || "Available for Q4/Q1 Engineering",
-    email: settings?.email || "tanwar.rahul95@gmail.com",
+    email: settings?.email || "rahul@tnwr.in",
     githubUrl: settings?.githubUrl || "https://github.com/rahultanwar",
     linkedinUrl: settings?.linkedinUrl || "https://linkedin.com/in/rahultanwar",
     defaultSeoTitle:

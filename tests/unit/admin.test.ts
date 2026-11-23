@@ -5,13 +5,13 @@ vi.mock("@/lib/dal", () => ({
   requireAdmin: vi.fn().mockResolvedValue({
     id: "test-admin",
     name: "Rahul Tanwar",
-    email: "tanwar.rahul95@gmail.com",
+    email: "rahul@tnwr.in",
     role: "ADMIN",
   }),
   getCurrentUser: vi.fn().mockResolvedValue({
     id: "test-admin",
     name: "Rahul Tanwar",
-    email: "tanwar.rahul95@gmail.com",
+    email: "rahul@tnwr.in",
     role: "ADMIN",
   }),
 }));

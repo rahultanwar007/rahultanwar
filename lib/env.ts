@@ -31,7 +31,7 @@ const envSchema = z.object({
 
   // Email
   RESEND_API_KEY: z.string().optional(),
-  CONTACT_EMAIL: z.string().email().default("tanwar.rahul95@gmail.com"),
+  CONTACT_EMAIL: z.string().email().default("rahul@tnwr.in"),
 
   // Spam Protection (Turnstile)
   TURNSTILE_SECRET_KEY: z.string().optional(),

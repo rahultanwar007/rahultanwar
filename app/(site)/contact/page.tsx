@@ -31,7 +31,7 @@ export default async function ContactPage({
   searchParams?: Promise<{ type?: string }>;
 }) {
   const settings = await getSiteSettings();
-  const contactEmail = settings?.email || "tanwar.rahul95@gmail.com";
+  const contactEmail = settings?.email || "rahul@tnwr.in";
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6 md:py-12">

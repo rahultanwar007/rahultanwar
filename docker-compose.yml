@@ -93,7 +93,7 @@ services:
       - caddy_config:/config
     environment:
       DOMAIN_NAME: ${DOMAIN_NAME:-tnwr.in}
-      ACME_EMAIL: ${ACME_EMAIL:-tanwar.rahul95@gmail.com}
+      ACME_EMAIL: ${ACME_EMAIL:-rahul@tnwr.in}
     depends_on:
       - app
 

@@ -78,7 +78,7 @@ export function LoginForm() {
             <input
               id="email"
               type="email"
-              placeholder="tanwar.rahul95@gmail.com"
+              placeholder="rahul@tnwr.in"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required

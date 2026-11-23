@@ -81,7 +81,7 @@ export async function submitInquiry(
         );
         await resend.emails.send({
           from: "Portfolio Contact <onboarding@resend.dev>",
-          to: env.CONTACT_EMAIL || "tanwar.rahul95@gmail.com",
+          to: env.CONTACT_EMAIL || "rahul@tnwr.in",
           replyTo: email,
           subject: `New Inquiry from ${name} (${projectType})`,
           text: `Name: ${name}\nEmail: ${email}\nProject Type: ${projectType}\nBudget: ${budget}\n\nMessage:\n${message}`,

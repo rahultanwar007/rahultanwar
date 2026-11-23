@@ -22,7 +22,7 @@ export default async function SiteLayout({
       />
       <main className="flex-1 w-full fade-slide">{children}</main>
       <Footer
-        email={settings?.email ?? "tanwar.rahul95@gmail.com"}
+        email={settings?.email ?? "rahul@tnwr.in"}
         githubUrl={settings?.githubUrl ?? "https://github.com/rahultanwar007"}
         linkedinUrl={
           settings?.linkedinUrl ?? "https://linkedin.com/in/rahultanwar"

@@ -12,8 +12,8 @@ test.describe("Admin CMS & Authentication E2E Tests", () => {
     await page.goto("/admin/login");
 
     // Fill login form
-    await page.fill('input[type="email"]', "tanwar.rahul95@gmail.com");
-    await page.fill('input[type="password"]', "AdminPassword123!");
+    await page.fill('input[type="email"]', "rahul@tnwr.in");
+    await page.fill('input[type="password"]', "tnwr@123!");
 
     // Click Sign In
     await page.click('button[type="submit"]');

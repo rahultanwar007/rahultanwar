@@ -15,8 +15,8 @@ env:
   BETTER_AUTH_SECRET: ci-secret-ci-secret-ci-secret-ci-secret-0123
   BETTER_AUTH_URL: http://localhost:3000
   NEXT_PUBLIC_SITE_URL: http://localhost:3000
-  ADMIN_EMAIL: tanwar.rahul95@gmail.com
-  ADMIN_PASSWORD: AdminPassword123!
+  ADMIN_EMAIL: rahul@tnwr.in
+  ADMIN_PASSWORD: tnwr@123!
   ADMIN_NAME: Rahul Tanwar
   STORAGE_PROVIDER: cloudinary
   NEXT_TELEMETRY_DISABLED: "1"

@@ -19,7 +19,7 @@ describe("Phase 5: Public Site & SEO", () => {
     it("retrieves site settings singleton", async () => {
       const settings = await getSiteSettings();
       expect(settings).not.toBeNull();
-      expect(settings?.email).toBe("tanwar.rahul95@gmail.com");
+      expect(settings?.email).toBe("rahul@tnwr.in");
     });
 
     it("retrieves homepage data bundle", async () => {
