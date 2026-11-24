@@ -23,6 +23,7 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     cpus: 2,
+    turbopackFileSystemCacheForBuild: false,
   },
 };
 
