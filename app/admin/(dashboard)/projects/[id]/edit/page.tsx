@@ -23,7 +23,7 @@ export default async function EditProjectPage({
   return (
     <div className="space-y-6">
       <div>
-          <div className="font-mono text-[10.5px] text-indigo-500 dark:text-indigo-400">
+          <div className="font-mono text-[10.5px] text-primary">
             EDITING
           </div>
           <h1 className="font-display text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-white mt-0.5">

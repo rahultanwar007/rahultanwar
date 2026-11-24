@@ -29,9 +29,9 @@ export function ReadingProgress() {
   }, []);
 
   return (
-    <div className="sticky top-[107px] md:top-[115px] h-[2px] w-full bg-zinc-200/70 dark:bg-white/5 z-20 pointer-events-none">
+    <div className="sticky top-14 md:top-16 h-[2px] w-full bg-border z-20 pointer-events-none">
       <div
-        className="h-full bg-gradient-to-r from-indigo-500 to-emerald-400 transition-all duration-100"
+        className="h-full bg-gradient-to-r from-[var(--theme-primary)] to-[var(--theme-primary-end)] transition-all duration-100"
         style={{ width: `${progress}%` }}
       />
     </div>

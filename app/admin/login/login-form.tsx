@@ -51,13 +51,13 @@ export function LoginForm() {
   return (
     <div className="w-full space-y-4 fade-slide">
       <div className="p-5 sm:p-6 rounded-3xl bento-card">
-        <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-emerald-500 p-[1px] mb-4">
+        <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[var(--theme-primary)] to-[var(--theme-primary-end)] p-[1px] mb-4">
           <div className="w-full h-full rounded-[15px] bg-zinc-950 text-white font-mono text-xs font-bold flex items-center justify-center">
             CMS
           </div>
         </div>
 
-        <div className="font-mono text-[10px] text-indigo-500 dark:text-indigo-400 mb-0.5">
+        <div className="font-mono text-[10px] text-primary mb-0.5">
           /admin/login · requireAdmin()
         </div>
         <h1 className="font-display text-lg sm:text-xl font-extrabold text-zinc-900 dark:text-white mb-1">
@@ -84,7 +84,7 @@ export function LoginForm() {
               required
               disabled={loading}
               autoComplete="email"
-              className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
             />
           </div>
 
@@ -104,14 +104,14 @@ export function LoginForm() {
               required
               disabled={loading}
               autoComplete="current-password"
-              className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-lg shadow-indigo-500/25 transition flex items-center justify-center gap-2 disabled:opacity-60"
+            className="w-full py-2.5 rounded-xl bg-primary hover:opacity-90 text-primary-foreground text-xs font-semibold shadow-lg shadow-primary/20 transition flex items-center justify-center gap-2 disabled:opacity-60"
           >
             {loading ? (
               <>

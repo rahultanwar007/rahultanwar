@@ -110,7 +110,7 @@ export function ProjectForm({
             <button
           type="submit"
             disabled={loading}
-            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition flex items-center gap-2 disabled:opacity-60"
+            className="px-4 py-2 rounded-xl bg-primary hover:opacity-90 text-primary-foreground text-xs font-semibold transition flex items-center gap-2 disabled:opacity-60"
           >
           {loading && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
           <span>{projectId ? "Save & Revalidate Cache" : "Create & Publish"}</span>
@@ -139,7 +139,7 @@ export function ProjectForm({
                         onChange={(e) => setTitle(e.target.value)}
                         placeholder="e.g. HyperScale Stream Router"
                         required
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-indigo-500"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
                       />
                     </div>
 
@@ -156,7 +156,7 @@ export function ProjectForm({
                         value={slug}
                         onChange={(e) => setSlug(e.target.value)}
                         placeholder="auto-generated-from-title"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 font-mono text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-indigo-500"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 font-mono text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
                       />
                     </div>
 
@@ -174,7 +174,7 @@ export function ProjectForm({
                     onChange={(e) => setSummary(e.target.value)}
                     placeholder="High-level description of what this system delivers..."
                     required
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-indigo-500"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
                   />
                 </div>
 
@@ -191,7 +191,7 @@ export function ProjectForm({
                           value={content}
                           onChange={(e) => setContent(e.target.value)}
                           placeholder="<h2>01 // Problem Statement</h2><p>Describe architecture, execution, and results...</p>"
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 font-mono text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-indigo-500"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 font-mono text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
                         />
                       </div>
                     </div>
@@ -215,7 +215,7 @@ export function ProjectForm({
                             value={liveUrl}
                             onChange={(e) => setLiveUrl(e.target.value)}
                             placeholder="https://example.com"
-                            className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 font-mono text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-indigo-500"
+                            className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 font-mono text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
                           />
                         </div>
 
@@ -232,7 +232,7 @@ export function ProjectForm({
                               value={repoUrl}
                               onChange={(e) => setRepoUrl(e.target.value)}
                               placeholder="https://github.com/..."
-                              className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 font-mono text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-indigo-500"
+                              className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 font-mono text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
                             />
                           </div>
                     </div>
@@ -250,7 +250,7 @@ export function ProjectForm({
                         value={metrics}
                         onChange={(e) => setMetrics(e.target.value)}
                         placeholder="e.g. -62% P99 Latency · 48k events/sec"
-                        className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 font-mono text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-indigo-500"
+                        className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 font-mono text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
                       />
                     </div>
                   </div>
@@ -276,7 +276,7 @@ export function ProjectForm({
                               onChange={(e) =>
                                 setStatus(e.target.value as "DRAFT" | "PUBLISHED")
                               }
-                              className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-indigo-500"
+                              className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
                             >
                               <option value="PUBLISHED">PUBLISHED</option>
                               <option value="DRAFT">DRAFT</option>
@@ -294,7 +294,7 @@ export function ProjectForm({
                                   id="category"
                                   value={category}
                                   onChange={(e) => setCategory(e.target.value)}
-                                  className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-indigo-500"
+                                  className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
                                 >
                                   {CATEGORY_OPTIONS.map((opt) => (
                                     <option key={opt} value={opt}>
@@ -340,7 +340,7 @@ export function ProjectForm({
                             value={techStackStr}
                             onChange={(e) => setTechStackStr(e.target.value)}
                             placeholder="Next.js, TypeScript, PostgreSQL"
-                            className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 font-mono text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-indigo-500"
+                            className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 font-mono text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
                           />
                         </div>
                       </div>

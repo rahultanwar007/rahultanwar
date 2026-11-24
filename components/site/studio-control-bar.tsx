@@ -53,7 +53,7 @@ export function StudioControlBar({
             <span>Admin CMS</span>
             {hasUnread && (
               <span
-                className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"
+                className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"
                 title="Unread inquiries"
               />
             )}
@@ -63,9 +63,9 @@ export function StudioControlBar({
         <div className="flex items-center gap-2">
           {/* Live Route Inspector */}
           <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900/90 border border-white/10 text-[11px] font-mono text-zinc-400">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
             <span className="text-zinc-500">ROUTE:</span>
-            <span className="text-indigo-300 font-semibold">{pathname}</span>
+            <span className="text-primary font-semibold">{pathname}</span>
             <span className="text-zinc-600">|</span>
             <span className="text-zinc-400">Next.js 16 SSR</span>
           </div>

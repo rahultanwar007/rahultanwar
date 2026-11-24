@@ -55,7 +55,7 @@ export default async function HomePage() {
   return (
     <div>
       {/* 1. Asymmetric Desktop Hero + Responsive Mobile Stack */}
-      <section className="border-b border-zinc-200/70 dark:border-white/[0.07]">
+      <section className="border-b border-border">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-6 md:pt-14 md:pb-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Editorial Column */}
@@ -64,9 +64,9 @@ export default async function HomePage() {
                 <div className="mb-4">
                   <Badge
                     variant="outline"
-                    className="h-auto px-3 py-1 rounded-full bg-emerald-500/10 border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-[11px] sm:text-xs font-medium gap-2"
+                    className="h-auto px-3 py-1 rounded-full bg-primary/10 border-primary/25 text-primary text-[11px] sm:text-xs font-medium gap-2"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
                     <span>
                       {settings?.availabilityText ||
                         "Available for Full-Stack & Backend Projects"}
@@ -75,12 +75,12 @@ export default async function HomePage() {
                 </div>
               )}
 
-              <h1 className="font-display text-[25px] leading-[1.16] sm:text-4xl lg:text-[46px] lg:leading-[1.1] font-extrabold tracking-tight text-zinc-900 dark:text-white mb-4">
+              <h1 className="font-display text-[25px] leading-[1.16] sm:text-4xl lg:text-[46px] lg:leading-[1.1] font-extrabold tracking-tight text-foreground mb-4">
                 {settings?.heroTitle ||
                   "Full-Stack Software Engineer building scalable web platforms & custom CMS architectures."}
               </h1>
 
-              <p className="text-[13px] sm:text-base max-w-xl leading-relaxed text-zinc-600 dark:text-zinc-400 mb-6">
+              <p className="text-[13px] sm:text-base max-w-xl leading-relaxed text-muted-foreground mb-6">
                 {settings?.heroSubtitle ||
                   "Specializing in Next.js, React, TypeScript, Node.js, Laravel/PHP, PostgreSQL, Redis, and Docker — crafting high-performance storefronts, secure authentication systems, and resilient APIs."}
               </p>
@@ -91,7 +91,7 @@ export default async function HomePage() {
                   href="/contact"
                   className={cn(
                     buttonVariants({ size: "lg" }),
-                    "h-auto py-2.5 px-4 md:py-3 md:px-6 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 text-xs md:text-sm font-semibold hover:opacity-95 active:scale-[0.99] transition shadow-lg shadow-indigo-500/15 gap-2"
+                    "h-auto py-2.5 px-4 md:py-3 md:px-6 rounded-xl bg-primary text-primary-foreground text-xs md:text-sm font-semibold hover:opacity-95 active:scale-[0.99] transition shadow-lg shadow-primary/15 gap-2"
                   )}
                 >
                   <span>Start a Project</span>
@@ -101,10 +101,10 @@ export default async function HomePage() {
                   href="/api/resume"
                   className={cn(
                     buttonVariants({ variant: "outline", size: "lg" }),
-                    "h-auto py-2.5 px-4 md:py-3 md:px-5 rounded-xl bento-card bento-card-interactive text-zinc-800 dark:text-zinc-200 text-xs md:text-sm font-medium gap-2"
+                    "h-auto py-2.5 px-4 md:py-3 md:px-5 rounded-xl bento-card bento-card-interactive text-foreground text-xs md:text-sm font-medium gap-2"
                   )}
                 >
-                  <span className="text-emerald-500">↓</span>
+                  <span className="text-primary">↓</span>
                   <span>Download Resume</span>
                 </a>
               </div>
@@ -112,26 +112,26 @@ export default async function HomePage() {
               {/* 3-Column Bento KPI Strip */}
               <div className="grid grid-cols-3 gap-2.5 max-w-lg">
                 <Card className="gap-0 ring-0 p-3 rounded-2xl bento-card text-center">
-                  <div className="font-mono text-[13px] md:text-lg font-bold text-emerald-600 dark:text-emerald-400">
+                  <div className="font-mono text-[13px] md:text-lg font-bold text-primary">
                     Next.js 16
                   </div>
-                  <div className="text-[10px] sm:text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
+                  <div className="text-[10px] sm:text-[11px] text-muted-foreground mt-0.5">
                     &amp; React 19
                   </div>
                 </Card>
                 <Card className="gap-0 ring-0 p-3 rounded-2xl bento-card text-center">
-                  <div className="font-mono text-[13px] md:text-lg font-bold text-zinc-900 dark:text-white">
+                  <div className="font-mono text-[13px] md:text-lg font-bold text-foreground">
                     Full-Stack
                   </div>
-                  <div className="text-[10px] sm:text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
+                  <div className="text-[10px] sm:text-[11px] text-muted-foreground mt-0.5">
                     Node &amp; Laravel
                   </div>
                 </Card>
                 <Card className="gap-0 ring-0 p-3 rounded-2xl bento-card text-center">
-                  <div className="font-mono text-[13px] md:text-lg font-bold text-indigo-600 dark:text-indigo-400">
+                  <div className="font-mono text-[13px] md:text-lg font-bold text-primary">
                     PostgreSQL
                   </div>
-                  <div className="text-[10px] sm:text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
+                  <div className="text-[10px] sm:text-[11px] text-muted-foreground mt-0.5">
                     Redis &amp; Docker
                   </div>
                 </Card>
@@ -141,13 +141,13 @@ export default async function HomePage() {
             {/* Right Desktop Engineering Stack Overview Card */}
             <div className="hidden lg:block lg:col-span-5">
               <Card className="gap-0 ring-0 p-5 rounded-3xl bento-card shadow-2xl">
-                <div className="flex items-center justify-between pb-3 mb-3 border-b border-zinc-200/70 dark:border-white/[0.07]">
-                  <span className="font-display text-xs font-bold tracking-tight text-zinc-900 dark:text-white">
+                <div className="flex items-center justify-between pb-3 mb-3 border-b border-border">
+                  <span className="font-display text-xs font-bold tracking-tight text-foreground">
                     Engineering Stack Overview
                   </span>
                   <Badge
                     variant="outline"
-                    className="h-auto px-2 py-0.5 rounded bg-emerald-500/10 border-emerald-500/25 text-emerald-600 dark:text-emerald-400 font-mono text-[10px]"
+                    className="h-auto px-2 py-0.5 rounded bg-primary/10 border-primary/25 text-primary font-mono text-[10px]"
                   >
                     Production Ready
                   </Badge>
@@ -164,38 +164,38 @@ export default async function HomePage() {
                   />
                 </div>
 
-                <div className="space-y-2 font-mono text-[11px] text-zinc-600 dark:text-zinc-300 bg-zinc-50 dark:bg-obsidian-950 p-3.5 rounded-2xl border border-zinc-200/80 dark:border-white/[0.06]">
-                  <div className="flex justify-between gap-2">
-                    <span className="text-zinc-500 dark:text-zinc-400">Architecture</span>
-                    <span className="text-indigo-600 dark:text-indigo-400">
-                      Full-Stack Architecture
-                    </span>
+                  <div className="space-y-2 font-mono text-[11px] text-foreground/85 bg-background p-3.5 rounded-2xl border border-border">
+                    <div className="flex justify-between gap-2">
+                      <span className="text-muted-foreground">Architecture</span>
+                      <span className="text-primary">
+                        Full-Stack Architecture
+                      </span>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <span className="text-muted-foreground">Frontend</span>
+                      <span className="text-foreground">
+                        Next.js &amp; React
+                      </span>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <span className="text-muted-foreground">Backend</span>
+                      <span className="text-primary">
+                        Node.js &amp; Laravel
+                      </span>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <span className="text-muted-foreground">Database</span>
+                      <span className="text-foreground">
+                        PostgreSQL &amp; Redis
+                      </span>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <span className="text-muted-foreground">Cloud</span>
+                      <span className="text-foreground">
+                        Docker, Cloudinary &amp; AWS
+                      </span>
+                    </div>
                   </div>
-                  <div className="flex justify-between gap-2">
-                    <span className="text-zinc-500 dark:text-zinc-400">Frontend</span>
-                    <span className="text-emerald-600 dark:text-emerald-400">
-                      Next.js &amp; React
-                    </span>
-                  </div>
-                  <div className="flex justify-between gap-2">
-                    <span className="text-zinc-500 dark:text-zinc-400">Backend</span>
-                    <span className="text-cyan-600 dark:text-cyan-400">
-                      Node.js &amp; Laravel
-                    </span>
-                  </div>
-                  <div className="flex justify-between gap-2">
-                    <span className="text-zinc-500 dark:text-zinc-400">Database</span>
-                    <span className="text-zinc-800 dark:text-zinc-200">
-                      PostgreSQL &amp; Redis
-                    </span>
-                  </div>
-                  <div className="flex justify-between gap-2">
-                    <span className="text-zinc-500 dark:text-zinc-400">Cloud</span>
-                    <span className="text-zinc-800 dark:text-zinc-200">
-                      Docker, Cloudinary &amp; AWS
-                    </span>
-                  </div>
-                </div>
               </Card>
             </div>
           </div>
@@ -203,20 +203,20 @@ export default async function HomePage() {
       </section>
 
       {/* 2. Featured Case Studies */}
-      <section className="border-b border-zinc-200/70 dark:border-white/[0.07]">
+      <section className="border-b border-border">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-14">
           <div className="flex items-end justify-between mb-6">
             <div>
-              <div className="font-mono text-[10.5px] uppercase tracking-widest text-indigo-500 dark:text-indigo-400">
+              <div className="font-mono text-[10.5px] uppercase tracking-widest text-primary">
                 Selected Work
               </div>
-              <h2 className="font-display text-base md:text-2xl font-bold text-zinc-900 dark:text-white mt-0.5">
+              <h2 className="font-display text-base md:text-2xl font-bold text-foreground mt-0.5">
                 Featured Projects
               </h2>
             </div>
             <Link
               href="/projects"
-              className="px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-white/[0.06] hover:bg-zinc-200/70 dark:hover:bg-white/10 text-xs font-medium text-zinc-700 dark:text-zinc-300 transition"
+              className="px-3 py-1.5 rounded-xl bg-secondary hover:bg-muted text-xs font-medium text-foreground transition"
             >
               View All ({projects.length}) →
             </Link>
@@ -246,30 +246,30 @@ export default async function HomePage() {
                     <div className="flex items-center justify-between gap-2 mb-2">
                       <Badge
                         variant="secondary"
-                        className="h-auto px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-white/[0.07] text-zinc-700 dark:text-zinc-300 text-[10.5px] font-medium"
+                        className="h-auto px-2 py-0.5 rounded-md bg-secondary text-secondary-foreground text-[10.5px] font-medium"
                       >
                         {project.category}
                       </Badge>
                       {project.metrics && (
                         <Badge
                           variant="outline"
-                          className="h-auto px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25 font-mono text-[10.5px] font-semibold truncate"
+                          className="h-auto px-2 py-0.5 rounded-md bg-primary/10 text-primary border-primary/25 font-mono text-[10.5px] font-semibold truncate"
                         >
                           {metricLabel}
                         </Badge>
                       )}
                     </div>
 
-                    <h3 className="font-display text-[15px] sm:text-base font-bold text-zinc-900 dark:text-white mb-1.5">
+                    <h3 className="font-display text-[15px] sm:text-base font-bold text-foreground mb-1.5">
                       <Link
                         href={`/projects/${project.slug}`}
-                        className="hover:text-indigo-500 dark:hover:text-indigo-400 transition"
+                        className="hover:text-primary transition"
                       >
                         {project.title}
                       </Link>
                     </h3>
 
-                    <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed mb-3.5">
+                    <p className="text-xs text-muted-foreground leading-relaxed mb-3.5">
                       {project.summary}
                     </p>
                   </div>
@@ -280,17 +280,17 @@ export default async function HomePage() {
                         <Badge
                           key={t}
                           variant="outline"
-                          className="h-auto px-2 py-0.5 rounded bg-zinc-100/80 dark:bg-white/[0.05] border-zinc-200/70 dark:border-white/[0.06] font-mono text-[10px] font-normal text-zinc-700 dark:text-zinc-300"
+                          className="h-auto px-2 py-0.5 rounded bg-secondary/70 border-border font-mono text-[10px] font-normal text-foreground/80"
                         >
                           {t}
                         </Badge>
                       ))}
                     </div>
 
-                    <div className="pt-3 border-t border-zinc-100 dark:border-white/[0.07] flex items-center justify-between">
+                    <div className="pt-3 border-t border-border flex items-center justify-between">
                       <Link
                         href={`/projects/${project.slug}`}
-                        className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1"
+                        className="text-xs font-semibold text-primary hover:underline flex items-center gap-1"
                       >
                         <span>Inspect Case Study</span>
                         <span>→</span>
@@ -303,7 +303,7 @@ export default async function HomePage() {
                             target="_blank"
                             rel="noopener noreferrer"
                             title="GitHub Repository"
-                            className="p-1.5 rounded-lg text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/10 transition"
+                            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition"
                           >
                             <svg
                               className="w-3.5 h-3.5"
@@ -320,7 +320,7 @@ export default async function HomePage() {
                             target="_blank"
                             rel="noopener noreferrer"
                             title="Live Application"
-                            className="p-1.5 rounded-lg text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/10 transition"
+                            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition"
                           >
                             <svg
                               className="w-3.5 h-3.5"
@@ -348,20 +348,20 @@ export default async function HomePage() {
       </section>
 
       {/* 3. Engineering Services */}
-      <section className="border-b border-zinc-200/70 dark:border-white/[0.07]">
+      <section className="border-b border-border">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-14">
           <div className="flex items-end justify-between mb-6">
             <div>
-              <div className="font-mono text-[10.5px] uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+              <div className="font-mono text-[10.5px] uppercase tracking-widest text-primary">
                 Capabilities
               </div>
-              <h2 className="font-display text-base md:text-2xl font-bold text-zinc-900 dark:text-white mt-0.5">
+              <h2 className="font-display text-base md:text-2xl font-bold text-foreground mt-0.5">
                 Engineering Services
               </h2>
             </div>
             <Link
               href="/services"
-              className="text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition"
+              className="text-xs font-medium text-muted-foreground hover:text-foreground transition"
             >
               Engagement Models →
             </Link>
@@ -377,18 +377,18 @@ export default async function HomePage() {
                   <div className="flex items-center justify-between mb-2">
                     <Badge
                       variant="secondary"
-                      className="h-auto px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-mono text-[10.5px] font-semibold"
+                      className="h-auto px-2 py-0.5 rounded bg-primary/15 text-primary font-mono text-[10.5px] font-semibold"
                     >
                       0{idx + 1}
                     </Badge>
-                    <span className="font-mono text-[10.5px] text-zinc-400">
+                    <span className="font-mono text-[10.5px] text-muted-foreground">
                       {s.icon && s.icon.includes("Week") ? s.icon : "2–4 Wks"}
                     </span>
                   </div>
-                  <h3 className="font-display text-sm sm:text-base font-bold text-zinc-900 dark:text-white mb-1.5">
+                  <h3 className="font-display text-sm sm:text-base font-bold text-foreground mb-1.5">
                     {s.title}
                   </h3>
-                  <p className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 mb-4">
+                  <p className="text-xs leading-relaxed text-muted-foreground mb-4">
                     {s.description}
                   </p>
                 </div>
@@ -398,7 +398,7 @@ export default async function HomePage() {
                       <Badge
                         key={i}
                         variant="secondary"
-                        className="h-auto px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-300 font-mono text-[10px] font-normal"
+                        className="h-auto px-2 py-0.5 rounded-md bg-secondary text-secondary-foreground font-mono text-[10px] font-normal"
                       >
                         {f}
                       </Badge>
@@ -412,13 +412,13 @@ export default async function HomePage() {
       </section>
 
       {/* 4. Technical Stack Matrix */}
-      <section className="border-b border-zinc-200/70 dark:border-white/[0.07]">
+      <section className="border-b border-border">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-14">
           <div className="mb-6">
-            <div className="font-mono text-[10.5px] uppercase tracking-widest text-zinc-400">
+            <div className="font-mono text-[10.5px] uppercase tracking-widest text-muted-foreground">
               Skills &amp; Tools
             </div>
-            <h2 className="font-display text-base md:text-2xl font-bold text-zinc-900 dark:text-white mt-0.5">
+            <h2 className="font-display text-base md:text-2xl font-bold text-foreground mt-0.5">
               Technical Stack
             </h2>
           </div>
@@ -429,7 +429,7 @@ export default async function HomePage() {
                 key={category}
                 className="gap-0 ring-0 p-4 sm:p-5 rounded-2xl bento-card"
               >
-                <div className="text-[11px] font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-3">
+                <div className="text-[11px] font-mono uppercase tracking-wider text-primary mb-3">
                   {category}
                 </div>
                 <div className="space-y-3">
@@ -438,16 +438,16 @@ export default async function HomePage() {
                     return (
                       <div key={sk.id}>
                         <div className="flex items-center justify-between text-xs mb-1">
-                          <span className="font-medium text-zinc-800 dark:text-zinc-200">
+                          <span className="font-medium text-foreground">
                             {sk.name}
                           </span>
-                          <span className="font-mono text-[10.5px] text-zinc-400">
+                          <span className="font-mono text-[10.5px] text-muted-foreground">
                             {pct}%
                           </span>
                         </div>
-                        <div className="h-1.5 w-full rounded-full bg-zinc-100 dark:bg-white/[0.07] overflow-hidden">
+                        <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-400"
+                            className="h-full rounded-full bg-gradient-to-r from-[var(--theme-primary)] to-[var(--theme-primary-end)]"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
@@ -462,44 +462,43 @@ export default async function HomePage() {
       </section>
 
       {/* 5. Career Experience & Client Endorsements */}
-      <section className="border-b border-zinc-200/70 dark:border-white/[0.07]">
+      <section className="border-b border-border">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
           {/* Left: Career Timeline */}
           <div className="lg:col-span-7">
             <div className="flex items-center justify-between mb-5">
               <div>
-                <div className="font-mono text-[10.5px] uppercase tracking-widest text-zinc-400">
+                <div className="font-mono text-[10.5px] uppercase tracking-widest text-muted-foreground">
                   Background
                 </div>
-                <h2 className="font-display text-base md:text-xl font-bold text-zinc-900 dark:text-white">
+                <h2 className="font-display text-base md:text-xl font-bold text-foreground">
                   Experience &amp; Education
                 </h2>
               </div>
               <Link
                 href="/about"
-                className="text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition"
+                className="text-xs font-medium text-muted-foreground hover:text-foreground transition"
               >
                 About Me →
               </Link>
             </div>
 
-            <div className="relative pl-5 border-l border-zinc-200 dark:border-white/15 space-y-6">
+            <div className="relative pl-5 border-l border-border space-y-6">
               {experiences.map((exp, i) => (
                 <div key={exp.id} className="relative">
                   <span
-                    className={`absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full ${
-                      i === 0
-                        ? "bg-emerald-400 ring-4 ring-emerald-500/20"
-                        : "bg-zinc-400 dark:bg-zinc-600"
-                    }`}
+                    className={`absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full ${i === 0
+                        ? "bg-primary ring-4 ring-primary/20"
+                        : "bg-muted-foreground/50"
+                      }`}
                   />
-                  <div className="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
+                  <div className="font-mono text-[11px] text-primary">
                     {exp.period}
                   </div>
-                  <div className="text-sm font-bold text-zinc-900 dark:text-white mt-0.5">
+                  <div className="text-sm font-bold text-foreground mt-0.5">
                     {exp.role}
                   </div>
-                  <div className="text-xs text-zinc-500 dark:text-zinc-400 mb-2">
+                  <div className="text-xs text-muted-foreground mb-2">
                     {exp.company}
                     {exp.location ? ` · ${exp.location}` : ""}
                   </div>
@@ -508,9 +507,9 @@ export default async function HomePage() {
                       {exp.achievements.map((a, idx) => (
                         <li
                           key={idx}
-                          className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed flex gap-2"
+                          className="text-xs text-foreground/80 leading-relaxed flex gap-2"
                         >
-                          <span className="text-indigo-400">▹</span>
+                          <span className="text-primary">▹</span>
                           <span>{a}</span>
                         </li>
                       ))}
@@ -532,20 +531,20 @@ export default async function HomePage() {
 
       {/* 6. Latest Writing */}
       {displayPosts.length > 0 && (
-        <section className="border-b border-zinc-200/70 dark:border-white/[0.07]">
+        <section className="border-b border-border">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-14">
             <div className="flex items-end justify-between mb-6">
               <div>
-                <div className="font-mono text-[10.5px] uppercase tracking-widest text-zinc-400">
+                <div className="font-mono text-[10.5px] uppercase tracking-widest text-muted-foreground">
                   Technical Notes
                 </div>
-                <h2 className="font-display text-base md:text-2xl font-bold text-zinc-900 dark:text-white mt-0.5">
+                <h2 className="font-display text-base md:text-2xl font-bold text-foreground mt-0.5">
                   Latest Writing
                 </h2>
               </div>
               <Link
                 href="/blog"
-                className="text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition"
+                className="text-xs font-medium text-muted-foreground hover:text-foreground transition"
               >
                 All Posts →
               </Link>
@@ -560,14 +559,14 @@ export default async function HomePage() {
                 >
                   <Card className="h-full gap-0 ring-0 w-full p-4 sm:p-5 rounded-2xl bento-card bento-card-interactive text-left flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center justify-between font-mono text-[10.5px] text-zinc-400 mb-2">
+                      <div className="flex items-center justify-between font-mono text-[10.5px] text-muted-foreground mb-2">
                         <span>{formatDate(post.publishedAt)}</span>
                         <span>{post.views.toLocaleString()} views</span>
                       </div>
-                      <h3 className="font-display text-sm font-bold text-zinc-900 dark:text-white group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-colors leading-snug mb-2">
+                      <h3 className="font-display text-sm font-bold text-foreground group-hover:text-primary transition-colors leading-snug mb-2">
                         {post.title}
                       </h3>
-                      <p className="text-xs text-zinc-600 dark:text-zinc-400 line-clamp-2 mb-3.5">
+                      <p className="text-xs text-muted-foreground line-clamp-2 mb-3.5">
                         {post.excerpt}
                       </p>
                     </div>
@@ -577,7 +576,7 @@ export default async function HomePage() {
                         <Badge
                           key={tag.id}
                           variant="secondary"
-                          className="h-auto px-2 py-0.5 rounded bg-zinc-100 dark:bg-white/[0.06] text-zinc-600 dark:text-zinc-300 font-mono text-[10px] font-normal"
+                          className="h-auto px-2 py-0.5 rounded bg-secondary text-secondary-foreground font-mono text-[10px] font-normal"
                         >
                           #{tag.name}
                         </Badge>
@@ -594,31 +593,31 @@ export default async function HomePage() {
       {/* 7. Embedded Project CTA Banner */}
       <section>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4 md:py-14">
-          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-indigo-950 text-white border border-white/10 shadow-2xl flex flex-col md:flex-row md:items-center md:justify-between gap-6 md:gap-8">
-            <div>
-              <div className="inline-flex items-center gap-1.5 font-mono text-[10.5px] text-emerald-400 mb-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Available for New Projects</span>
+            <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[var(--theme-dark-surface)] via-[var(--theme-dark-surface)] to-[color-mix(in_srgb,var(--theme-dark-accent)_16%,var(--theme-dark-surface))] text-[var(--theme-dark-fg)] border border-[var(--theme-dark-border)] shadow-2xl flex flex-col md:flex-row md:items-center md:justify-between gap-6 md:gap-8">
+              <div>
+                  <div className="inline-flex items-center gap-1.5 font-mono text-[10.5px] text-[var(--theme-dark-accent)] mb-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--theme-dark-accent)] animate-pulse" />
+                    <span>Available for New Projects</span>
+                  </div>
+                  <h3 className="font-display text-base md:text-2xl font-bold mb-1.5">
+                    Ready to build your next product?
+                  </h3>
+                    <p className="text-xs sm:text-sm text-[var(--theme-dark-fg)]/70 leading-relaxed max-w-lg">
+                      Share your scope, architecture goals, or target launch date.
+                    </p>
+                </div>
+                <Link
+                  href="/contact"
+                  className={cn(
+                    buttonVariants({ size: "lg" }),
+                "w-full md:w-auto shrink-0 h-auto py-2.5 px-4 md:py-3.5 md:px-6 rounded-xl bg-[var(--theme-dark-accent)] text-[var(--theme-dark-bg)] text-xs md:text-sm font-semibold text-center hover:opacity-90 transition"
+                  )}
+                >
+                  Get in Touch →
+                </Link>
               </div>
-              <h3 className="font-display text-base md:text-2xl font-bold mb-1.5">
-                Ready to build your next product?
-              </h3>
-              <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed max-w-lg">
-                Share your scope, architecture goals, or target launch date.
-              </p>
             </div>
-            <Link
-              href="/contact"
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "w-full md:w-auto shrink-0 h-auto py-2.5 px-4 md:py-3.5 md:px-6 rounded-xl bg-white text-zinc-950 text-xs md:text-sm font-semibold text-center hover:bg-zinc-100 transition"
-              )}
-            >
-              Get in Touch →
-            </Link>
-          </div>
+          </section>
         </div>
-      </section>
-    </div>
-  );
+        );
 }

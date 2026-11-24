@@ -53,8 +53,8 @@ export function ProjectArchitectureGallery({
               aria-selected={galleryIdx === idx}
               className={`h-1.5 rounded-full transition-all ${
                 galleryIdx === idx
-                  ? "w-6 bg-indigo-500"
-                  : "w-4 bg-zinc-300 dark:bg-white/15 hover:bg-zinc-400 dark:hover:bg-white/30"
+                  ? "w-6 bg-primary"
+                  : "w-4 bg-muted hover:bg-muted-foreground/40"
               }`}
             />
           ))}

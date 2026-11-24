@@ -26,7 +26,7 @@ export default function AdminDashboardLayout({
     <Suspense
       fallback={
         <div className="min-h-screen flex items-center justify-center">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-white/20 border-t-indigo-500" />
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-white/20 border-t-primary" />
         </div>
       }
     >
@@ -53,10 +53,10 @@ async function AdminShell({ children }: { children: React.ReactNode }) {
             {/* Brand Header + Mobile Inline Actions */}
             <div className="flex items-center justify-between gap-2 mb-2.5 md:mb-4 md:px-2 md:py-2">
               <div className="flex items-center gap-2 md:gap-2.5 min-w-0">
-                <span className="md:hidden px-1.5 py-0.5 rounded bg-indigo-500/20 border border-indigo-500/30 font-mono text-[10px] font-semibold text-indigo-300 shrink-0">
+                <span className="md:hidden px-1.5 py-0.5 rounded bg-primary/20 border border-primary/30 font-mono text-[10px] font-semibold text-primary shrink-0">
                   HEADLESS CMS
                 </span>
-                <div className="hidden md:block w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 p-[1px] shrink-0">
+                <div className="hidden md:block w-8 h-8 rounded-xl bg-gradient-to-br from-[var(--theme-primary)] to-[var(--theme-primary-end)] p-[1px] shrink-0">
                   <div className="w-full h-full rounded-[11px] bg-zinc-950 text-white font-mono text-[11px] font-bold flex items-center justify-center">
                     CMS
                   </div>
@@ -66,7 +66,7 @@ async function AdminShell({ children }: { children: React.ReactNode }) {
                     Studio Control
                   </div>
                   <div
-                    className="hidden md:block font-mono text-[10px] text-emerald-500 truncate"
+                    className="hidden md:block font-mono text-[10px] text-primary truncate"
                     title={admin.email}
                   >
                     ● requireAdmin()

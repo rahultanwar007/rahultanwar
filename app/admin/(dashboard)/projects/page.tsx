@@ -27,7 +27,7 @@ export default async function AdminProjectsPage() {
 
                 <Link
                   href="/admin/projects/new"
-                  className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition shrink-0"
+                  className="px-3.5 py-2 rounded-xl bg-primary hover:opacity-90 text-primary-foreground text-xs font-semibold transition shrink-0"
                 >
                   + New Project
                 </Link>
@@ -49,7 +49,7 @@ export default async function AdminProjectsPage() {
 
                     <Link
                       href={`/admin/projects/${project.id}/edit`}
-                      className="text-sm font-bold text-zinc-900 dark:text-white hover:text-indigo-500 dark:hover:text-indigo-400 transition block"
+                      className="text-sm font-bold text-zinc-900 dark:text-white hover:text-primary dark:hover:text-primary transition block"
                     >
                       {project.title}
                     </Link>
@@ -73,7 +73,7 @@ export default async function AdminProjectsPage() {
                     <Link
                       href={`/projects/${project.slug}`}
                       target="_blank"
-                      className="text-xs text-indigo-500 dark:text-indigo-400 font-medium hover:underline"
+                      className="text-xs text-primary font-medium hover:underline"
                     >
                       Inspect ↗
                     </Link>

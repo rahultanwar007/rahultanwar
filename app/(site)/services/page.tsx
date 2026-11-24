@@ -50,10 +50,10 @@ export default async function ServicesPage() {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6 md:py-12 space-y-8">
       <div>
-        <h1 className="font-display text-xl md:text-3xl font-extrabold text-zinc-900 dark:text-white mb-1.5">
+        <h1 className="font-display text-xl md:text-3xl font-extrabold text-foreground mb-1.5">
           Engineering Services &amp; Engagement Models
         </h1>
-        <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="text-xs sm:text-sm text-muted-foreground">
           High-leverage engineering sprints tailored to product stage.
         </p>
       </div>
@@ -67,18 +67,18 @@ export default async function ServicesPage() {
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="font-mono text-xs text-indigo-600 dark:text-indigo-400 font-medium">
+                <span className="font-mono text-xs text-primary font-medium">
                   {m.duration}
                 </span>
                 <Badge
                   variant="secondary"
-                  className="h-auto px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-mono text-[10.5px] font-normal"
+                  className="h-auto px-2.5 py-0.5 rounded-full bg-primary/10 text-primary font-mono text-[10.5px] font-normal"
                 >
                   {m.badge}
                 </Badge>
               </div>
 
-              <h2 className="font-display text-base font-bold text-zinc-900 dark:text-white mb-3">
+              <h2 className="font-display text-base font-bold text-foreground mb-3">
                 {m.name}
               </h2>
 
@@ -86,9 +86,9 @@ export default async function ServicesPage() {
                 {m.deliverables.map((d) => (
                   <li
                     key={d}
-                    className="flex items-start gap-2 text-xs text-zinc-600 dark:text-zinc-300"
+                    className="flex items-start gap-2 text-xs text-foreground/80"
                   >
-                    <span className="text-emerald-500 font-bold">✓</span>
+                    <span className="text-primary font-bold">✓</span>
                     <span>{d}</span>
                   </li>
                 ))}
@@ -99,7 +99,7 @@ export default async function ServicesPage() {
               href={`/contact?type=${encodeURIComponent(m.name)}`}
               className={cn(
                 buttonVariants({ size: "default" }),
-                "w-full h-10 py-2.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 text-xs font-semibold text-center hover:opacity-90 transition"
+                "w-full h-10 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-semibold text-center hover:opacity-90 transition"
               )}
             >
               Select {m.name.split(" ")[0]} Sprint →
@@ -110,12 +110,12 @@ export default async function ServicesPage() {
 
       {/* Core Capabilities from DB */}
       {services.length > 0 && (
-        <section className="space-y-4 pt-6 border-t border-zinc-200/70 dark:border-white/[0.07]">
+        <section className="space-y-4 pt-6 border-t border-border">
           <div>
-            <div className="font-mono text-[10.5px] uppercase tracking-widest text-indigo-500 dark:text-indigo-400">
+            <div className="font-mono text-[10.5px] uppercase tracking-widest text-primary">
               Core Capabilities
             </div>
-            <h2 className="font-display text-base md:text-2xl font-bold text-zinc-900 dark:text-white mt-0.5">
+            <h2 className="font-display text-base md:text-2xl font-bold text-foreground mt-0.5">
               Technical Domains
             </h2>
           </div>
@@ -130,18 +130,18 @@ export default async function ServicesPage() {
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <Badge
                       variant="secondary"
-                      className="h-auto px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-mono text-[10.5px] font-semibold"
+                      className="h-auto px-2 py-0.5 rounded bg-primary/15 text-primary font-mono text-[10.5px] font-semibold"
                     >
                       0{idx + 1}
                     </Badge>
-                    <span className="font-mono text-[10.5px] text-zinc-400">
+                    <span className="font-mono text-[10.5px] text-muted-foreground">
                       {s.icon && s.icon.includes("Week") ? s.icon : "2–4 Wks"}
                     </span>
                   </div>
-                  <h3 className="font-display text-sm sm:text-base font-bold text-zinc-900 dark:text-white mb-1.5">
+                  <h3 className="font-display text-sm sm:text-base font-bold text-foreground mb-1.5">
                     {s.title}
                   </h3>
-                  <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
+                  <p className="text-xs text-muted-foreground leading-relaxed mb-4">
                     {s.description}
                   </p>
                 </div>
@@ -151,7 +151,7 @@ export default async function ServicesPage() {
                       <Badge
                         key={i}
                         variant="secondary"
-                        className="h-auto px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-300 font-mono text-[10px] font-normal"
+                        className="h-auto px-2 py-0.5 rounded-md bg-secondary text-secondary-foreground font-mono text-[10px] font-normal"
                       >
                         {f}
                       </Badge>

@@ -106,7 +106,7 @@ export interface SettingsData {
     }
 
     const inputCls =
-      "w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-indigo-500";
+      "w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary";
 
     return (
                 <form onSubmit={handleSubmit} className="space-y-5 max-w-4xl">
@@ -278,7 +278,7 @@ export interface SettingsData {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 disabled:opacity-60"
+                    className="w-full py-2.5 px-4 rounded-xl bg-primary hover:opacity-90 text-primary-foreground text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 disabled:opacity-60"
                   >
                     {loading && <Loader2 className="h-4 w-4 animate-spin" />}
                     <span>Save &amp; Purge Cache Tag: settings</span>
@@ -291,7 +291,7 @@ export interface SettingsData {
                         <span className="font-display text-sm font-bold text-zinc-900 dark:text-white">
                           Active Curriculum Vitae
                         </span>
-                        <span className="font-mono text-xs text-emerald-500">
+                        <span className="font-mono text-xs text-primary">
                           {initialSettings.resumeDownloads || 0} downloads
                         </span>
                       </div>
@@ -311,7 +311,7 @@ export interface SettingsData {
                     Test /api/resume
                   </a>
 
-                  <label className="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold text-center cursor-pointer transition flex items-center justify-center gap-2">
+                  <label className="py-2.5 px-3 rounded-xl bg-primary hover:opacity-90 text-primary-foreground text-xs font-semibold text-center cursor-pointer transition flex items-center justify-center gap-2">
                     {resumeLoading ? (
                       <>
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />

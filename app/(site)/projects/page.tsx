@@ -24,10 +24,10 @@ export default function ProjectsPage({
       <Suspense
         fallback={
           <div className="space-y-4 animate-pulse">
-            <div className="h-7 w-56 bg-zinc-200 dark:bg-white/10 rounded" />
+            <div className="h-7 w-56 bg-muted rounded" />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="h-60 bg-zinc-200 dark:bg-white/10 rounded-2xl" />
-              <div className="h-60 bg-zinc-200 dark:bg-white/10 rounded-2xl" />
+              <div className="h-60 bg-muted rounded-2xl" />
+              <div className="h-60 bg-muted rounded-2xl" />
             </div>
           </div>
         }
@@ -86,16 +86,16 @@ async function ProjectsContent({
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-xl md:text-3xl font-extrabold text-zinc-900 dark:text-white mb-1.5">
+        <h1 className="font-display text-xl md:text-3xl font-extrabold text-foreground mb-1.5">
           Selected Projects &amp; Case Studies
         </h1>
-        <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="text-xs sm:text-sm text-muted-foreground">
           Filterable portfolio of shipped applications &amp; architecture breakdowns.
         </p>
       </div>
 
       {/* Category Pills with Live Counts */}
-      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-4 mb-1 border-b border-zinc-200/70 dark:border-white/[0.07]">
+      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-4 mb-1 border-b border-border">
         {categories.map((c) => {
           const isSelected = activeCategory.toLowerCase() === c.value;
           return (
@@ -108,8 +108,8 @@ async function ProjectsContent({
               }
               className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition ${
                 isSelected
-                  ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-950"
-                  : "bento-card text-zinc-600 dark:text-zinc-300 hover:border-indigo-500/40"
+                  ? "bg-primary text-primary-foreground"
+                  : "bento-card text-muted-foreground hover:text-foreground hover:border-primary/40"
               }`}
             >
               {c.label}{" "}
@@ -146,30 +146,30 @@ async function ProjectsContent({
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <Badge
                     variant="secondary"
-                    className="h-auto px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-white/[0.07] text-zinc-700 dark:text-zinc-300 text-[10.5px] font-medium"
+                    className="h-auto px-2 py-0.5 rounded-md bg-secondary text-secondary-foreground text-[10.5px] font-medium"
                   >
                     {project.category}
                   </Badge>
                   {project.metrics && (
                     <Badge
                       variant="outline"
-                      className="h-auto px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25 font-mono text-[10px] font-semibold"
+                      className="h-auto px-2 py-0.5 rounded-md bg-primary/10 text-primary border-primary/25 font-mono text-[10px] font-semibold"
                     >
                       {metricLabel}
                     </Badge>
                   )}
                 </div>
 
-                <h2 className="font-display text-[15px] font-bold text-zinc-900 dark:text-white mb-1">
+                <h2 className="font-display text-[15px] font-bold text-foreground mb-1">
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="hover:text-indigo-500 dark:hover:text-indigo-400 transition"
+                    className="hover:text-primary transition"
                   >
                     {project.title}
                   </Link>
                 </h2>
 
-                <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed mb-3">
+                <p className="text-xs text-muted-foreground leading-relaxed mb-3">
                   {project.summary}
                 </p>
 
@@ -178,7 +178,7 @@ async function ProjectsContent({
                     <Badge
                       key={t}
                       variant="outline"
-                      className="h-auto px-2 py-0.5 rounded bg-zinc-100/80 dark:bg-white/[0.05] border-zinc-200/70 dark:border-white/[0.06] font-mono text-[10px] font-normal text-zinc-700 dark:text-zinc-300"
+                      className="h-auto px-2 py-0.5 rounded bg-secondary/70 border-border font-mono text-[10px] font-normal text-foreground/80"
                     >
                       {t}
                     </Badge>
@@ -186,10 +186,10 @@ async function ProjectsContent({
                 </div>
               </div>
 
-              <div className="pt-2.5 border-t border-zinc-100 dark:border-white/[0.07] flex items-center justify-between">
+              <div className="pt-2.5 border-t border-border flex items-center justify-between">
                 <Link
                   href={`/projects/${project.slug}`}
-                  className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1"
+                  className="text-xs font-semibold text-primary hover:underline flex items-center gap-1"
                 >
                   <span>Inspect Case Study</span>
                   <span>→</span>
@@ -202,7 +202,7 @@ async function ProjectsContent({
                       target="_blank"
                       rel="noopener noreferrer"
                       title="GitHub Repository"
-                      className="p-1.5 rounded-lg text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/10 transition"
+                      className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition"
                     >
                       <svg
                         className="w-3.5 h-3.5"
@@ -219,7 +219,7 @@ async function ProjectsContent({
                       target="_blank"
                       rel="noopener noreferrer"
                       title="Live Application"
-                      className="p-1.5 rounded-lg text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/10 transition"
+                      className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition"
                     >
                       <svg
                         className="w-3.5 h-3.5"
@@ -244,12 +244,12 @@ async function ProjectsContent({
 
         {filtered.length === 0 && (
           <Card className="col-span-full gap-2 ring-0 p-10 rounded-2xl bento-card text-center">
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="text-xs text-muted-foreground">
               No projects found in this category.
             </p>
             <Link
               href="/projects"
-              className="inline-block text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+              className="inline-block text-xs font-semibold text-primary hover:underline"
             >
               Show all projects →
             </Link>

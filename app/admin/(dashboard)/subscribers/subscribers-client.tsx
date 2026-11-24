@@ -57,13 +57,13 @@ export function SubscribersClient({
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search subscriber email..."
             aria-label="Search subscriber email"
-            className="flex-1 sm:max-w-sm px-3.5 py-2.5 rounded-xl bento-card text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-indigo-500"
+            className="flex-1 sm:max-w-sm px-3.5 py-2.5 rounded-xl bento-card text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-primary"
           />
 
           <a
             href="/api/admin/subscribers/export"
             download="subscribers.csv"
-            className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold text-center transition shrink-0"
+            className="px-4 py-2.5 rounded-xl bg-primary hover:opacity-90 text-primary-foreground text-xs font-semibold text-center transition shrink-0"
           >
             Export CSV
           </a>
@@ -94,7 +94,7 @@ export function SubscribersClient({
                   type="button"
                   onClick={() => handleToggleStatus(sub.id, sub.subscribed)}
                   className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${sub.subscribed
-                      ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/25"
+                      ? "bg-primary/ text-primary border border-primary/25"
                       : "bg-zinc-500/15 text-zinc-500 dark:text-zinc-400"
                     }`}
                 >

@@ -73,7 +73,7 @@ export function InquiriesList({
               type="button"
               onClick={() => setFilter(st)}
               className={`shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium transition ${active
-                ? "bg-indigo-600 text-white"
+                ? "bg-primary text-primary-foreground"
                 : "bento-card text-zinc-600 dark:text-zinc-300"
                 }`}
             >
@@ -117,12 +117,12 @@ export function InquiriesList({
 
             <div className="flex flex-wrap gap-1.5 mb-2.5">
               {inq.projectType && (
-                <span className="px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 text-[10.5px] font-medium">
+                <span className="px-2 py-0.5 rounded bg-primary/10 text-primary text-[10.5px] font-medium">
                   {inq.projectType}
                 </span>
               )}
               {inq.budget && (
-                <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 font-mono text-[10.5px]">
+                <span className="px-2 py-0.5 rounded bg-primary/ text-primary font-mono text-[10.5px]">
                   {inq.budget}
                 </span>
               )}
@@ -138,7 +138,7 @@ export function InquiriesList({
                   inq.message
                 )}`}
                 onClick={() => handleStatusChange(inq.id, "REPLIED")}
-                className="text-xs font-semibold text-indigo-500 dark:text-indigo-400 hover:underline"
+                className="text-xs font-semibold text-primary hover:underline"
               >
                 Reply via Email ↗
               </a>

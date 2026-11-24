@@ -42,7 +42,7 @@ export function PostQuickToggle({
         disabled={busy}
         className={`px-2 py-0.5 rounded font-mono text-[10px] font-bold transition ${
           status === "PUBLISHED"
-            ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/25"
+            ? "bg-primary/ text-primary border border-primary/25"
             : "bg-zinc-500/15 text-zinc-500 dark:text-zinc-300 border border-zinc-500/25"
         }`}
       >

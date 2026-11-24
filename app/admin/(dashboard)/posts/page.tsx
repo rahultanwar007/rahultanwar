@@ -29,7 +29,7 @@ export default async function AdminPostsPage() {
 
         <Link
           href="/admin/posts/new"
-          className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition shrink-0"
+          className="px-3.5 py-2 rounded-xl bg-primary hover:opacity-90 text-primary-foreground text-xs font-semibold transition shrink-0"
         >
           + Write Article
         </Link>
@@ -51,7 +51,7 @@ export default async function AdminPostsPage() {
 
               <Link
                 href={`/admin/posts/${post.id}/edit`}
-                className="text-sm font-bold text-zinc-900 dark:text-white hover:text-indigo-500 dark:hover:text-indigo-400 leading-snug block mb-1.5 transition"
+                className="text-sm font-bold text-zinc-900 dark:text-white hover:text-primary dark:hover:text-primary leading-snug block mb-1.5 transition"
               >
                 {post.title}
               </Link>
@@ -79,7 +79,7 @@ export default async function AdminPostsPage() {
                 <Link
                   href={`/blog/${post.slug}`}
                   target="_blank"
-                  className="text-xs text-indigo-500 dark:text-indigo-400 font-medium hover:underline"
+                  className="text-xs text-primary font-medium hover:underline"
                 >
                   Read Live ↗
                 </Link>

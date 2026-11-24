@@ -57,8 +57,8 @@ export function ProjectQuickToggles({
           disabled={busy}
           className={`px-2 py-0.5 rounded font-mono text-[10px] font-bold transition ${
             status === "PUBLISHED"
-              ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/25"
-              : "bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/25"
+              ? "bg-primary/ text-primary border border-primary/25"
+              : "bg-muted text-muted-foreground border border-border"
           }`}
         >
           {status} ↻
@@ -73,7 +73,7 @@ export function ProjectQuickToggles({
         title="Toggle Featured"
         aria-label={featured ? "Unpin featured project" : "Pin as featured project"}
         className={`text-sm transition ${
-          featured ? "text-amber-400" : "text-zinc-500 hover:text-amber-400"
+          featured ? "text-primary" : "text-zinc-500 hover:text-primary"
         }`}
       >
         ★

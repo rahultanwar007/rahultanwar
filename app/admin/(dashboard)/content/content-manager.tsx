@@ -282,7 +282,7 @@ export function ContentManager({
   }
 
   const inputCls =
-    "w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-indigo-500";
+    "w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary";
 
   return (
     <div className="space-y-5">
@@ -299,7 +299,7 @@ export function ContentManager({
             type="button"
             onClick={() => setActiveTab(t.key)}
             className={`py-2 px-2 rounded-lg text-[11px] font-semibold transition ${activeTab === t.key
-              ? "bg-indigo-600 text-white shadow-xs"
+              ? "bg-primary text-primary-foreground shadow-xs"
               : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
               }`}
           >
@@ -410,7 +410,7 @@ export function ContentManager({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5"
+                className="w-full py-2.5 rounded-xl bg-primary hover:opacity-90 text-primary-foreground text-xs font-semibold transition flex items-center justify-center gap-1.5"
               >
                 {loading && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                 <span>+ Add Service</span>
@@ -431,7 +431,7 @@ export function ContentManager({
                   className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-white/[0.07] text-xs font-medium text-zinc-900 dark:text-zinc-100"
                 >
                   <span>{sk.name}</span>
-                  <span className="font-mono text-[10px] text-indigo-500 dark:text-indigo-400">
+                  <span className="font-mono text-[10px] text-primary">
                     {sk.level || 90}%
                   </span>
                   <button
@@ -497,7 +497,7 @@ export function ContentManager({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5"
+                className="w-full py-2.5 rounded-xl bg-primary hover:opacity-90 text-primary-foreground text-xs font-semibold transition flex items-center justify-center gap-1.5"
               >
                 {loading && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                 <span>+ Add Skill</span>
@@ -520,7 +520,7 @@ export function ContentManager({
                   <div className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-white">
                     {e.role}
                   </div>
-                  <div className="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 mt-0.5">
+                  <div className="font-mono text-[11px] text-primary mt-0.5">
                     {e.company} · {e.period}
                   </div>
                   <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1.5">
@@ -600,7 +600,7 @@ export function ContentManager({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5"
+                className="w-full py-2.5 rounded-xl bg-primary hover:opacity-90 text-primary-foreground text-xs font-semibold transition flex items-center justify-center gap-1.5"
               >
                 {loading && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                 <span>+ Add Career Entry</span>
@@ -692,7 +692,7 @@ export function ContentManager({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5"
+                className="w-full py-2.5 rounded-xl bg-primary hover:opacity-90 text-primary-foreground text-xs font-semibold transition flex items-center justify-center gap-1.5"
               >
                 {loading && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                 <span>+ Add Quote</span>

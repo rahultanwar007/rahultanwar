@@ -40,7 +40,7 @@ export function TiptapEditor({
       Link.configure({
         openOnClick: false,
         HTMLAttributes: {
-          class: "text-indigo-500 underline",
+          class: "text-primary underline",
         },
       }),
     ],
@@ -90,7 +90,7 @@ export function TiptapEditor({
 
   const btnClass = (active: boolean) =>
     `p-1.5 rounded-lg transition ${active
-      ? "bg-indigo-600 text-white"
+      ? "bg-primary text-primary-foreground"
       : "text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/70 dark:hover:bg-white/10"
     }`;
 

@@ -55,7 +55,7 @@ export function AdminNavPills({ unreadCount }: { unreadCount: number }) {
             key={href}
             href={href}
             className={`shrink-0 flex items-center gap-2.5 px-2.5 py-1.5 md:px-3 md:py-2 rounded-lg md:rounded-xl text-[11px] md:text-xs font-medium transition ${active
-              ? "bg-white text-zinc-950 md:bg-indigo-600 md:text-white shadow-xs font-semibold"
+              ? "bg-white text-zinc-950 md:bg-primary md:text-white shadow-xs font-semibold"
               : "text-zinc-400 hover:text-white hover:bg-white/5 md:text-zinc-600 md:dark:text-zinc-400 md:hover:bg-zinc-100 md:dark:hover:bg-white/[0.05] md:hover:text-zinc-900 md:dark:hover:text-white"
               }`}
           >
@@ -85,7 +85,7 @@ export function AdminBottomDock() {
               key={href}
               href={href}
               className={`flex-1 py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 transition ${active
-                ? "bg-indigo-600 text-white shadow-xs"
+                ? "bg-primary text-primary-foreground shadow-xs"
                 : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
                 }`}
             >

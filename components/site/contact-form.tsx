@@ -32,12 +32,12 @@ export function CopyEmailCard({ email }: { email: string }) {
     <button
       type="button"
       onClick={handleCopy}
-      className="p-3.5 rounded-2xl bento-card text-left hover:border-indigo-500/40 transition w-full"
+      className="p-3.5 rounded-2xl bento-card text-left hover:border-primary/40 transition w-full"
     >
-      <div className="font-mono text-[9.5px] uppercase text-zinc-400">
+      <div className="font-mono text-[9.5px] uppercase text-muted-foreground">
         Direct Email
       </div>
-      <div className="text-xs sm:text-sm font-semibold text-zinc-900 dark:text-white truncate mt-1">
+      <div className="text-xs sm:text-sm font-semibold text-foreground truncate mt-1">
         {email}
       </div>
     </button>
@@ -88,14 +88,14 @@ export function ContactForm({
 
   if (submitted) {
     return (
-      <div className="rounded-2xl border border-emerald-500/25 bg-emerald-500/10 p-6 sm:p-8 text-center space-y-4">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-500">
+      <div className="rounded-2xl border border-primary/25 bg-primary/10 p-6 sm:p-8 text-center space-y-4">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/20 text-primary">
           <CheckCircle2 className="h-6 w-6" />
         </div>
-        <h3 className="font-display text-lg font-bold text-zinc-900 dark:text-white">
+        <h3 className="font-display text-lg font-bold text-foreground">
           Message Received!
         </h3>
-        <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 max-w-md mx-auto">
+        <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto">
           Thank you for reaching out. I&apos;ll review your message and respond within 24 hours.
         </p>
         <Button
@@ -111,7 +111,7 @@ export function ContactForm({
               message: "",
             });
           }}
-          className="px-4 py-2 h-auto rounded-xl bento-card text-xs font-semibold text-zinc-900 dark:text-white hover:border-indigo-500/40 transition"
+          className="px-4 py-2 h-auto rounded-xl bento-card text-xs font-semibold text-foreground hover:border-primary/40 transition"
         >
           Send Another Message
         </Button>
@@ -125,7 +125,7 @@ export function ContactForm({
         <div>
           <Label
             htmlFor="name"
-            className="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1"
+            className="block text-[11px] font-medium text-foreground/80 mb-1"
           >
             Your Name *
           </Label>
@@ -137,14 +137,14 @@ export function ContactForm({
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             required
             disabled={loading}
-            className="w-full h-10 px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border-zinc-200 dark:border-white/10 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 focus-visible:border-indigo-500 focus-visible:ring-0"
+            className="w-full h-10 px-3.5 py-2.5 rounded-xl bg-background border-border text-xs sm:text-sm text-foreground focus-visible:border-primary focus-visible:ring-0"
           />
         </div>
 
         <div>
           <Label
             htmlFor="contact-email"
-            className="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1"
+            className="block text-[11px] font-medium text-foreground/80 mb-1"
           >
             Work Email *
           </Label>
@@ -158,13 +158,13 @@ export function ContactForm({
             }
             required
             disabled={loading}
-            className="w-full h-10 px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border-zinc-200 dark:border-white/10 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 focus-visible:border-indigo-500 focus-visible:ring-0"
+            className="w-full h-10 px-3.5 py-2.5 rounded-xl bg-background border-border text-xs sm:text-sm text-foreground focus-visible:border-primary focus-visible:ring-0"
           />
         </div>
       </div>
 
       <div>
-        <span className="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
+        <span className="block text-[11px] font-medium text-foreground/80 mb-1.5">
           Engagement Type
         </span>
         <div className="flex flex-wrap gap-1.5">
@@ -180,8 +180,8 @@ export function ContactForm({
                 onClick={() => setFormData({ ...formData, projectType: t })}
                 className={`h-auto px-3 py-1.5 rounded-lg text-[11px] font-medium border transition ${
                   active
-                    ? "bg-indigo-600 border-indigo-500 text-white hover:bg-indigo-600 hover:text-white"
-                    : "bg-zinc-50 dark:bg-obsidian-950 border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-300 hover:border-indigo-500/40"
+                    ? "bg-primary border-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground"
+                    : "bg-background border-border text-muted-foreground hover:text-foreground hover:border-primary/40"
                 }`}
               >
                 {t}
@@ -194,7 +194,7 @@ export function ContactForm({
       <div>
         <Label
           htmlFor="budget"
-          className="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1"
+          className="block text-[11px] font-medium text-foreground/80 mb-1"
         >
           Estimated Budget
         </Label>
@@ -203,7 +203,7 @@ export function ContactForm({
           value={formData.budget}
           onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
           disabled={loading}
-          className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-indigo-500"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-background border border-border text-xs sm:text-sm text-foreground focus:outline-none focus:border-primary"
         >
           {BUDGET_OPTIONS.map((opt) => (
             <option key={opt} value={opt}>
@@ -216,7 +216,7 @@ export function ContactForm({
       <div>
         <Label
           htmlFor="message"
-          className="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1"
+          className="block text-[11px] font-medium text-foreground/80 mb-1"
         >
           Project Details *
         </Label>
@@ -230,14 +230,14 @@ export function ContactForm({
           }
           required
           disabled={loading}
-          className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border-zinc-200 dark:border-white/10 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 focus-visible:border-indigo-500 focus-visible:ring-0 resize-none"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-background border-border text-xs sm:text-sm text-foreground focus-visible:border-primary focus-visible:ring-0 resize-none"
         />
       </div>
 
       <Button
         type="submit"
         disabled={loading}
-        className="w-full h-10 py-2.5 px-4 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 text-xs sm:text-sm font-semibold hover:opacity-95 transition flex items-center justify-center gap-2 disabled:opacity-60"
+        className="w-full h-10 py-2.5 px-4 rounded-xl bg-primary text-primary-foreground text-xs sm:text-sm font-semibold hover:opacity-95 transition flex items-center justify-center gap-2 disabled:opacity-60"
       >
         {loading ? (
           <>

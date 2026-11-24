@@ -25,7 +25,7 @@ export function JsonLdInspector({
       </div>
 
       {open && (
-        <pre className="p-3.5 rounded-xl bg-zinc-950 text-emerald-400 font-mono text-[11px] border border-white/10 overflow-x-auto fade-slide">
+        <pre className="p-3.5 rounded-xl bg-zinc-950 text-primary font-mono text-[11px] border border-white/10 overflow-x-auto fade-slide">
           {JSON.stringify(schema, null, 2)}
         </pre>
       )}
@@ -43,7 +43,7 @@ export function ShareArticleButton({ url }: { url: string }) {
     <button
       type="button"
       onClick={handleCopy}
-      className="font-mono text-xs text-indigo-600 dark:text-indigo-400 font-semibold hover:underline"
+      className="font-mono text-xs text-primary font-semibold hover:underline"
     >
       Share ↗
     </button>

@@ -84,7 +84,7 @@ export function MediaManager({ initialMedia }: { initialMedia: MediaItem[] }) {
       {/* Upload Form */}
       <div className="p-4 sm:p-5 rounded-2xl bento-card">
         <div className="font-display text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2 mb-3">
-          <UploadCloud className="h-4 w-4 text-indigo-500" />
+          <UploadCloud className="h-4 w-4 text-primary" />
           <span>Upload New Asset</span>
         </div>
 
@@ -131,7 +131,7 @@ export function MediaManager({ initialMedia }: { initialMedia: MediaItem[] }) {
             <button
               type="submit"
               disabled={uploading}
-              className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5"
+              className="w-full py-2.5 px-4 rounded-xl bg-primary hover:opacity-90 text-primary-foreground text-xs font-semibold transition flex items-center justify-center gap-1.5"
             >
               {uploading ? (
                 <>
@@ -159,7 +159,7 @@ export function MediaManager({ initialMedia }: { initialMedia: MediaItem[] }) {
             >
               <div>
                 <div className="h-20 rounded-xl bg-zinc-950 border border-white/10 flex flex-col items-center justify-center font-mono text-[10px] text-zinc-400 mb-2.5 overflow-hidden">
-                  <span className="text-indigo-400 font-semibold">{ext}</span>
+                  <span className="text-primary font-semibold">{ext}</span>
                   <span className="text-[9px] text-zinc-500 mt-0.5 uppercase">
                     {m.provider}
                   </span>

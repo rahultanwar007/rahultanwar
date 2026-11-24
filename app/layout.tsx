@@ -50,7 +50,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} scroll-smooth`}
     >
-      <body className="min-h-screen flex flex-col font-sans antialiased app-stage text-zinc-900 dark:text-zinc-100 selection:bg-indigo-500 selection:text-white transition-colors duration-200">
+      <body className="min-h-screen flex flex-col font-sans antialiased app-stage bg-background text-foreground selection:bg-primary selection:text-primary-foreground transition-colors duration-200">
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"

@@ -35,10 +35,10 @@ export default async function ContactPage({
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6 md:py-12">
-      <h1 className="font-display text-xl md:text-3xl font-extrabold text-zinc-900 dark:text-white mb-1.5">
+      <h1 className="font-display text-xl md:text-3xl font-extrabold text-foreground mb-1.5">
         Project Inquiry &amp; Contact
       </h1>
-      <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mb-6">
+      <p className="text-xs sm:text-sm text-muted-foreground mb-6">
         Have a project in mind or want to collaborate? Send a message below.
       </p>
 
@@ -48,17 +48,17 @@ export default async function ContactPage({
           <div className="grid grid-cols-2 lg:grid-cols-1 gap-2.5 lg:gap-3">
             <CopyEmailCard email={contactEmail} />
             <Card className="gap-0 ring-0 p-3.5 rounded-2xl bento-card">
-              <div className="font-mono text-[10px] uppercase text-zinc-400">
+              <div className="font-mono text-[10px] uppercase text-muted-foreground">
                 Typical Response Time
               </div>
-              <div className="text-xs sm:text-sm font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">
+              <div className="text-xs sm:text-sm font-semibold text-primary mt-0.5">
                 Within 24 Hours
               </div>
             </Card>
           </div>
 
           <div className="space-y-2.5">
-            <div className="font-mono text-[10.5px] uppercase tracking-widest text-zinc-400">
+            <div className="font-mono text-[10.5px] uppercase tracking-widest text-muted-foreground">
               Frequently Asked
             </div>
             <FaqAccordion faqs={FAQS} />
@@ -69,7 +69,7 @@ export default async function ContactPage({
         <Card className="lg:col-span-7 gap-0 ring-0 p-4 sm:p-6 rounded-2xl bento-card">
           <Suspense
             fallback={
-              <div className="h-72 rounded-xl bg-zinc-100 dark:bg-white/5 animate-pulse" />
+              <div className="h-72 rounded-xl bg-muted animate-pulse" />
             }
           >
             <ContactFormWrapper searchParams={searchParams} />

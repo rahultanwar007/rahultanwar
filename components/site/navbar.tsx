@@ -78,13 +78,13 @@ export function Navbar({
 
   return (
     <>
-      <header className="sticky top-0 z-30 w-full bg-white/80 dark:bg-obsidian-950/80 backdrop-blur-xl border-b border-zinc-200/70 dark:border-white/[0.07]">
+      <header className="sticky top-0 z-30 w-full bg-background/85 backdrop-blur-xl border-b border-border">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-4">
           {/* Left: mobile detail back-link, otherwise brand */}
           {isDetail && (
             <Link
               href={backTarget}
-              className="md:hidden inline-flex items-center gap-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white py-1 pr-2 transition"
+              className="md:hidden inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground py-1 pr-2 transition"
             >
               <svg
                 className="w-4 h-4"
@@ -108,16 +108,16 @@ export function Navbar({
               isDetail ? "hidden md:flex" : "flex"
             } items-center gap-2.5 md:gap-3 text-left group shrink-0`}
           >
-            <div className="w-7 h-7 md:w-9 md:h-9 rounded-lg md:rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 p-[1px]">
-              <div className="w-full h-full rounded-[7px] md:rounded-[11px] bg-zinc-950 text-white font-mono text-[11px] md:text-xs font-bold flex items-center justify-center">
+            <div className="w-7 h-7 md:w-9 md:h-9 rounded-lg md:rounded-xl bg-gradient-to-br from-[var(--theme-primary)] to-[var(--theme-primary-end)] p-[1px]">
+              <div className="w-full h-full rounded-[7px] md:rounded-[11px] bg-[var(--theme-dark-bg)] text-[var(--theme-dark-fg)] font-mono text-[11px] md:text-xs font-bold flex items-center justify-center">
                 RT
               </div>
             </div>
             <div>
-              <div className="text-[13px] md:text-sm font-display font-bold tracking-tight leading-none text-zinc-900 dark:text-white group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-colors">
+              <div className="text-[13px] md:text-sm font-display font-bold tracking-tight leading-none text-foreground group-hover:text-primary transition-colors">
                 Rahul Tanwar
               </div>
-              <div className="font-mono text-[9.5px] md:text-[10px] text-zinc-500 dark:text-zinc-400 mt-0.5 md:mt-1">
+              <div className="font-mono text-[9.5px] md:text-[10px] text-muted-foreground mt-0.5 md:mt-1">
                 <span>Full-Stack Software Engineer</span>
               </div>
             </div>
@@ -126,7 +126,7 @@ export function Navbar({
           {/* Center: desktop primary navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden md:flex items-center gap-1 p-1 rounded-2xl bg-zinc-100/80 dark:bg-white/[0.04] border border-zinc-200/70 dark:border-white/[0.06]"
+            className="hidden md:flex items-center gap-1 p-1 rounded-2xl bg-secondary border border-border"
           >
             {NAV_LINKS.map((l) => {
               const active = isActivePath(pathname, l.href);
@@ -136,8 +136,8 @@ export function Navbar({
                   href={l.href}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition ${
                     active
-                      ? "bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs font-semibold"
-                      : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+                      ? "bg-card text-foreground shadow-xs font-semibold"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {l.label}
@@ -154,9 +154,9 @@ export function Navbar({
               <Link href="/contact" title={availabilityText}>
                 <Badge
                   variant="outline"
-                  className="h-auto px-2.5 md:px-3 py-1 md:py-1.5 rounded-full bg-emerald-500/10 border-emerald-500/25 text-[10.5px] md:text-xs font-medium text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/15 transition gap-1.5 md:gap-2"
+                  className="h-auto px-2.5 md:px-3 py-1 md:py-1.5 rounded-full bg-primary/10 border-primary/25 text-[10.5px] md:text-xs font-medium text-primary hover:bg-primary/15 transition gap-1.5 md:gap-2"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
                   <span className="sm:hidden">Open</span>
                   <span className="hidden sm:inline max-w-[210px] truncate">
                     {availabilityText}
@@ -169,10 +169,10 @@ export function Navbar({
               href="/api/resume"
               className={cn(
                 buttonVariants({ variant: "outline", size: "sm" }),
-                "hidden md:inline-flex h-9 px-3.5 rounded-xl bento-card bento-card-interactive text-xs font-semibold text-zinc-800 dark:text-zinc-200 gap-1.5"
+                "hidden md:inline-flex h-9 px-3.5 rounded-xl bento-card bento-card-interactive text-xs font-semibold text-foreground gap-1.5"
               )}
             >
-              <span className="text-emerald-500">↓</span>
+              <span className="text-primary">↓</span>
               <span>CV</span>
             </a>
 
@@ -183,7 +183,7 @@ export function Navbar({
               onClick={() => setDrawerOpen((prev) => !prev)}
               aria-label="Command Menu"
               aria-expanded={drawerOpen}
-              className="md:hidden w-8 h-8 rounded-xl bg-zinc-100 dark:bg-white/[0.06] border-zinc-200/80 dark:border-white/10 text-zinc-700 dark:text-zinc-200 active:scale-95 hover:border-indigo-500/40"
+              className="md:hidden w-8 h-8 rounded-xl bg-secondary border-border text-foreground active:scale-95 hover:border-primary/40"
             >
               {drawerOpen ? <X className="size-4" /> : <Menu className="size-4" />}
             </Button>
@@ -196,15 +196,15 @@ export function Navbar({
         <div
           role="dialog"
           aria-label="Navigation Menu"
-          className="md:hidden fixed inset-0 z-40 bg-zinc-950/60 backdrop-blur-sm flex items-start justify-center pt-20 px-4 fade-slide"
+          className="md:hidden fixed inset-0 z-40 bg-[var(--theme-dark-bg)]/60 backdrop-blur-sm flex items-start justify-center pt-20 px-4 fade-slide"
           onClick={() => setDrawerOpen(false)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl bg-white/95 dark:bg-obsidian-950/95 backdrop-blur-xl border border-zinc-200/80 dark:border-white/10 shadow-2xl p-4 flex flex-col gap-4"
+            className="w-full max-w-md rounded-3xl bg-card/95 backdrop-blur-xl border border-border shadow-2xl p-4 flex flex-col gap-4"
           >
             <div className="flex items-center justify-between px-2">
-              <div className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
+              <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
                 Navigation
               </div>
               <Button
@@ -213,7 +213,7 @@ export function Navbar({
                 size="icon-xs"
                 aria-label="Close navigation menu"
                 onClick={() => setDrawerOpen(false)}
-                className="text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+                className="text-muted-foreground hover:text-foreground"
               >
                 <X className="size-3.5" />
               </Button>
@@ -227,30 +227,30 @@ export function Navbar({
                   onClick={() => setDrawerOpen(false)}
                   className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left transition ${
                     isActivePath(pathname, l.href)
-                      ? "bg-indigo-500/15 border border-indigo-500/30 text-indigo-600 dark:text-indigo-300 font-semibold"
-                      : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/5"
+                      ? "bg-primary/15 border border-primary/30 text-primary font-semibold"
+                      : "text-foreground/80 hover:bg-secondary"
                   }`}
                 >
                   <span className="text-xs">{l.label}</span>
-                  <span className="text-xs text-zinc-400">→</span>
+                  <span className="text-xs text-muted-foreground">→</span>
                 </Link>
               ))}
             </div>
 
-            <div className="pt-3 border-t border-zinc-200/80 dark:border-white/10">
+            <div className="pt-3 border-t border-border">
               <a
                 href="/api/resume"
                 onClick={() => setDrawerOpen(false)}
                 className={cn(
                   buttonVariants({ variant: "outline" }),
-                  "w-full h-10 px-4 rounded-xl bento-card text-xs font-medium flex items-center justify-between text-zinc-900 dark:text-zinc-100"
+                  "w-full h-10 px-4 rounded-xl bento-card text-xs font-medium flex items-center justify-between text-foreground"
                 )}
               >
                 <span className="flex items-center gap-2">
-                  <span className="text-emerald-500">↓</span>
+                  <span className="text-primary">↓</span>
                   <span>Download Resume PDF</span>
                 </span>
-                <span className="text-xs text-zinc-400">PDF</span>
+                <span className="text-xs text-muted-foreground">PDF</span>
               </a>
             </div>
           </div>
@@ -262,7 +262,7 @@ export function Navbar({
         <div
           role="toolbar"
           aria-label="Mobile quick navigation"
-          className="pointer-events-auto w-full max-w-[380px] px-1.5 py-1.5 rounded-2xl bg-white/85 dark:bg-obsidian-900/85 backdrop-blur-xl border border-zinc-200/90 dark:border-white/10 shadow-2xl flex items-center justify-between"
+          className="pointer-events-auto w-full max-w-[380px] px-1.5 py-1.5 rounded-2xl bg-card/90 backdrop-blur-xl border border-border shadow-2xl flex items-center justify-between"
         >
           {DOCK_ITEMS.map((it) => (
             <Link
@@ -270,8 +270,8 @@ export function Navbar({
               href={it.href}
               className={`flex-1 py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 transition ${
                 isActivePath(pathname, it.href)
-                  ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 shadow-xs"
-                  : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+                  ? "bg-primary text-primary-foreground shadow-xs"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <svg

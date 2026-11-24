@@ -63,7 +63,7 @@ export default async function BlogPostPage({
       <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6 md:py-12 space-y-5">
         <Link
           href="/blog"
-          className="hidden md:inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-white mb-2 transition"
+          className="hidden md:inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground mb-2 transition"
         >
           <svg
             className="w-3.5 h-3.5"
@@ -87,8 +87,8 @@ export default async function BlogPostPage({
         <Suspense
           fallback={
             <div className="px-4 py-2.5 rounded-2xl bento-card flex items-center justify-between animate-pulse">
-              <div className="h-4 w-32 bg-zinc-200 dark:bg-white/10 rounded" />
-              <div className="h-7 w-16 bg-zinc-200 dark:bg-white/10 rounded-full" />
+              <div className="h-4 w-32 bg-muted rounded" />
+              <div className="h-7 w-16 bg-muted rounded-full" />
             </div>
           }
         >
@@ -98,7 +98,7 @@ export default async function BlogPostPage({
         <PostBodyContent slug={slug} />
 
         {/* Author & Share Bar */}
-        <div className="pt-4 border-t border-zinc-200/70 dark:border-white/[0.07] flex items-center justify-between text-[11px] font-mono text-zinc-400">
+        <div className="pt-4 border-t border-border flex items-center justify-between text-[11px] font-mono text-muted-foreground">
           <span>Written by Rahul Tanwar</span>
           <ShareArticleButton url={`${baseUrl}/blog/${slug}`} />
         </div>
@@ -160,18 +160,18 @@ async function PostHeader({
             <Badge
               key={tag.id}
               variant="secondary"
-              className="h-auto px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 font-mono text-[10.5px] font-normal"
+              className="h-auto px-2 py-0.5 rounded-md bg-primary/10 text-primary font-mono text-[10.5px] font-normal"
             >
               #{tag.name}
             </Badge>
           ))}
         </div>
 
-        <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white leading-snug">
+        <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground leading-snug">
           {post.title}
         </h1>
 
-        <div className="flex items-center gap-2 font-mono text-[11px] text-zinc-400">
+        <div className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
           <span>{formattedDate}</span>
           <span>·</span>
           <span>{post.readingTime || "4 min read"}</span>
@@ -200,7 +200,7 @@ async function PostBodyContent({ slug }: { slug: string }) {
 
   return (
     <div className="space-y-4">
-      <p className="text-[13.5px] sm:text-[15px] font-medium text-zinc-900 dark:text-white leading-relaxed">
+      <p className="text-[13.5px] sm:text-[15px] font-medium text-foreground leading-relaxed">
         {post.excerpt}
       </p>
       <ArticleContent html={post.contentHtml} />
@@ -224,12 +224,12 @@ async function PostStatsHole({ slug }: { slug: string }) {
 
   return (
     <Card className="gap-0 ring-0 px-3.5 py-2.5 rounded-2xl bento-card flex flex-row items-center justify-between">
-      <div className="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-300">
-        <span className="w-2 h-2 rounded-full bg-emerald-400" />
+      <div className="flex items-center gap-2 text-xs text-foreground/80">
+        <span className="w-2 h-2 rounded-full bg-primary" />
         <span className="font-mono font-semibold">
           {views.toLocaleString()}
         </span>
-        <span className="text-[11px] text-zinc-400">views</span>
+        <span className="text-[11px] text-muted-foreground">views</span>
       </div>
 
       <LikeButton slug={slug} initialLikes={likes} />

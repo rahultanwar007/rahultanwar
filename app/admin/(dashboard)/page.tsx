@@ -45,7 +45,7 @@ export default async function AdminDashboardOverview() {
           </p>
         </div>
 
-        <span className="shrink-0 font-mono text-[10.5px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
+        <span className="shrink-0 font-mono text-[10.5px] px-2.5 py-1 rounded-full bg-primary/ text-primary border border-primary/25">
           ● Tags Synced
         </span>
       </div>
@@ -83,7 +83,7 @@ export default async function AdminDashboardOverview() {
           <div className="text-xs text-zinc-500 dark:text-zinc-400">
             Blog Views
           </div>
-          <div className="font-mono text-2xl font-bold text-indigo-500 mt-1">
+          <div className="font-mono text-2xl font-bold text-primary mt-1">
             {totalViews.toLocaleString()}
           </div>
         </Link>
@@ -95,7 +95,7 @@ export default async function AdminDashboardOverview() {
           <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
             <span>Inquiries</span>
             {newInquiriesCount > 0 && (
-              <span className="px-1.5 py-0.5 rounded-full bg-emerald-500 text-zinc-950 font-mono text-[9.5px] font-bold">
+              <span className="px-1.5 py-0.5 rounded-full bg-primary text-zinc-950 font-mono text-[9.5px] font-bold">
                 {newInquiriesCount} NEW
               </span>
             )}
@@ -112,7 +112,7 @@ export default async function AdminDashboardOverview() {
           <div className="text-xs text-zinc-500 dark:text-zinc-400">
             Subscribers
           </div>
-          <div className="font-mono text-2xl font-bold text-emerald-500 mt-1">
+          <div className="font-mono text-2xl font-bold text-primary mt-1">
             {subscribersCount}
           </div>
         </Link>
@@ -122,7 +122,7 @@ export default async function AdminDashboardOverview() {
       <div className="grid grid-cols-3 gap-2.5 sm:max-w-lg">
         <Link
           href="/admin/projects/new"
-          className="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold text-center transition"
+          className="py-2.5 px-3 rounded-xl bg-primary hover:opacity-90 text-primary-foreground text-xs font-semibold text-center transition"
         >
           + New Project
         </Link>
@@ -150,7 +150,7 @@ export default async function AdminDashboardOverview() {
             </h2>
             <Link
               href="/admin/inquiries"
-              className="text-xs text-indigo-500 dark:text-indigo-400 font-medium hover:underline"
+              className="text-xs text-primary font-medium hover:underline"
             >
               View All →
             </Link>
@@ -170,7 +170,7 @@ export default async function AdminDashboardOverview() {
                     <span
                       className={`px-1.5 py-0.5 rounded font-mono text-[9.5px] font-semibold ${
                         inq.status === "NEW"
-                          ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300"
+                          ? "bg-primary/ text-primary"
                           : "bg-zinc-100 dark:bg-white/[0.07] text-zinc-600 dark:text-zinc-300"
                       }`}
                     >
@@ -209,7 +209,7 @@ export default async function AdminDashboardOverview() {
             </h2>
             <Link
               href="/admin/posts"
-              className="text-xs text-indigo-500 dark:text-indigo-400 font-medium hover:underline"
+              className="text-xs text-primary font-medium hover:underline"
             >
               Manage →
             </Link>
@@ -222,12 +222,12 @@ export default async function AdminDashboardOverview() {
                 className="flex items-center justify-between gap-2 text-xs"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="font-mono text-[11px] text-indigo-500 dark:text-indigo-400 shrink-0">
+                  <span className="font-mono text-[11px] text-primary shrink-0">
                     0{idx + 1}
                   </span>
                   <Link
                     href={`/admin/posts/${p.id}/edit`}
-                    className="text-zinc-800 dark:text-zinc-200 hover:text-indigo-500 dark:hover:text-indigo-400 truncate font-medium"
+                    className="text-zinc-800 dark:text-zinc-200 hover:text-primary dark:hover:text-primary truncate font-medium"
                   >
                     {p.title}
                   </Link>
