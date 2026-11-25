@@ -72,7 +72,10 @@ export default async function ContactPage({
               <div className="h-72 rounded-xl bg-muted animate-pulse" />
             }
           >
-            <ContactFormWrapper searchParams={searchParams} />
+            <ContactFormWrapper
+              searchParams={searchParams}
+              budgetOptions={settings?.budgetOptions || undefined}
+            />
           </Suspense>
         </Card>
       </div>
@@ -82,9 +85,16 @@ export default async function ContactPage({
 
 async function ContactFormWrapper({
   searchParams,
+  budgetOptions,
 }: {
   searchParams?: Promise<{ type?: string }>;
+  budgetOptions?: string[];
 }) {
   const params = await searchParams;
-  return <ContactForm initialProjectType={params?.type} />;
+  return (
+    <ContactForm
+      initialProjectType={params?.type}
+      budgetOptions={budgetOptions}
+    />
+  );
 }

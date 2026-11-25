@@ -50,6 +50,9 @@ export function ProjectForm({
   const [status, setStatus] = useState<"DRAFT" | "PUBLISHED">(
     initialData?.status || "PUBLISHED"
   );
+  const [coverMediaId, setCoverMediaId] = useState(
+    initialData?.coverMediaId || ""
+  );
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -75,6 +78,7 @@ export function ProjectForm({
       metrics: metrics || undefined,
       liveUrl: liveUrl || undefined,
       repoUrl: repoUrl || undefined,
+      coverMediaId: coverMediaId || undefined,
       featured,
       status,
     };
@@ -237,6 +241,30 @@ export function ProjectForm({
                           </div>
                     </div>
 
+                    {/* Live Screenshot Preview Box */}
+                    {liveUrl && (
+                      <div className="p-3.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-obsidian-950/50 space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[11px] font-medium text-zinc-700 dark:text-zinc-200">
+                            Live Website Screenshot Preview
+                          </span>
+                          <span className="text-[10px] font-mono text-primary">
+                            Auto-captured from Live URL
+                          </span>
+                        </div>
+                        <div className="relative w-full aspect-[16/10] rounded-lg overflow-hidden border border-zinc-200 dark:border-white/10 bg-black/5">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={`https://api.microlink.io/?url=${encodeURIComponent(
+                              liveUrl
+                            )}&screenshot=true&meta=false&embed=screenshot.url`}
+                            alt="Live screenshot preview"
+                            className="w-full h-full object-cover object-top"
+                          />
+                        </div>
+                      </div>
+                    )}
+
                     <div>
                       <label
                         htmlFor="metrics"
@@ -340,6 +368,24 @@ export function ProjectForm({
                             value={techStackStr}
                             onChange={(e) => setTechStackStr(e.target.value)}
                             placeholder="Next.js, TypeScript, PostgreSQL"
+                            className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 font-mono text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
+                          />
+                        </div>
+
+                        {/* Custom Cover Media ID */}
+                        <div className="p-5 rounded-2xl bento-card space-y-2">
+                          <h2 className="font-display text-sm font-bold text-zinc-900 dark:text-white">
+                            Cover Image / Media
+                          </h2>
+                          <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                            Optional Media Asset ID. If left blank and a Live Demo URL is provided, a live screenshot will automatically be fetched.
+                          </p>
+                          <input
+                            id="coverMediaId"
+                            type="text"
+                            value={coverMediaId}
+                            onChange={(e) => setCoverMediaId(e.target.value)}
+                            placeholder="Media ID from /admin/media"
                             className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 font-mono text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
                           />
                         </div>

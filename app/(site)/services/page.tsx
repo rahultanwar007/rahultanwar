@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getServicesData } from "@/lib/queries/site";
+import { getServicesData, getSiteSettings } from "@/lib/queries/site";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -12,12 +12,18 @@ export const metadata = {
 };
 
 export default async function ServicesPage() {
-  const services = await getServicesData();
+  const [services, settings] = await Promise.all([
+    getServicesData(),
+    getSiteSettings(),
+  ]);
 
   const engagementModels = [
     {
       name: "Startup MVP Sprint",
       duration: "3–4 Weeks",
+      price: settings?.projectStartingRate
+        ? `From ${settings.projectStartingRate}`
+        : "From ₹75,000",
       badge: "Most Popular",
       deliverables: [
         "Full-stack Next.js + Postgres architecture",
@@ -28,6 +34,9 @@ export default async function ServicesPage() {
     {
       name: "Full-Stack Feature Development",
       duration: "Monthly Retainer",
+      price: settings?.retainerMonthlyRate
+        ? `Retainer: ${settings.retainerMonthlyRate}`
+        : "Retainer: ₹1,50,000 / mo",
       badge: "Embedded",
       deliverables: [
         "Autonomous end-to-end feature ownership",
@@ -38,6 +47,9 @@ export default async function ServicesPage() {
     {
       name: "Technical Advisory & Code Audit",
       duration: "1 Week Fixed",
+      price: settings?.advisoryWeeklyRate
+        ? `Sprint: ${settings.advisoryWeeklyRate}`
+        : "Sprint: ₹40,000 / week",
       badge: "Deep Dive",
       deliverables: [
         "PostgreSQL query & API latency profiling",
@@ -78,9 +90,12 @@ export default async function ServicesPage() {
                 </Badge>
               </div>
 
-              <h2 className="font-display text-base font-bold text-foreground mb-3">
+              <h2 className="font-display text-base font-bold text-foreground mb-1">
                 {m.name}
               </h2>
+              <div className="font-mono text-xs font-semibold text-primary mb-3">
+                {m.price}
+              </div>
 
               <ul className="space-y-2 mb-5">
                 {m.deliverables.map((d) => (

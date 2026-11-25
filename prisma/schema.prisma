@@ -204,6 +204,7 @@ model Service {
   title       String
   description String
   icon        String   // Lucide icon name, e.g. "Code", "Server", "Database"
+  price       String?
   features    String[]
   order       Int      @default(0)
   visible     Boolean  @default(true)
@@ -294,6 +295,11 @@ model SiteSettings {
   githubUrl             String?  @default("https://github.com/tanwar95")
   linkedinUrl           String?  @default("https://linkedin.com/in/rahultanwar")
   twitterUrl            String?
+  hourlyRate            String?  @default("₹2,500 / hr")
+  projectStartingRate   String?  @default("₹75,000")
+  retainerMonthlyRate   String?  @default("₹1,50,000 / mo")
+  advisoryWeeklyRate    String?  @default("₹40,000 / week")
+  budgetOptions         String[] @default(["₹50,000 – ₹1,50,000", "₹1,50,000 – ₹3,00,000", "₹3,00,000 – ₹5,00,000", "₹5,00,000+"])
   resumeMediaId         String?
   resumeMedia           Media?   @relation("ResumeMedia", fields: [resumeMediaId], references: [id], onDelete: SetNull)
   resumeDownloads       Int      @default(0)

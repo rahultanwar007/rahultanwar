@@ -339,6 +339,11 @@ export async function updateSiteSettingsAction(data: {
   linkedinUrl?: string;
   defaultSeoTitle?: string;
   defaultSeoDescription?: string;
+  hourlyRate?: string;
+  projectStartingRate?: string;
+  retainerMonthlyRate?: string;
+  advisoryWeeklyRate?: string;
+  budgetOptions?: string[];
 }) {
   await requireAdmin();
 

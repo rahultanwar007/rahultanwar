@@ -15,11 +15,11 @@ const PRESET_TYPES = [
   "Technical Advisory & Code Audit",
 ];
 
-const BUDGET_OPTIONS = [
-  "$5k – $15k",
-  "$15k – $30k",
-  "$30k+",
-  "$1,000 - $3,000",
+const DEFAULT_BUDGET_OPTIONS = [
+  "₹50,000 – ₹1,50,000",
+  "₹1,50,000 – ₹3,00,000",
+  "₹3,00,000 – ₹5,00,000",
+  "₹5,00,000+",
 ];
 
 export function CopyEmailCard({ email }: { email: string }) {
@@ -46,9 +46,15 @@ export function CopyEmailCard({ email }: { email: string }) {
 
 export function ContactForm({
   initialProjectType = "Startup MVP Sprint",
+  budgetOptions = DEFAULT_BUDGET_OPTIONS,
 }: {
   initialProjectType?: string;
+  budgetOptions?: string[];
 }) {
+  const activeBudgetOptions =
+    budgetOptions && budgetOptions.length > 0
+      ? budgetOptions
+      : DEFAULT_BUDGET_OPTIONS;
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState<InquiryInput>({
@@ -57,7 +63,7 @@ export function ContactForm({
     projectType: PRESET_TYPES.includes(initialProjectType)
       ? initialProjectType
       : "Startup MVP Sprint",
-    budget: "$15k – $30k",
+    budget: activeBudgetOptions[1] || activeBudgetOptions[0],
     message: "",
   });
 
@@ -107,7 +113,7 @@ export function ContactForm({
               name: "",
               email: "",
               projectType: "Startup MVP Sprint",
-              budget: "$15k – $30k",
+              budget: activeBudgetOptions[1] || activeBudgetOptions[0],
               message: "",
             });
           }}
@@ -205,7 +211,7 @@ export function ContactForm({
           disabled={loading}
           className="w-full px-3.5 py-2.5 rounded-xl bg-background border border-border text-xs sm:text-sm text-foreground focus:outline-none focus:border-primary"
         >
-          {BUDGET_OPTIONS.map((opt) => (
+          {activeBudgetOptions.map((opt) => (
             <option key={opt} value={opt}>
               {opt}
             </option>

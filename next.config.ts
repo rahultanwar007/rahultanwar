@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       { protocol: "https", hostname: "res.cloudinary.com" },
       { protocol: "https", hostname: "*.amazonaws.com" },
+      { protocol: "https", hostname: "api.microlink.io" },
+      { protocol: "https", hostname: "s0.wp.com" },
     ],
   },
   turbopack: {

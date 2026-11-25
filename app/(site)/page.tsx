@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { getHomepageData } from "@/lib/queries/site";
-import {
-  ProjectDiagram,
-  getProjectAccent,
-} from "@/components/site/project-diagram";
+import { ProjectDiagram } from "@/components/site/project-diagram";
+import { ProjectCard } from "@/components/site/project-card";
 import { TestimonialsCarousel } from "@/components/site/testimonials-carousel";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -222,127 +220,20 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 md:gap-6">
-            {displayProjects.map((project) => {
-              const accent = getProjectAccent(project.category, project.slug);
-              const metricLabel = project.metrics
-                ? project.metrics.split("·")[0].trim()
-                : "Production";
-              return (
-                <Card
-                  key={project.id}
-                  className="gap-0 ring-0 p-4 sm:p-5 rounded-2xl bento-card bento-card-interactive flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="mb-3.5">
-                      <ProjectDiagram
-                        accent={accent}
-                        title={project.title}
-                        centerMetric={metricLabel.slice(0, 14)}
-                        heightClass="h-24 sm:h-28"
-                      />
-                    </div>
-
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <Badge
-                        variant="secondary"
-                        className="h-auto px-2 py-0.5 rounded-md bg-secondary text-secondary-foreground text-[10.5px] font-medium"
-                      >
-                        {project.category}
-                      </Badge>
-                      {project.metrics && (
-                        <Badge
-                          variant="outline"
-                          className="h-auto px-2 py-0.5 rounded-md bg-primary/10 text-primary border-primary/25 font-mono text-[10.5px] font-semibold truncate"
-                        >
-                          {metricLabel}
-                        </Badge>
-                      )}
-                    </div>
-
-                    <h3 className="font-display text-[15px] sm:text-base font-bold text-foreground mb-1.5">
-                      <Link
-                        href={`/projects/${project.slug}`}
-                        className="hover:text-primary transition"
-                      >
-                        {project.title}
-                      </Link>
-                    </h3>
-
-                    <p className="text-xs text-muted-foreground leading-relaxed mb-3.5">
-                      {project.summary}
-                    </p>
-                  </div>
-
-                  <div>
-                    <div className="flex flex-wrap gap-1.5 mb-3.5">
-                      {project.techStack.map((t) => (
-                        <Badge
-                          key={t}
-                          variant="outline"
-                          className="h-auto px-2 py-0.5 rounded bg-secondary/70 border-border font-mono text-[10px] font-normal text-foreground/80"
-                        >
-                          {t}
-                        </Badge>
-                      ))}
-                    </div>
-
-                    <div className="pt-3 border-t border-border flex items-center justify-between">
-                      <Link
-                        href={`/projects/${project.slug}`}
-                        className="text-xs font-semibold text-primary hover:underline flex items-center gap-1"
-                      >
-                        <span>Inspect Case Study</span>
-                        <span>→</span>
-                      </Link>
-
-                      <div className="flex items-center gap-1">
-                        {project.repoUrl && (
-                          <a
-                            href={project.repoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title="GitHub Repository"
-                            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition"
-                          >
-                            <svg
-                              className="w-3.5 h-3.5"
-                              fill="currentColor"
-                              viewBox="0 0 24 24"
-                            >
-                              <path d="M12 .5C5.37.5 0 5.78 0 12.29c0 5.21 3.43 9.63 8.2 11.19.6.11.82-.26.82-.57v-2.02c-3.34.72-4.04-1.58-4.04-1.58-.55-1.36-1.33-1.72-1.33-1.72-1.09-.73.08-.72.08-.72 1.2.08 1.84 1.22 1.84 1.22 1.07 1.81 2.81 1.29 3.5.98.11-.76.42-1.29.76-1.58-2.67-.3-5.47-1.31-5.47-5.85 0-1.29.47-2.35 1.24-3.18-.12-.3-.54-1.51.12-3.14 0 0 1.01-.32 3.3 1.21a11.6 11.6 0 0 1 6 0c2.29-1.53 3.3-1.21 3.3-1.21.66 1.63.24 2.84.12 3.14.77.83 1.24 1.89 1.24 3.18 0 4.55-2.81 5.55-5.48 5.84.43.37.81 1.09.81 2.2v3.26c0 .31.22.68.82.57C20.57 21.92 24 17.5 24 12.29 24 5.78 18.63.5 12 .5z" />
-                            </svg>
-                          </a>
-                        )}
-                        {project.liveUrl && (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title="Live Application"
-                            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition"
-                          >
-                            <svg
-                              className="w-3.5 h-3.5"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2"
-                              viewBox="0 0 24 24"
-                            >
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="M14 5h5v5m0-5L10 14M19 14v5H5V5h5"
-                              />
-                            </svg>
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </Card>
-              );
-            })}
+          <div
+            className={
+              displayProjects.length === 1
+                ? "max-w-2xl mx-auto"
+                : "grid grid-cols-1 md:grid-cols-2 gap-3.5 md:gap-6"
+            }
+          >
+            {displayProjects.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                featuredLayout={displayProjects.length === 1}
+              />
+            ))}
           </div>
         </div>
       </section>

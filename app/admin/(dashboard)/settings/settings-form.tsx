@@ -20,6 +20,11 @@ export interface SettingsData {
   linkedinUrl?: string | null;
   defaultSeoTitle?: string | null;
   defaultSeoDescription?: string | null;
+  hourlyRate?: string | null;
+  projectStartingRate?: string | null;
+  retainerMonthlyRate?: string | null;
+  advisoryWeeklyRate?: string | null;
+  budgetOptions?: string[] | null;
   resumeUrl?: string | null;
   resumeLabel?: string | null;
   resumeDownloads?: number;
@@ -54,6 +59,23 @@ export interface SettingsData {
     const [defaultSeoDescription, setDefaultSeoDescription] = useState(
       initialSettings.defaultSeoDescription || ""
     );
+    const [hourlyRate, setHourlyRate] = useState(
+      initialSettings.hourlyRate || "₹2,500 / hr"
+    );
+    const [projectStartingRate, setProjectStartingRate] = useState(
+      initialSettings.projectStartingRate || "₹75,000"
+    );
+    const [retainerMonthlyRate, setRetainerMonthlyRate] = useState(
+      initialSettings.retainerMonthlyRate || "₹1,50,000 / mo"
+    );
+    const [advisoryWeeklyRate, setAdvisoryWeeklyRate] = useState(
+      initialSettings.advisoryWeeklyRate || "₹40,000 / week"
+    );
+    const [budgetOptionsStr, setBudgetOptionsStr] = useState(
+      initialSettings.budgetOptions
+        ? initialSettings.budgetOptions.join(", ")
+        : "₹50,000 – ₹1,50,000, ₹1,50,000 – ₹3,00,000, ₹3,00,000 – ₹5,00,000, ₹5,00,000+"
+    );
     const [resumeUrl, setResumeUrl] = useState(
       initialSettings.resumeUrl || null
     );
@@ -84,6 +106,11 @@ export interface SettingsData {
       setLoading(true);
 
       try {
+        const budgetOptions = budgetOptionsStr
+          .split(",")
+          .map((b) => b.trim())
+          .filter(Boolean);
+
         await updateSiteSettingsAction({
           heroTitle,
           heroSubtitle,
@@ -94,6 +121,11 @@ export interface SettingsData {
           linkedinUrl: linkedinUrl || undefined,
           defaultSeoTitle: defaultSeoTitle || undefined,
           defaultSeoDescription: defaultSeoDescription || undefined,
+          hourlyRate: hourlyRate || undefined,
+          projectStartingRate: projectStartingRate || undefined,
+          retainerMonthlyRate: retainerMonthlyRate || undefined,
+          advisoryWeeklyRate: advisoryWeeklyRate || undefined,
+          budgetOptions: budgetOptions.length > 0 ? budgetOptions : undefined,
         });
 
         toast.success("Settings saved! Public hero updated");
@@ -234,6 +266,110 @@ export interface SettingsData {
                             className={inputCls}
                           />
                         </div>
+                  </div>
+                </div>
+
+                {/* Pricing & Service Rates (INR) */}
+                <div className="p-5 rounded-2xl bento-card space-y-4">
+                  <div className="flex items-center justify-between pb-2 border-b border-zinc-100 dark:border-white/[0.06]">
+                    <div>
+                      <h2 className="font-display text-sm font-bold text-zinc-900 dark:text-white">
+                        Pricing &amp; Engagement Rates (₹ INR)
+                      </h2>
+                      <p className="text-[11px] text-zinc-400">
+                        Configurable public rates used across service cards and client inquiry forms
+                      </p>
+                    </div>
+                    <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-primary/10 text-primary font-bold">
+                      ₹ INR
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                      <label
+                        htmlFor="hourlyRate"
+                        className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+                      >
+                        Hourly Consultation Rate
+                      </label>
+                      <input
+                        id="hourlyRate"
+                        type="text"
+                        value={hourlyRate}
+                        onChange={(e) => setHourlyRate(e.target.value)}
+                        placeholder="e.g. ₹2,500 / hr"
+                        className={inputCls}
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="projectStartingRate"
+                        className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+                      >
+                        Starting Project Rate (MVP)
+                      </label>
+                      <input
+                        id="projectStartingRate"
+                        type="text"
+                        value={projectStartingRate}
+                        onChange={(e) => setProjectStartingRate(e.target.value)}
+                        placeholder="e.g. ₹75,000"
+                        className={inputCls}
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="retainerMonthlyRate"
+                        className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+                      >
+                        Monthly Engineering Retainer
+                      </label>
+                      <input
+                        id="retainerMonthlyRate"
+                        type="text"
+                        value={retainerMonthlyRate}
+                        onChange={(e) => setRetainerMonthlyRate(e.target.value)}
+                        placeholder="e.g. ₹1,50,000 / mo"
+                        className={inputCls}
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="advisoryWeeklyRate"
+                        className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+                      >
+                        Weekly Advisory &amp; Code Audit Rate
+                      </label>
+                      <input
+                        id="advisoryWeeklyRate"
+                        type="text"
+                        value={advisoryWeeklyRate}
+                        onChange={(e) => setAdvisoryWeeklyRate(e.target.value)}
+                        placeholder="e.g. ₹40,000 / week"
+                        className={inputCls}
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="budgetOptions"
+                      className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+                    >
+                      Client Inquiry Budget Tiers (Comma-separated)
+                    </label>
+                    <input
+                      id="budgetOptions"
+                      type="text"
+                      value={budgetOptionsStr}
+                      onChange={(e) => setBudgetOptionsStr(e.target.value)}
+                      placeholder="₹50,000 – ₹1,50,000, ₹1,50,000 – ₹3,00,000, ₹3,00,000 – ₹5,00,000, ₹5,00,000+"
+                      className={inputCls}
+                    />
                   </div>
                 </div>
 

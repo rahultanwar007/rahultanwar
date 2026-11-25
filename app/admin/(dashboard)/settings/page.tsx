@@ -30,6 +30,16 @@ export default async function AdminSettingsPage() {
     defaultSeoDescription:
       settings?.defaultSeoDescription ||
     "Portfolio of Rahul Tanwar — Full-stack software engineer crafting sub-50ms distributed APIs, Next.js products, applied AI systems, and high-craft interfaces.",
+    hourlyRate: settings?.hourlyRate || "₹2,500 / hr",
+    projectStartingRate: settings?.projectStartingRate || "₹75,000",
+    retainerMonthlyRate: settings?.retainerMonthlyRate || "₹1,50,000 / mo",
+    advisoryWeeklyRate: settings?.advisoryWeeklyRate || "₹40,000 / week",
+    budgetOptions: settings?.budgetOptions || [
+      "₹50,000 – ₹1,50,000",
+      "₹1,50,000 – ₹3,00,000",
+      "₹3,00,000 – ₹5,00,000",
+      "₹5,00,000+",
+    ],
     resumeUrl: settings?.resumeMedia?.url || null,
     resumeLabel:
       settings?.resumeMedia?.alt ||

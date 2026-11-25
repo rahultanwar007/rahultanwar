@@ -78,42 +78,39 @@ async function main() {
   console.log(`✅ Admin user seeded: ${admin.email}`);
 
   // 2. Site Settings Singleton
+  const siteSettingsPayload = {
+    heroTitle:
+      "Full-Stack Software Engineer building scalable web platforms & custom CMS architectures.",
+    heroSubtitle:
+      "Specializing in Next.js, React, TypeScript, Node.js, Laravel/PHP, PostgreSQL, Redis, and Docker — crafting high-performance storefronts, secure authentication systems, and resilient APIs.",
+    availableForWork: true,
+    availabilityText: "Available for Full-Stack & Backend Projects",
+    email: "rahul@tnwr.in",
+    githubUrl: "https://github.com/rahultanwar007",
+    linkedinUrl: "https://linkedin.com/in/rahultanwar",
+    resumeDownloads: 0,
+    hourlyRate: "₹2,500 / hr",
+    projectStartingRate: "₹75,000",
+    retainerMonthlyRate: "₹1,50,000 / mo",
+    advisoryWeeklyRate: "₹40,000 / week",
+    budgetOptions: [
+      "₹50,000 – ₹1,50,000",
+      "₹1,50,000 – ₹3,00,000",
+      "₹3,00,000 – ₹5,00,000",
+      "₹5,00,000+",
+    ],
+    defaultSeoTitle:
+      "Rahul Tanwar — Full-Stack Software Engineer (Next.js, React, Laravel, PostgreSQL)",
+    defaultSeoDescription:
+      "Portfolio of Rahul Tanwar — Full-Stack Software Engineer building production Next.js, React, TypeScript, Node.js, Laravel, PostgreSQL, and Redis applications.",
+  };
+
   await prisma.siteSettings.upsert({
     where: { id: "singleton" },
-    update: {
-      heroTitle:
-        "Full-Stack Software Engineer building scalable web platforms & custom CMS architectures.",
-      heroSubtitle:
-        "Specializing in Next.js, React, TypeScript, Node.js, Laravel/PHP, PostgreSQL, Redis, and Docker — crafting high-performance storefronts, secure authentication systems, and resilient APIs.",
-      availableForWork: true,
-      availabilityText: "Available for Full-Stack & Backend Projects",
-      email: "rahul@tnwr.in",
-      githubUrl: "https://github.com/rahultanwar007",
-      linkedinUrl: "https://linkedin.com/in/rahultanwar",
-      resumeMediaId: null,
-      resumeDownloads: 0,
-      defaultSeoTitle:
-        "Rahul Tanwar — Full-Stack Software Engineer (Next.js, React, Laravel, PostgreSQL)",
-      defaultSeoDescription:
-        "Portfolio of Rahul Tanwar — Full-Stack Software Engineer building production Next.js, React, TypeScript, Node.js, Laravel, PostgreSQL, and Redis applications.",
-    },
+    update: siteSettingsPayload,
     create: {
       id: "singleton",
-      heroTitle:
-        "Full-Stack Software Engineer building scalable web platforms & custom CMS architectures.",
-      heroSubtitle:
-        "Specializing in Next.js, React, TypeScript, Node.js, Laravel/PHP, PostgreSQL, Redis, and Docker — crafting high-performance storefronts, secure authentication systems, and resilient APIs.",
-      availableForWork: true,
-      availabilityText: "Available for Full-Stack & Backend Projects",
-      email: "rahul@tnwr.in",
-      githubUrl: "https://github.com/rahultanwar007",
-      linkedinUrl: "https://linkedin.com/in/rahultanwar",
-      resumeMediaId: null,
-      resumeDownloads: 0,
-      defaultSeoTitle:
-        "Rahul Tanwar — Full-Stack Software Engineer (Next.js, React, Laravel, PostgreSQL)",
-      defaultSeoDescription:
-        "Portfolio of Rahul Tanwar — Full-Stack Software Engineer building production Next.js, React, TypeScript, Node.js, Laravel, PostgreSQL, and Redis applications.",
+      ...siteSettingsPayload,
     },
   });
   console.log("✅ Site settings seeded");
@@ -126,6 +123,7 @@ async function main() {
       description:
         "End-to-end web applications, custom e-commerce storefronts, and bespoke admin CMS/CRM portals built with Next.js, React, TypeScript, and PostgreSQL.",
       icon: "3–6 Weeks",
+      price: "From ₹75,000",
       features: ["Next.js 16 & React 19", "TypeScript & Drizzle/Prisma", "PostgreSQL"],
       order: 1,
     },
@@ -135,6 +133,7 @@ async function main() {
       description:
         "Secure REST APIs with Zod validation, JWT/NextAuth/Better Auth RBAC, device session tracking, and provider-agnostic Cloudinary/S3 media pipelines.",
       icon: "2–4 Weeks",
+      price: "From ₹50,000",
       features: ["Node.js / Laravel", "RBAC & JWT Security", "Cloudinary & AWS S3"],
       order: 2,
     },
@@ -143,7 +142,8 @@ async function main() {
       title: "Performance, Caching & Docker DevOps",
       description:
         "Sub-50ms server rendering with React Suspense streaming, Redis remote cache handlers, sliding-window rate limiting, and containerized Docker deployments.",
-      icon: "2–4 Weeks",
+      icon: "1–2 Weeks",
+      price: "From ₹35,000",
       features: ["Redis Caching", "Suspense Streaming", "Docker & Caddy"],
       order: 3,
     },
@@ -221,7 +221,7 @@ async function main() {
   }
   console.log(`✅ ${skillsData.length} skills seeded`);
 
-  // 5. Projects (Genuine client, freelance & personal projects)
+  // 5. Projects (Single Flagship Client Project)
   const projectsData = [
     {
       slug: "the-vow-atelier-ecommerce-cms",
@@ -256,123 +256,13 @@ async function main() {
       featured: true,
       status: "PUBLISHED",
       order: 1,
-      liveUrl: null,
+      liveUrl: "https://thevowatelier.in",
       repoUrl: null,
       seoTitle:
         "The Vow Atelier — Full-Stack E-Commerce Storefront & Admin CMS",
       seoDescription:
         "Case study on building The Vow Atelier with Next.js 16, React 19, PostgreSQL, Drizzle ORM, NextAuth v5, Cloudinary, and a 4-step custom bouquet configurator.",
       publishedAt: new Date("2026-10-20T10:00:00Z"),
-    },
-    {
-      slug: "loginify-authentication-system",
-      title: "Loginify — Secure User Authentication & Device Session System",
-      category: "Backend & API",
-      summary:
-        "Full-stack authentication and authorization platform with HttpOnly JWT cookies, role-based access control (RBAC), email verification, and device-level session tracking.",
-      content: `
-        <h2>01 // Problem Statement</h2>
-        <p>Modern web applications require strict session security, per-device token revocation granularity, and role-based access control without exposing authentication tokens to client-side XSS vectors.</p>
-        <h2>02 // Architecture &amp; Security Design</h2>
-        <p>Designed a full-stack authentication service using Next.js, Node.js, Express.js, and MongoDB with HttpOnly JWT cookies, strict backend validation middleware, and Role-Based Access Control (RBAC).</p>
-        <ul>
-          <li><strong>Account Lifecycle:</strong> Built email verification, secure password reset flows, and Cloudinary-backed avatar uploads.</li>
-          <li><strong>Device-Level Sessions:</strong> Tracked active user sessions per device with individual remote logout capabilities.</li>
-        </ul>
-        <h2>03 // Execution &amp; Results</h2>
-        <p>Delivered a modular authentication and session-management foundation demonstrating hardened cookie handling, clean middleware boundaries, and full-stack Next.js integration.</p>
-      `,
-      techStack: [
-        "Next.js",
-        "Node.js",
-        "Express.js",
-        "MongoDB",
-        "JWT",
-        "Cloudinary",
-      ],
-      metrics: "Device Session Tracking · RBAC & JWT",
-      featured: true,
-      status: "PUBLISHED",
-      order: 2,
-      liveUrl: null,
-      repoUrl: "https://github.com/rahultanwar007",
-      seoTitle:
-        "Loginify — Secure User Authentication & Device Session Tracking",
-      seoDescription:
-        "Full-stack authentication system built with Next.js, Express, MongoDB, HttpOnly JWT cookies, RBAC, and device-level session tracking.",
-      publishedAt: new Date("2025-07-01T10:00:00Z"),
-    },
-    {
-      slug: "valley-vibes-travel-platform",
-      title: "Valley Vibes — Scalable Tour & Travel Platform",
-      category: "Full-Stack",
-      summary:
-        "Responsive tour and travel booking platform featuring markdown-powered travel blogs, tour package management, Cloudinary media optimization, and shadcn/ui design system.",
-      content: `
-        <h2>01 // Problem Statement</h2>
-        <p>Tour operators needed a fast, mobile-friendly digital storefront to publish destination packages and long-form travel guides without relying on heavy legacy CMS themes.</p>
-        <h2>02 // Architecture &amp; Content Workflow</h2>
-        <p>Built a responsive Next.js and React.js web platform styled with Tailwind CSS and shadcn/ui components, integrating Cloudinary image uploads and markdown-based blog and package management.</p>
-        <h2>03 // Execution &amp; Results</h2>
-        <p>Shipped to live production on Vercel with minimalist UI consistency, optimized media delivery via Cloudinary, and seamless browsing across mobile and desktop viewports.</p>
-      `,
-      techStack: [
-        "Next.js",
-        "React.js",
-        "Tailwind CSS",
-        "shadcn/ui",
-        "Cloudinary",
-      ],
-      metrics: "Live Production · Responsive UX",
-      featured: true,
-      status: "PUBLISHED",
-      order: 3,
-      liveUrl: "https://tour-and-travel-71ur.vercel.app/",
-      repoUrl: "https://github.com/rahultanwar007",
-      seoTitle: "Valley Vibes — Tour & Travel Platform Case Study",
-      seoDescription:
-        "Scalable tour and travel platform built with Next.js, Tailwind CSS, shadcn/ui, markdown blogs, and Cloudinary media management.",
-      publishedAt: new Date("2025-05-15T10:00:00Z"),
-    },
-    {
-      slug: "tnwr-headless-portfolio-cms",
-      title: "tnwr.in — Next.js 16 Headless Portfolio & Engineering CMS",
-      category: "Full-Stack",
-      summary:
-        "Production headless portfolio and engineering blog CMS utilizing Next.js 16 Cache Components, Redis Hole Punching, Tiptap rich-text editor, Better Auth, and pluggable Cloudinary/S3 media storage.",
-      content: `
-        <h2>01 // Problem Statement</h2>
-        <p>Traditional static developer portfolios require full code rebuilds for every project or article edit, while fully dynamic SSR apps sacrifice edge-like response speeds and database efficiency.</p>
-        <h2>02 // Architecture &amp; Caching Design</h2>
-        <p>Architected on Next.js 16 (App Router) with <code>cacheComponents: true</code>, <code>partialPrefetching: true</code>, and a custom Redis remote cache handler paired with Prisma 7 on PostgreSQL.</p>
-        <ul>
-          <li><strong>Hole Punching &amp; Surgical Revalidation:</strong> Cached static article shells in Redis (<code>'use cache: remote'</code> + entity cache tags) while streaming real-time views and interactive likes inside isolated <code>&lt;Suspense&gt;</code> holes.</li>
-          <li><strong>Admin CMS &amp; Pluggable Storage:</strong> Built a Better Auth-protected dashboard with a Tiptap rich-text editor, inquiry inbox, subscriber CSV export, sliding-window Redis rate limiting, and a Strategy-pattern Cloudinary/S3 media layer.</li>
-        </ul>
-        <h2>03 // Execution &amp; Results</h2>
-        <p>Containerized with multi-stage Docker + Caddy HTTPS alongside automated Vitest unit tests (50/50 passing) and Playwright end-to-end verification.</p>
-      `,
-      techStack: [
-        "Next.js 16",
-        "TypeScript",
-        "PostgreSQL",
-        "Prisma",
-        "Redis",
-        "Better Auth",
-        "Tiptap",
-        "Docker",
-      ],
-      metrics: "50/50 Automated Tests · Redis Cache Tags",
-      featured: true,
-      status: "PUBLISHED",
-      order: 4,
-      liveUrl: "https://tnwr.in",
-      repoUrl: "https://github.com/rahultanwar007/rahultanwar",
-      seoTitle:
-        "tnwr.in — Next.js 16 Headless Portfolio & Engineering CMS",
-      seoDescription:
-        "Production Next.js 16 headless portfolio and CMS using Cache Components, Redis hole punching, Prisma, Better Auth, Tiptap, and Docker.",
-      publishedAt: new Date("2026-11-12T10:00:00Z"),
     },
   ];
 
@@ -383,7 +273,7 @@ async function main() {
       create: p,
     });
   }
-  console.log(`✅ ${projectsData.length} projects seeded`);
+  console.log(`✅ ${projectsData.length} project seeded`);
 
   // 6. Experience & Education Timeline
   const experiences = [
