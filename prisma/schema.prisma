@@ -89,8 +89,9 @@ model Media {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  projectsCover  Project[]      @relation("ProjectCover")
-  postsCover     Post[]         @relation("PostCover")
+  projectsCover       Project[]      @relation("ProjectCover")
+  projectsMobileCover Project[]      @relation("ProjectMobileCover")
+  postsCover          Post[]         @relation("PostCover")
   projectImages  ProjectImage[]
   resumeSettings SiteSettings[] @relation("ResumeMedia")
 
@@ -109,9 +110,12 @@ model Project {
   content        String?        @db.Text
   category       String         // e.g. "Full Stack", "Frontend", "Backend", "Mobile"
   techStack      String[]
-  coverMediaId   String?
-  coverMedia     Media?         @relation("ProjectCover", fields: [coverMediaId], references: [id], onDelete: SetNull)
-  liveUrl        String?
+  coverMediaId         String?
+  coverMedia           Media?         @relation("ProjectCover", fields: [coverMediaId], references: [id], onDelete: SetNull)
+  mobileCoverMediaId   String?
+  mobileCoverMedia     Media?         @relation("ProjectMobileCover", fields: [mobileCoverMediaId], references: [id], onDelete: SetNull)
+  screenshotCapturedAt DateTime?
+  liveUrl              String?
   repoUrl        String?
   metrics        String?        // e.g. "10k+ MAU, 99.9% uptime"
   featured       Boolean        @default(false)

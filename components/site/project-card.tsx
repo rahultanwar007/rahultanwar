@@ -4,7 +4,13 @@ import { useState } from "react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { ExternalLink, Lock, Globe, ArrowUpRight } from "lucide-react";
+import {
+  ExternalLink,
+  Lock,
+  Globe,
+  ArrowUpRight,
+  Smartphone,
+} from "lucide-react";
 
 export interface ProjectCardData {
   id: string;
@@ -17,7 +23,12 @@ export interface ProjectCardData {
   liveUrl?: string | null;
   repoUrl?: string | null;
   featured?: boolean;
+  screenshotCapturedAt?: Date | string | null;
   coverMedia?: {
+    url: string;
+    alt?: string | null;
+  } | null;
+  mobileCoverMedia?: {
     url: string;
     alt?: string | null;
   } | null;
@@ -36,49 +47,71 @@ function cleanDomain(url?: string | null): string {
 export function ProjectScreenshotPreview({
   liveUrl,
   coverUrl,
+  mobileCoverUrl,
+  cacheVersion,
   title,
 }: {
   liveUrl?: string | null;
   coverUrl?: string | null;
+  mobileCoverUrl?: string | null;
+  cacheVersion?: string | number | null;
   title: string;
 }) {
   const [imageLoaded, setImageLoaded] = useState(false);
-  const [errorCount, setErrorCount] = useState(0);
+  const [hasError, setHasError] = useState(false);
 
   const domain = cleanDomain(liveUrl);
+  const versionParam = cacheVersion ? `&v=${cacheVersion}` : "";
 
-  // Resolution priority:
-  // 1. Explicit Cover Media URL (Cloudinary / S3)
-  // 2. Primary Screenshot: Microlink API screenshot embed
-  // 3. Fallback Screenshot: WordPress mshots API
-  let imageSrc: string | null = null;
-  if (coverUrl) {
-    imageSrc = coverUrl;
-  } else if (liveUrl) {
-    if (errorCount === 0) {
-      imageSrc = `https://api.microlink.io/?url=${encodeURIComponent(
+  // Desktop image resolution:
+  // 1. Persisted desktop Cover Media (Cloudinary CDN)
+  // 2. Daily Edge-cached /api/screenshot desktop endpoint
+  const desktopSrc =
+    coverUrl ||
+    (liveUrl
+      ? `/api/screenshot?url=${encodeURIComponent(
         liveUrl
-      )}&screenshot=true&meta=false&embed=screenshot.url`;
-    } else if (errorCount === 1) {
-      imageSrc = `https://s0.wp.com/mshots/v1/${encodeURIComponent(
+      )}&viewport=desktop${versionParam}`
+      : null);
+
+  // Mobile image resolution:
+  // 1. Persisted mobile Cover Media (Cloudinary CDN)
+  // 2. Daily Edge-cached /api/screenshot mobile endpoint (if liveUrl exists and no manual landscape override)
+  // 3. Fallback to coverUrl if only manual cover exists
+  const mobileSrc =
+    mobileCoverUrl ||
+    (!coverUrl && liveUrl
+      ? `/api/screenshot?url=${encodeURIComponent(
         liveUrl
-      )}?w=1280`;
-    }
-  }
+      )}&viewport=mobile${versionParam}`
+      : coverUrl);
+
+  const hasDedicatedMobileView = Boolean(mobileCoverUrl || (!coverUrl && liveUrl));
+  const aspectClass = hasDedicatedMobileView
+    ? "aspect-[4/5] max-h-[420px] sm:max-h-none sm:aspect-[16/10]"
+    : "aspect-[16/10]";
 
   return (
     <div className="group/browser relative w-full rounded-xl overflow-hidden border border-border bg-card shadow-sm transition-all duration-300 hover:shadow-md">
-      {/* Browser Chrome Header */}
+      {/* Adaptive Chrome Header (Desktop Traffic Lights / Mobile Bar) */}
       <div className="flex items-center justify-between px-3 py-2 border-b border-border bg-secondary/50 select-none">
-        {/* Window Traffic Lights */}
-        <div className="flex items-center gap-1.5">
+        {/* Desktop Window Dots */}
+        <div className="hidden sm:flex items-center gap-1.5">
           <div className="w-2.5 h-2.5 rounded-full bg-red-400/80 dark:bg-red-500/70" />
           <div className="w-2.5 h-2.5 rounded-full bg-amber-400/80 dark:bg-amber-500/70" />
           <div className="w-2.5 h-2.5 rounded-full bg-emerald-400/80 dark:bg-emerald-500/70" />
         </div>
 
+        {/* Mobile Device Indicator */}
+        <div className="flex sm:hidden items-center gap-1 text-muted-foreground">
+          <Smartphone className="w-3.5 h-3.5 text-primary" />
+          <span className="text-[9.5px] font-mono uppercase tracking-wider">
+            Mobile
+          </span>
+        </div>
+
         {/* Browser Address Bar Pill */}
-        <div className="flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-background/80 border border-border text-[10.5px] font-mono text-muted-foreground max-w-[200px] sm:max-w-xs truncate">
+        <div className="flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-background/80 border border-border text-[10.5px] font-mono text-muted-foreground max-w-[170px] sm:max-w-xs truncate">
           <Lock className="w-2.5 h-2.5 text-primary shrink-0" />
           <span className="truncate">{domain}</span>
         </div>
@@ -102,36 +135,41 @@ export function ProjectScreenshotPreview({
         </div>
       </div>
 
-      {/* Screenshot & Viewport Container with strict 16:10 aspect ratio */}
-      <div className="relative w-full aspect-[16/10] bg-background overflow-hidden flex items-center justify-center">
+      {/* Responsive Screenshot & Viewport Container */}
+      <div
+        className={`relative w-full ${aspectClass} bg-background overflow-hidden flex items-center justify-center`}
+      >
         {/* Loading Skeleton */}
-        {!imageLoaded && imageSrc && (
+        {!imageLoaded && desktopSrc && !hasError && (
           <div className="absolute inset-0 bg-muted/50 animate-pulse flex flex-col items-center justify-center gap-2 z-0">
             <Globe className="w-6 h-6 text-muted-foreground/40 animate-spin" />
             <span className="text-[10px] font-mono text-muted-foreground/60">
-              Capturing live viewport...
+              Loading preview...
             </span>
           </div>
         )}
 
-        {/* Live Screenshot or Uploaded Image */}
-        {imageSrc ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={imageSrc}
-            alt={`${title} live website screenshot`}
-            loading="lazy"
-            onLoad={() => setImageLoaded(true)}
-            onError={() => {
-              setErrorCount((c) => c + 1);
-              if (errorCount >= 2) setImageLoaded(true);
-            }}
-            className={`w-full h-full object-cover object-top transition-all duration-500 ease-out group-hover/browser:scale-[1.03] ${
-              imageLoaded ? "opacity-100" : "opacity-0"
-            }`}
-          />
+        {/* Responsive <picture> Art Direction: Mobile screenshot on < 640px, Desktop on >= 640px */}
+        {desktopSrc && !hasError ? (
+          <picture className="w-full h-full block">
+            {mobileSrc && (
+              <source media="(max-width: 639px)" srcSet={mobileSrc} />
+            )}
+            <img
+              src={desktopSrc}
+              alt={`${title} live website screenshot`}
+              loading="lazy"
+              onLoad={() => setImageLoaded(true)}
+              onError={() => {
+                setHasError(true);
+                setImageLoaded(true);
+              }}
+              className={`w-full h-full object-cover object-top transition-all duration-500 ease-out group-hover/browser:scale-[1.03] ${imageLoaded ? "opacity-100" : "opacity-0"
+                }`}
+            />
+          </picture>
         ) : (
-          /* Graceful Fallback if no URL and no Image */
+          /* Graceful Fallback if offline or no URL */
           <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-secondary/30">
             <Globe className="w-8 h-8 text-primary/40 mb-2" />
             <div className="font-display text-xs font-semibold text-foreground">
@@ -149,7 +187,7 @@ export function ProjectScreenshotPreview({
             href={liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="absolute bottom-3 right-3 z-10 hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-background/90 hover:bg-background text-foreground text-xs font-semibold shadow-lg border border-border backdrop-blur-md opacity-0 group-hover/browser:opacity-100 transition-all duration-200"
+            className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-background/90 hover:bg-background text-foreground text-xs font-semibold shadow-lg border border-border backdrop-blur-md sm:opacity-0 sm:group-hover/browser:opacity-100 transition-all duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <span>Visit Live Site</span>
@@ -172,11 +210,14 @@ export function ProjectCard({
     ? project.metrics.split("·")[0].trim()
     : "Live Production";
 
+  const cacheVersion = project.screenshotCapturedAt
+    ? new Date(project.screenshotCapturedAt).getTime()
+    : null;
+
   return (
     <Card
-      className={`gap-0 ring-0 p-4 sm:p-5 rounded-2xl bento-card bento-card-interactive flex flex-col justify-between transition-all duration-200 ${
-        featuredLayout ? "md:p-6" : ""
-      }`}
+      className={`gap-0 ring-0 p-4 sm:p-5 rounded-2xl bento-card bento-card-interactive flex flex-col justify-between transition-all duration-200 ${featuredLayout ? "md:p-6" : ""
+        }`}
     >
       <div>
         {/* Browser Mockup Visual Preview */}
@@ -184,6 +225,8 @@ export function ProjectCard({
           <ProjectScreenshotPreview
             liveUrl={project.liveUrl}
             coverUrl={project.coverMedia?.url}
+            mobileCoverUrl={project.mobileCoverMedia?.url}
+            cacheVersion={cacheVersion}
             title={project.title}
           />
         </div>
@@ -266,7 +309,7 @@ export function ProjectCard({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-secondary hover:bg-muted text-foreground text-[11px] font-medium transition"
             >
-              <span>thevowatelier.in</span>
+              <span>{cleanDomain(project.liveUrl)}</span>
               <ArrowUpRight className="w-3 h-3 text-primary" />
             </a>
           )}

@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
 import { requireAdmin } from "@/lib/dal";
 import { getStorage } from "@/lib/storage";
+import { recaptureProjectScreenshots } from "@/lib/screenshot-sync";
 import slugify from "slugify";
 import readingTime from "reading-time";
 import { z } from "zod";
@@ -43,6 +44,7 @@ const projectSchema = z.object({
   seoTitle: z.string().optional(),
   seoDescription: z.string().optional(),
   coverMediaId: z.string().optional(),
+  mobileCoverMediaId: z.string().optional(),
 });
 
 export type ProjectInput = z.input<typeof projectSchema>;
@@ -71,6 +73,7 @@ export async function createProjectAction(data: ProjectInput) {
       seoTitle: validated.seoTitle || null,
       seoDescription: validated.seoDescription || null,
       coverMediaId: validated.coverMediaId || null,
+      mobileCoverMediaId: validated.mobileCoverMediaId || null,
       publishedAt: validated.status === "PUBLISHED" ? new Date() : null,
     },
   });
@@ -97,10 +100,20 @@ export async function updateProjectAction(id: string, data: Partial<ProjectInput
       metrics: data.metrics !== undefined ? data.metrics || null : undefined,
       coverMediaId:
         data.coverMediaId !== undefined ? data.coverMediaId || null : undefined,
+      mobileCoverMediaId:
+        data.mobileCoverMediaId !== undefined
+          ? data.mobileCoverMediaId || null
+          : undefined,
     },
   });
 
   safeRevalidateTag("projects", `project:${project.slug}`, "homepage");
+  return { success: true, project };
+}
+
+export async function captureProjectScreenshotsAction(id: string) {
+  await requireAdmin();
+  const project = await recaptureProjectScreenshots(id);
   return { success: true, project };
 }
 

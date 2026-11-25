@@ -66,7 +66,7 @@ export async function getHomepageData() {
         where: { status: "PUBLISHED" },
         orderBy: [{ featured: "desc" }, { order: "asc" }],
         take: 6,
-        include: { coverMedia: true },
+        include: { coverMedia: true, mobileCoverMedia: true },
       }),
       prisma.experience.findMany({
         where: { visible: true },
@@ -145,6 +145,7 @@ export async function getProjects(category?: string) {
       orderBy: [{ featured: "desc" }, { order: "asc" }],
       include: {
         coverMedia: true,
+        mobileCoverMedia: true,
         images: { include: { media: true }, orderBy: { order: "asc" } },
       },
     });
@@ -163,6 +164,7 @@ export async function getProjectBySlug(slug: string) {
       where: { slug },
       include: {
         coverMedia: true,
+        mobileCoverMedia: true,
         images: { include: { media: true }, orderBy: { order: "asc" } },
       },
     });

@@ -6,11 +6,12 @@ import { useRouter } from "next/navigation";
 import {
   createProjectAction,
   updateProjectAction,
+  captureProjectScreenshotsAction,
   type ProjectInput,
 } from "@/lib/actions/admin";
 import { Switch } from "@/components/ui/switch";
 import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
+import { Loader2, RefreshCw, Monitor, Smartphone } from "lucide-react";
 
 const CATEGORY_OPTIONS = [
   "Full-Stack",
@@ -19,15 +20,23 @@ const CATEGORY_OPTIONS = [
   "Frontend",
 ];
 
+interface ProjectFormInitialData extends Partial<ProjectInput> {
+  coverUrl?: string | null;
+  mobileCoverUrl?: string | null;
+  screenshotCapturedAt?: string | null;
+}
+
 export function ProjectForm({
   projectId,
   initialData,
 }: {
   projectId?: string;
-  initialData?: Partial<ProjectInput>;
+  initialData?: ProjectFormInitialData;
 }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [capturing, setCapturing] = useState(false);
+  const [previewMode, setPreviewMode] = useState<"desktop" | "mobile">("desktop");
 
   const [title, setTitle] = useState(initialData?.title || "");
   const [slug, setSlug] = useState(initialData?.slug || "");
@@ -53,6 +62,43 @@ export function ProjectForm({
   const [coverMediaId, setCoverMediaId] = useState(
     initialData?.coverMediaId || ""
   );
+  const [mobileCoverMediaId, setMobileCoverMediaId] = useState(
+    initialData?.mobileCoverMediaId || ""
+  );
+  const [coverUrl, setCoverUrl] = useState<string | null>(
+    initialData?.coverUrl || null
+  );
+  const [mobileCoverUrl, setMobileCoverUrl] = useState<string | null>(
+    initialData?.mobileCoverUrl || null
+  );
+  const [capturedAt, setCapturedAt] = useState<string | null>(
+    initialData?.screenshotCapturedAt || null
+  );
+
+  async function handleRecapture() {
+    if (!projectId || !liveUrl || capturing) return;
+    setCapturing(true);
+    try {
+      const res = await captureProjectScreenshotsAction(projectId);
+      setCoverMediaId(res.project.coverMediaId || "");
+      setMobileCoverMediaId(res.project.mobileCoverMediaId || "");
+      setCoverUrl(res.project.coverMedia?.url || null);
+      setMobileCoverUrl(res.project.mobileCoverMedia?.url || null);
+      setCapturedAt(
+        res.project.screenshotCapturedAt
+          ? new Date(res.project.screenshotCapturedAt).toISOString()
+          : new Date().toISOString()
+      );
+      toast.success("Fresh desktop & mobile screenshots saved to Cloudinary!");
+      router.refresh();
+    } catch (err: unknown) {
+      const msg =
+        err instanceof Error ? err.message : "Failed to capture screenshots";
+      toast.error(msg);
+    } finally {
+      setCapturing(false);
+    }
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -79,6 +125,7 @@ export function ProjectForm({
       liveUrl: liveUrl || undefined,
       repoUrl: repoUrl || undefined,
       coverMediaId: coverMediaId || undefined,
+      mobileCoverMediaId: mobileCoverMediaId || undefined,
       featured,
       status,
     };
@@ -242,23 +289,93 @@ export function ProjectForm({
                     </div>
 
                     {/* Live Screenshot Preview Box */}
-                    {liveUrl && (
-                      <div className="p-3.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-obsidian-950/50 space-y-2">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-medium text-zinc-700 dark:text-zinc-200">
-                            Live Website Screenshot Preview
-                          </span>
-                          <span className="text-[10px] font-mono text-primary">
-                            Auto-captured from Live URL
-                          </span>
+                    {(liveUrl || coverUrl || mobileCoverUrl) && (
+                      <div className="p-3.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-obsidian-950/50 space-y-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div>
+                            <span className="text-[11px] font-medium text-zinc-700 dark:text-zinc-200 block">
+                              Responsive Website Preview
+                            </span>
+                            <span className="text-[10px] font-mono text-zinc-400">
+                              {capturedAt
+                                ? `Cached to Cloudinary on ${new Date(
+                                    capturedAt
+                                  ).toLocaleDateString()}`
+                                : "Daily Edge-cached proxy preview"}
+                            </span>
+                          </div>
+
+                          <div className="flex items-center gap-1.5">
+                            <div className="inline-flex rounded-lg border border-zinc-200 dark:border-white/10 p-0.5 bg-white dark:bg-obsidian-900">
+                              <button
+                                type="button"
+                                onClick={() => setPreviewMode("desktop")}
+                                className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-medium transition ${
+                                  previewMode === "desktop"
+                                    ? "bg-primary text-primary-foreground"
+                                    : "text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
+                                }`}
+                              >
+                                <Monitor className="w-3 h-3" />
+                                <span>Desktop</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setPreviewMode("mobile")}
+                                className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-medium transition ${
+                                  previewMode === "mobile"
+                                    ? "bg-primary text-primary-foreground"
+                                    : "text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
+                                }`}
+                              >
+                                <Smartphone className="w-3 h-3" />
+                                <span>Mobile</span>
+                              </button>
+                            </div>
+
+                            {projectId && liveUrl && (
+                              <button
+                                type="button"
+                                onClick={handleRecapture}
+                                disabled={capturing}
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary text-[10px] font-semibold transition disabled:opacity-50"
+                              >
+                                {capturing ? (
+                                  <Loader2 className="w-3 h-3 animate-spin" />
+                                ) : (
+                                  <RefreshCw className="w-3 h-3" />
+                                )}
+                                <span>
+                                  {capturing
+                                    ? "Capturing..."
+                                    : "Refresh & Cache"}
+                                </span>
+                              </button>
+                            )}
+                          </div>
                         </div>
-                        <div className="relative w-full aspect-[16/10] rounded-lg overflow-hidden border border-zinc-200 dark:border-white/10 bg-black/5">
+
+                        <div
+                          className={`mx-auto rounded-lg overflow-hidden border border-zinc-200 dark:border-white/10 bg-black/5 ${
+                            previewMode === "mobile"
+                              ? "w-56 aspect-[390/844] max-h-96"
+                              : "w-full aspect-[16/10]"
+                          }`}
+                        >
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
-                            src={`https://api.microlink.io/?url=${encodeURIComponent(
-                              liveUrl
-                            )}&screenshot=true&meta=false&embed=screenshot.url`}
-                            alt="Live screenshot preview"
+                            src={
+                              previewMode === "mobile"
+                                ? mobileCoverUrl ||
+                                  `/api/screenshot?url=${encodeURIComponent(
+                                    liveUrl
+                                  )}&viewport=mobile`
+                                : coverUrl ||
+                                  `/api/screenshot?url=${encodeURIComponent(
+                                    liveUrl
+                                  )}&viewport=desktop`
+                            }
+                            alt={`${previewMode} screenshot preview`}
                             className="w-full h-full object-cover object-top"
                           />
                         </div>
@@ -373,21 +490,45 @@ export function ProjectForm({
                         </div>
 
                         {/* Custom Cover Media ID */}
-                        <div className="p-5 rounded-2xl bento-card space-y-2">
+                        <div className="p-5 rounded-2xl bento-card space-y-3">
                           <h2 className="font-display text-sm font-bold text-zinc-900 dark:text-white">
-                            Cover Image / Media
+                            Cover Images (Desktop &amp; Mobile)
                           </h2>
                           <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                            Optional Media Asset ID. If left blank and a Live Demo URL is provided, a live screenshot will automatically be fetched.
+                            Populated automatically when refreshing live screenshots, or enter Media IDs manually.
                           </p>
-                          <input
-                            id="coverMediaId"
-                            type="text"
-                            value={coverMediaId}
-                            onChange={(e) => setCoverMediaId(e.target.value)}
-                            placeholder="Media ID from /admin/media"
-                            className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 font-mono text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
-                          />
+                          <div>
+                            <label
+                              htmlFor="coverMediaId"
+                              className="block text-[10.5px] font-medium text-zinc-500 mb-1"
+                            >
+                              Desktop Media ID
+                            </label>
+                            <input
+                              id="coverMediaId"
+                              type="text"
+                              value={coverMediaId}
+                              onChange={(e) => setCoverMediaId(e.target.value)}
+                              placeholder="Desktop Media ID"
+                              className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 font-mono text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
+                            />
+                          </div>
+                          <div>
+                            <label
+                              htmlFor="mobileCoverMediaId"
+                              className="block text-[10.5px] font-medium text-zinc-500 mb-1"
+                            >
+                              Mobile Media ID
+                            </label>
+                            <input
+                              id="mobileCoverMediaId"
+                              type="text"
+                              value={mobileCoverMediaId}
+                              onChange={(e) => setMobileCoverMediaId(e.target.value)}
+                              placeholder="Mobile Media ID"
+                              className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 font-mono text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
+                            />
+                          </div>
                         </div>
                       </div>
                     </div>

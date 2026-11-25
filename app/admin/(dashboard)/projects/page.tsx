@@ -10,7 +10,7 @@ export const metadata = {
 export default async function AdminProjectsPage() {
   const projects = await prisma.project.findMany({
     orderBy: [{ featured: "desc" }, { order: "asc" }, { createdAt: "desc" }],
-    include: { coverMedia: true },
+    include: { coverMedia: true, mobileCoverMedia: true },
   });
 
   return (
@@ -45,6 +45,7 @@ export default async function AdminProjectsPage() {
                               status={project.status}
                               featured={project.featured}
                               category={project.category}
+                              liveUrl={project.liveUrl}
                             />
 
                     <Link

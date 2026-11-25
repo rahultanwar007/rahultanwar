@@ -14,6 +14,7 @@ export default async function EditProjectPage({
   const { id } = await params;
   const project = await prisma.project.findUnique({
     where: { id },
+    include: { coverMedia: true, mobileCoverMedia: true },
   });
 
   if (!project) {
@@ -48,6 +49,13 @@ export default async function EditProjectPage({
               repoUrl: project.repoUrl || "",
               featured: project.featured,
               status: project.status as "DRAFT" | "PUBLISHED",
+              coverMediaId: project.coverMediaId || "",
+              mobileCoverMediaId: project.mobileCoverMediaId || "",
+              coverUrl: project.coverMedia?.url || null,
+              mobileCoverUrl: project.mobileCoverMedia?.url || null,
+              screenshotCapturedAt: project.screenshotCapturedAt
+                ? project.screenshotCapturedAt.toISOString()
+                : null,
             }}
           />
       </div>
