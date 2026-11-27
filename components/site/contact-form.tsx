@@ -10,16 +10,17 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 
 const PRESET_TYPES = [
-  "Startup MVP Sprint",
-  "Full-Stack Feature Development",
-  "Technical Advisory & Code Audit",
+  "Starter Launch",
+  "SEO Growth Pro",
+  "AI & Scale Engine",
+  "Care & Security Plan",
 ];
 
 const DEFAULT_BUDGET_OPTIONS = [
-  "₹50,000 – ₹1,50,000",
-  "₹1,50,000 – ₹3,00,000",
-  "₹3,00,000 – ₹5,00,000",
-  "₹5,00,000+",
+  "₹7,999 (Starter Launch)",
+  "₹14,999 (SEO Growth Pro)",
+  "₹24,999 (AI & Scale Engine)",
+  "₹1,499/mo (Care & Security Plan)",
 ];
 
 export function CopyEmailCard({ email }: { email: string }) {
@@ -62,7 +63,7 @@ export function ContactForm({
     email: "",
     projectType: PRESET_TYPES.includes(initialProjectType)
       ? initialProjectType
-      : "Startup MVP Sprint",
+      : "Starter Launch",
     budget: activeBudgetOptions[1] || activeBudgetOptions[0],
     message: "",
   });
@@ -112,7 +113,7 @@ export function ContactForm({
             setFormData({
               name: "",
               email: "",
-              projectType: "Startup MVP Sprint",
+              projectType: "Starter Launch",
               budget: activeBudgetOptions[1] || activeBudgetOptions[0],
               message: "",
             });

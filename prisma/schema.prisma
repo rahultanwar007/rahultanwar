@@ -208,6 +208,7 @@ model Service {
   title       String
   description String
   icon        String   // Lucide icon name, e.g. "Code", "Server", "Database"
+  badge       String?  // e.g. "Most Popular", "Best Value", "Add-On"
   price       String?
   features    String[]
   order       Int      @default(0)

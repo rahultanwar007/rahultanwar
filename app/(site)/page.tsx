@@ -258,23 +258,25 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-5">
-            {services.map((s, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-5">
+            {services.map((s) => (
               <Card
                 key={s.id}
                 className="gap-0 ring-0 p-4 sm:p-5 rounded-2xl bento-card flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <Badge
-                      variant="secondary"
-                      className="h-auto px-2 py-0.5 rounded bg-primary/15 text-primary font-mono text-[10.5px] font-semibold"
-                    >
-                      0{idx + 1}
-                    </Badge>
-                    <span className="font-mono text-[10.5px] text-muted-foreground">
-                      {s.icon && s.icon.includes("Week") ? s.icon : "2–4 Wks"}
+                    <span className="font-mono text-xs font-bold text-primary">
+                      {s.price}
                     </span>
+                    {s.badge && (
+                      <Badge
+                        variant="secondary"
+                        className="h-auto px-2 py-0.5 rounded-full bg-primary/10 text-primary font-mono text-[10px] font-normal"
+                      >
+                        {s.badge}
+                      </Badge>
+                    )}
                   </div>
                   <h3 className="font-display text-sm sm:text-base font-bold text-foreground mb-1.5">
                     {s.title}
@@ -285,7 +287,7 @@ export default async function HomePage() {
                 </div>
                 {s.features && s.features.length > 0 && (
                   <div className="flex flex-wrap gap-1.5">
-                    {s.features.map((f, i) => (
+                    {s.features.slice(0, 3).map((f, i) => (
                       <Badge
                         key={i}
                         variant="secondary"

@@ -94,10 +94,10 @@ async function main() {
     retainerMonthlyRate: "₹1,50,000 / mo",
     advisoryWeeklyRate: "₹40,000 / week",
     budgetOptions: [
-      "₹50,000 – ₹1,50,000",
-      "₹1,50,000 – ₹3,00,000",
-      "₹3,00,000 – ₹5,00,000",
-      "₹5,00,000+",
+      "₹7,999 (Starter Launch)",
+      "₹14,999 (SEO Growth Pro)",
+      "₹24,999 (AI & Scale Engine)",
+      "₹1,499/mo (Care & Security Plan)",
     ],
     defaultSeoTitle:
       "Rahul Tanwar — Full-Stack Software Engineer (Next.js, React, Laravel, PostgreSQL)",
@@ -115,37 +115,76 @@ async function main() {
   });
   console.log("✅ Site settings seeded");
 
-  // 3. Services
+  // 3. Services — 4 client-facing packages (anchor: AI & Scale Engine first)
   const services = [
     {
-      slug: "full-stack-web-platforms",
-      title: "Full-Stack Web Platforms & Storefronts",
+      slug: "ai-scale-engine",
+      title: "AI & Scale Engine",
       description:
-        "End-to-end web applications, custom e-commerce storefronts, and bespoke admin CMS/CRM portals built with Next.js, React, TypeScript, and PostgreSQL.",
-      icon: "3–6 Weeks",
-      price: "From ₹75,000",
-      features: ["Next.js 16 & React 19", "TypeScript & Drizzle/Prisma", "PostgreSQL"],
+        "Full Admin Panel + AI SEO Assistant (BYOK) + Programmatic City/Service Page Generator. For multi-city businesses, agencies, and brands scaling content fast.",
+      icon: "Bot",
+      badge: "Most Advanced",
+      price: "₹24,999",
+      features: [
+        "Everything in SEO Growth Pro",
+        "Full Admin Panel (edit text, services, banners without code)",
+        "AI SEO Assistant (BYOK: Google AI / OpenAI)",
+        "1-click meta tag, outline & FAQ generator inside CMS",
+        "Programmatic SEO: auto city/service landing pages",
+        "Unique schemas per landing page",
+      ],
       order: 1,
     },
     {
-      slug: "backend-apis-auth-systems",
-      title: "Backend APIs, Auth & Cloud Media",
+      slug: "seo-growth-pro",
+      title: "SEO Growth Pro",
       description:
-        "Secure REST APIs with Zod validation, JWT/NextAuth/Better Auth RBAC, device session tracking, and provider-agnostic Cloudinary/S3 media pipelines.",
-      icon: "2–4 Weeks",
-      price: "From ₹50,000",
-      features: ["Node.js / Laravel", "RBAC & JWT Security", "Cloudinary & AWS S3"],
+        "Dynamic site with Blog CMS and full technical SEO suite. For small businesses and startups wanting organic Google traffic without hiring an agency.",
+      icon: "TrendingUp",
+      badge: "Most Popular",
+      price: "₹14,999",
+      features: [
+        "Everything in Starter (up to 8 pages)",
+        "Custom Blog CMS (easy post editor)",
+        "Auto-updating XML sitemap & dynamic robots.txt",
+        "Article & FAQ Schema generator",
+        "Auto WebP image compression + caching",
+        "Instant email alerts for new leads",
+      ],
       order: 2,
     },
     {
-      slug: "caching-performance-devops",
-      title: "Performance, Caching & Docker DevOps",
+      slug: "starter-launch",
+      title: "Starter Launch",
       description:
-        "Sub-50ms server rendering with React Suspense streaming, Redis remote cache handlers, sliding-window rate limiting, and containerized Docker deployments.",
-      icon: "1–2 Weeks",
-      price: "From ₹35,000",
-      features: ["Redis Caching", "Suspense Streaming", "Docker & Caddy"],
+        "Fast, responsive static website with on-page SEO and lead capture. Perfect for local shops, clinics, and solo consultants needing an online presence.",
+      icon: "Rocket",
+      badge: "Best Value",
+      price: "₹7,999",
+      features: [
+        "4–5 custom responsive pages",
+        "Basic on-page SEO & meta tags",
+        "Static robots.txt & XML sitemap",
+        "Contact form + WhatsApp chat button",
+        "Google Analytics 4 & Search Console setup",
+      ],
       order: 3,
+    },
+    {
+      slug: "care-security-plan",
+      title: "Care & Security Plan",
+      description:
+        "Optional monthly maintenance add-on for any package. Zero technical headaches post-launch — backups, monitoring, updates, and priority bug fixes.",
+      icon: "ShieldCheck",
+      badge: "Add-On",
+      price: "₹1,499 / month",
+      features: [
+        "Weekly automated database & file backups",
+        "24/7 uptime & SSL monitoring",
+        "Minor text/image updates (up to 2/month)",
+        "Priority bug fixes",
+      ],
+      order: 4,
     },
   ];
 
