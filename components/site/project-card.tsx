@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import { optimizeScreenshotUrl } from "@/lib/screenshot";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import {
@@ -49,14 +50,17 @@ export function ProjectScreenshotPreview({
   coverUrl,
   mobileCoverUrl,
   cacheVersion,
+  eager = false,
   title,
 }: {
   liveUrl?: string | null;
   coverUrl?: string | null;
   mobileCoverUrl?: string | null;
   cacheVersion?: string | number | null;
+  eager?: boolean;
   title: string;
 }) {
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const [imageLoaded, setImageLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
 
@@ -64,27 +68,37 @@ export function ProjectScreenshotPreview({
   const versionParam = cacheVersion ? `&v=${cacheVersion}` : "";
 
   // Desktop image resolution:
-  // 1. Persisted desktop Cover Media (Cloudinary CDN)
-  // 2. Daily Edge-cached /api/screenshot desktop endpoint
-  const desktopSrc =
-    coverUrl ||
-    (liveUrl
+  // 1. Persisted desktop Cover Media (Cloudinary CDN, WebP/AVIF optimized)
+  // 2. Redis + Edge-cached /api/screenshot desktop endpoint
+  const desktopSrc = coverUrl
+    ? optimizeScreenshotUrl(coverUrl, "desktop")
+    : liveUrl
       ? `/api/screenshot?url=${encodeURIComponent(
-        liveUrl
-      )}&viewport=desktop${versionParam}`
-      : null);
+          liveUrl
+        )}&viewport=desktop${versionParam}`
+      : null;
 
   // Mobile image resolution:
-  // 1. Persisted mobile Cover Media (Cloudinary CDN)
-  // 2. Daily Edge-cached /api/screenshot mobile endpoint (if liveUrl exists and no manual landscape override)
+  // 1. Persisted mobile Cover Media (Cloudinary CDN, WebP/AVIF w_540 optimized)
+  // 2. Redis + Edge-cached /api/screenshot mobile endpoint (if liveUrl exists and no manual landscape override)
   // 3. Fallback to coverUrl if only manual cover exists
-  const mobileSrc =
-    mobileCoverUrl ||
-    (!coverUrl && liveUrl
+  const mobileSrc = mobileCoverUrl
+    ? optimizeScreenshotUrl(mobileCoverUrl, "mobile")
+    : !coverUrl && liveUrl
       ? `/api/screenshot?url=${encodeURIComponent(
-        liveUrl
-      )}&viewport=mobile${versionParam}`
-      : coverUrl);
+          liveUrl
+        )}&viewport=mobile${versionParam}`
+      : coverUrl
+        ? optimizeScreenshotUrl(coverUrl, "mobile")
+        : null;
+
+  // Catch cached/pre-hydration browser completion so previews never get stuck on spinner
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setImageLoaded(true);
+    }
+  }, [desktopSrc, mobileSrc]);
 
   const hasDedicatedMobileView = Boolean(mobileCoverUrl || (!coverUrl && liveUrl));
   const aspectClass = hasDedicatedMobileView
@@ -156,9 +170,12 @@ export function ProjectScreenshotPreview({
               <source media="(max-width: 639px)" srcSet={mobileSrc} />
             )}
             <img
+              ref={imgRef}
               src={desktopSrc}
               alt={`${title} live website screenshot`}
-              loading="lazy"
+              loading={eager ? "eager" : "lazy"}
+              fetchPriority={eager ? "high" : "auto"}
+              decoding="async"
               onLoad={() => setImageLoaded(true)}
               onError={() => {
                 setHasError(true);
@@ -227,6 +244,7 @@ export function ProjectCard({
             coverUrl={project.coverMedia?.url}
             mobileCoverUrl={project.mobileCoverMedia?.url}
             cacheVersion={cacheVersion}
+            eager={featuredLayout || Boolean(project.featured)}
             title={project.title}
           />
         </div>

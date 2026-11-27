@@ -1,6 +1,31 @@
 export type ScreenshotViewport = "desktop" | "mobile";
 
 /**
+ * Optimizes persisted Cloudinary screenshot URLs with automatic format
+ * negotiation (WebP/AVIF), smart compression, and viewport-appropriate widths
+ * so mobile visitors don't download full-resolution uncompressed PNGs.
+ */
+export function optimizeScreenshotUrl(
+  url: string,
+  viewport: ScreenshotViewport
+): string {
+  if (!url.includes("res.cloudinary.com/") || !url.includes("/image/upload/")) {
+    return url;
+  }
+
+  // Avoid double-transforming URLs that already specify optimization directives
+  if (/\/image\/upload\/[^/]*f_auto/.test(url)) {
+    return url;
+  }
+
+  const width = viewport === "mobile" ? 540 : 1200;
+  return url.replace(
+    "/image/upload/",
+    `/image/upload/f_auto,q_auto:good,w_${width}/`
+  );
+}
+
+/**
  * Builds the primary Microlink screenshot API URL for a given URL and viewport.
  */
 export function buildMicrolinkScreenshotUrl(
