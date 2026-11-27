@@ -6,6 +6,7 @@ import { subscribeNewsletter } from "@/lib/actions/newsletter";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { BrandLogo } from "@/components/site/brand-logo";
 
 export function Footer({
   email = "rahul@tnwr.in",
@@ -120,7 +121,12 @@ export function Footer({
             </a>
           </div>
 
-          <span className="text-xs text-muted-foreground">© 2026 Rahul Tanwar</span>
+          <div className="flex items-center gap-3">
+            <Link href="/" aria-label="Rahul Tanwar — Home" className="group">
+              <BrandLogo size="sm" />
+            </Link>
+            <span className="text-xs text-muted-foreground">© 2026 Rahul Tanwar</span>
+          </div>
         </div>
       </div>
     </footer>

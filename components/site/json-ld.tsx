@@ -1,4 +1,5 @@
 import React from "react";
+import { BRAND_LOGO_URL } from "@/lib/brand";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://tnwr.in";
 
@@ -8,6 +9,7 @@ export function PersonJsonLd() {
     "@type": "Person",
     name: "Rahul Tanwar",
     url: SITE_URL,
+    image: BRAND_LOGO_URL,
     jobTitle: "Software Engineer & Freelance Full-Stack Developer",
     sameAs: [
       "https://github.com/rahultanwar",

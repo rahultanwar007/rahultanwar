@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
     remote: require.resolve("./lib/cache/redis-cache-handler.js"),
   },
   images: {
+    formats: ["image/avif", "image/webp"],
+    qualities: [75, 90],
+    minimumCacheTTL: 2678400, // 31 days — aligns with immutable Cloudinary assets
     remotePatterns: [
       { protocol: "https", hostname: "res.cloudinary.com" },
       { protocol: "https", hostname: "*.amazonaws.com" },

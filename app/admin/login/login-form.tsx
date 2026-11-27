@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { signIn } from "@/lib/auth-client";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
+import { BrandLogo } from "@/components/site/brand-logo";
 
 export function LoginForm() {
   const router = useRouter();
@@ -51,10 +52,8 @@ export function LoginForm() {
   return (
     <div className="w-full space-y-4 fade-slide">
       <div className="p-5 sm:p-6 rounded-3xl bento-card">
-        <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[var(--theme-primary)] to-[var(--theme-primary-end)] p-[1px] mb-4">
-          <div className="w-full h-full rounded-[15px] bg-zinc-950 text-white font-mono text-xs font-bold flex items-center justify-center">
-            CMS
-          </div>
+        <div className="mb-4">
+          <BrandLogo size="sm" />
         </div>
 
         <div className="font-mono text-[10px] text-primary mb-0.5">

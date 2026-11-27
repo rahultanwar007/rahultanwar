@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/site/theme-toggle";
+import { BrandLogo } from "@/components/site/brand-logo";
 import { cn } from "cn";
 
 const NAV_LINKS = [
@@ -104,23 +105,13 @@ export function Navbar({
           )}
           <Link
             href="/"
+            aria-label="Rahul Tanwar — Home"
             className={`${
               isDetail ? "hidden md:flex" : "flex"
-            } items-center gap-2.5 md:gap-3 text-left group shrink-0`}
+            } items-center text-left group shrink-0`}
           >
-            <div className="w-7 h-7 md:w-9 md:h-9 rounded-lg md:rounded-xl bg-gradient-to-br from-[var(--theme-primary)] to-[var(--theme-primary-end)] p-[1px]">
-              <div className="w-full h-full rounded-[7px] md:rounded-[11px] bg-[var(--theme-dark-bg)] text-[var(--theme-dark-fg)] font-mono text-[11px] md:text-xs font-bold flex items-center justify-center">
-                RT
-              </div>
-            </div>
-            <div>
-              <div className="text-[13px] md:text-sm font-display font-bold tracking-tight leading-none text-foreground group-hover:text-primary transition-colors">
-                Rahul Tanwar
-              </div>
-              <div className="font-mono text-[9.5px] md:text-[10px] text-muted-foreground mt-0.5 md:mt-1">
-                <span>Full-Stack Software Engineer</span>
-              </div>
-            </div>
+            <BrandLogo size="md" preload />
+            <span className="sr-only">Rahul Tanwar</span>
           </Link>
 
           {/* Center: desktop primary navigation */}
