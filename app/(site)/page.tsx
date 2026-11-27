@@ -111,10 +111,10 @@ export default async function HomePage() {
               <div className="grid grid-cols-3 gap-2.5 max-w-lg">
                 <Card className="gap-0 ring-0 p-3 rounded-2xl bento-card text-center">
                   <div className="font-mono text-[13px] md:text-lg font-bold text-primary">
-                    From ₹7,999
+                    Next.js 16
                   </div>
                   <div className="text-[10px] sm:text-[11px] text-muted-foreground mt-0.5">
-                    Web Packages
+                    &amp; React 19
                   </div>
                 </Card>
                 <Card className="gap-0 ring-0 p-3 rounded-2xl bento-card text-center">
