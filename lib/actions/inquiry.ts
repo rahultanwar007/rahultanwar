@@ -6,7 +6,7 @@ import { revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { checkContactFormRateLimit } from "@/lib/rate-limit";
 import { Resend } from "resend";
-import { env } from "@/lib/env";
+import { env, SITE_EMAIL } from "@/lib/env";
 
 const inquirySchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters").max(100),
@@ -81,7 +81,7 @@ export async function submitInquiry(
         );
         await resend.emails.send({
           from: "Portfolio Contact <onboarding@resend.dev>",
-          to: env.CONTACT_EMAIL || "rahul@tnwr.in",
+          to: SITE_EMAIL,
           replyTo: email,
           subject: `New Inquiry from ${name} (${projectType})`,
           text: `Name: ${name}\nEmail: ${email}\nProject Type: ${projectType}\nBudget: ${budget}\n\nMessage:\n${message}`,

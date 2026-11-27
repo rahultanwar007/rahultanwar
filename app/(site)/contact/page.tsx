@@ -3,6 +3,7 @@ import { ContactForm, CopyEmailCard } from "@/components/site/contact-form";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { getSiteSettings } from "@/lib/queries/site";
 import { Card } from "@/components/ui/card";
+import { env, SITE_EMAIL } from "@/lib/env";
 
 export const metadata = {
   title: "Project Inquiry & Contact | Rahul Tanwar",
@@ -31,7 +32,7 @@ export default async function ContactPage({
   searchParams?: Promise<{ type?: string }>;
 }) {
   const settings = await getSiteSettings();
-  const contactEmail = settings?.email || "rahul@tnwr.in";
+  const contactEmail = env.NEXT_EMAIL || settings?.email || SITE_EMAIL;
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6 md:py-12">

@@ -35,7 +35,11 @@ async function main() {
   console.log("🧹 Cleared previous portfolio records");
 
   // 1. Admin User & Better Auth Credential Account
-  const adminEmail = process.env.ADMIN_EMAIL || "rahul@tnwr.in";
+  const adminEmail =
+    process.env.ADMIN_EMAIL ||
+    process.env.NEXT_EMAIL ||
+    process.env.NEXT_PUBLIC_EMAIL ||
+    "rahul@tnwr.in";
   const adminPassword = process.env.ADMIN_PASSWORD || "tnwr@123!";
   const adminName = process.env.ADMIN_NAME || "Rahul Tanwar";
 
@@ -85,7 +89,10 @@ async function main() {
       "Specializing in Next.js, React, TypeScript, Node.js, Laravel/PHP, PostgreSQL, Redis, and Docker — crafting high-performance storefronts, secure authentication systems, and resilient APIs.",
     availableForWork: true,
     availabilityText: "Available for Full-Stack & Backend Projects",
-    email: "rahul@tnwr.in",
+    email:
+      process.env.NEXT_EMAIL ||
+      process.env.NEXT_PUBLIC_EMAIL ||
+      adminEmail,
     githubUrl: "https://github.com/rahultanwar007",
     linkedinUrl: "https://linkedin.com/in/rahultanwar",
     resumeDownloads: 0,

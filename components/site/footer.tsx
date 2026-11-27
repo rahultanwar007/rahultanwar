@@ -26,7 +26,7 @@ const PACKAGE_LINKS = [
 ];
 
 export function Footer({
-  email = "rahul@tnwr.in",
+  email = process.env.NEXT_PUBLIC_EMAIL || "rahul@tnwr.in",
   githubUrl = "https://github.com/rahultanwar007",
   linkedinUrl = "https://linkedin.com/in/rahultanwar",
 }: {
@@ -203,7 +203,7 @@ export function Footer({
 
         {/* Bottom Copyright & CTA */}
         <div className="pt-5 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-muted-foreground">
-          <span>© 2026 Rahul Tanwar · Built with Next.js &amp; PostgreSQL</span>
+          <span>© 2026 Rahul Tanwar · All rights reserved.</span>
           <Link
             href="/contact"
             className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"

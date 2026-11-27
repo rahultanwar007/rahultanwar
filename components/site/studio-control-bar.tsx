@@ -67,7 +67,7 @@ export function StudioControlBar({
             <span className="text-zinc-500">ROUTE:</span>
             <span className="text-primary font-semibold">{pathname}</span>
             <span className="text-zinc-600">|</span>
-            <span className="text-zinc-400">Next.js 16 SSR</span>
+            <span className="text-zinc-400">Production Studio</span>
           </div>
 
           {/* Theme Toggle (separated from main navbar) */}

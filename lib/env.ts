@@ -31,6 +31,8 @@ const envSchema = z.object({
 
   // Email
   RESEND_API_KEY: z.string().optional(),
+  NEXT_EMAIL: z.string().email().optional(),
+  NEXT_PUBLIC_EMAIL: z.string().email().optional(),
   CONTACT_EMAIL: z.string().email().default("rahul@tnwr.in"),
 
   // Spam Protection (Turnstile)
@@ -52,5 +54,7 @@ if (!parsed.success) {
 }
 
 export const env = parsed.success ? parsed.data : envSchema.parse({});
+export const SITE_EMAIL =
+  env.NEXT_EMAIL || env.NEXT_PUBLIC_EMAIL || env.CONTACT_EMAIL;
 export type Env = z.infer<typeof envSchema>;
 

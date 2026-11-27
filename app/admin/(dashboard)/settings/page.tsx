@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { SettingsForm } from "./settings-form";
+import { env, SITE_EMAIL } from "@/lib/env";
 
 export const metadata = {
   title: "Site Settings & CV | Admin",
@@ -21,7 +22,7 @@ export default async function AdminSettingsPage() {
     availableForWork: settings?.availableForWork ?? true,
     availabilityText:
       settings?.availabilityText || "Available for Q4/Q1 Engineering",
-    email: settings?.email || "rahul@tnwr.in",
+    email: env.NEXT_EMAIL || settings?.email || SITE_EMAIL,
     githubUrl: settings?.githubUrl || "https://github.com/rahultanwar",
     linkedinUrl: settings?.linkedinUrl || "https://linkedin.com/in/rahultanwar",
     defaultSeoTitle:
