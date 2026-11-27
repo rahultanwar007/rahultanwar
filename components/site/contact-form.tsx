@@ -14,6 +14,7 @@ const PRESET_TYPES = [
   "SEO Growth Pro",
   "AI & Scale Engine",
   "Care & Security Plan",
+  "Custom / Consultation",
 ];
 
 const DEFAULT_BUDGET_OPTIONS = [
@@ -22,6 +23,13 @@ const DEFAULT_BUDGET_OPTIONS = [
   "₹24,999 (AI & Scale Engine)",
   "₹1,499/mo (Care & Security Plan)",
 ];
+
+function matchBudgetForType(projectType: string, options: string[]): string {
+  const matched = options.find((opt) =>
+    opt.toLowerCase().includes(projectType.toLowerCase())
+  );
+  return matched || options[1] || options[0];
+}
 
 export function CopyEmailCard({ email }: { email: string }) {
   function handleCopy() {
@@ -46,7 +54,7 @@ export function CopyEmailCard({ email }: { email: string }) {
 }
 
 export function ContactForm({
-  initialProjectType = "Startup MVP Sprint",
+  initialProjectType = "SEO Growth Pro",
   budgetOptions = DEFAULT_BUDGET_OPTIONS,
 }: {
   initialProjectType?: string;
@@ -56,15 +64,16 @@ export function ContactForm({
     budgetOptions && budgetOptions.length > 0
       ? budgetOptions
       : DEFAULT_BUDGET_OPTIONS;
+  const resolvedInitialType = PRESET_TYPES.includes(initialProjectType)
+    ? initialProjectType
+    : "SEO Growth Pro";
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState<InquiryInput>({
     name: "",
     email: "",
-    projectType: PRESET_TYPES.includes(initialProjectType)
-      ? initialProjectType
-      : "Starter Launch",
-    budget: activeBudgetOptions[1] || activeBudgetOptions[0],
+    projectType: resolvedInitialType,
+    budget: matchBudgetForType(resolvedInitialType, activeBudgetOptions),
     message: "",
   });
 
@@ -113,8 +122,8 @@ export function ContactForm({
             setFormData({
               name: "",
               email: "",
-              projectType: "Starter Launch",
-              budget: activeBudgetOptions[1] || activeBudgetOptions[0],
+              projectType: resolvedInitialType,
+              budget: matchBudgetForType(resolvedInitialType, activeBudgetOptions),
               message: "",
             });
           }}
@@ -184,7 +193,13 @@ export function ContactForm({
                 variant="outline"
                 size="sm"
                 disabled={loading}
-                onClick={() => setFormData({ ...formData, projectType: t })}
+                onClick={() =>
+                  setFormData({
+                    ...formData,
+                    projectType: t,
+                    budget: matchBudgetForType(t, activeBudgetOptions),
+                  })
+                }
                 className={`h-auto px-3 py-1.5 rounded-lg text-[11px] font-medium border transition ${
                   active
                     ? "bg-primary border-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground"

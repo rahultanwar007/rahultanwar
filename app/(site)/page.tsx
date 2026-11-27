@@ -244,17 +244,17 @@ export default async function HomePage() {
           <div className="flex items-end justify-between mb-6">
             <div>
               <div className="font-mono text-[10.5px] uppercase tracking-widest text-primary">
-                Capabilities
+                Packages &amp; Pricing
               </div>
               <h2 className="font-display text-base md:text-2xl font-bold text-foreground mt-0.5">
-                Engineering Services
+                Website Services &amp; Packages
               </h2>
             </div>
             <Link
               href="/services"
               className="text-xs font-medium text-muted-foreground hover:text-foreground transition"
             >
-              Engagement Models →
+              View All Packages →
             </Link>
           </div>
 

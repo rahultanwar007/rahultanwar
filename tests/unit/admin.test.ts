@@ -27,6 +27,7 @@ import {
   deleteInquiryAction,
   updateSiteSettingsAction,
   createServiceAction,
+  updateServiceAction,
   deleteServiceAction,
   createSkillAction,
   deleteSkillAction,
@@ -160,15 +161,26 @@ describe("Phase 6: Admin Dashboard Actions", () => {
   });
 
   describe("Content Management", () => {
-    it("creates and deletes a service", async () => {
+    it("creates, updates, and deletes a service", async () => {
       const created = await createServiceAction({
         title: "Test AI Consulting",
         description: "Advising teams on Next.js 16 and AI architectures.",
         icon: "Bot",
+        badge: "Most Popular",
+        price: "₹14,999",
         features: ["Audits", "Architecture"],
       });
       expect(created.success).toBe(true);
       expect(created.service.title).toBe("Test AI Consulting");
+      expect(created.service.price).toBe("₹14,999");
+      expect(created.service.badge).toBe("Most Popular");
+
+      const updated = await updateServiceAction(created.service.id, {
+        price: "₹24,999",
+        badge: "Most Advanced",
+      });
+      expect(updated.success).toBe(true);
+      expect(updated.service.price).toBe("₹24,999");
 
       const del = await deleteServiceAction(created.service.id);
       expect(del.success).toBe(true);

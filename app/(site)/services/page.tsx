@@ -56,7 +56,7 @@ export default async function ServicesPage() {
           Packages & Pricing
         </div>
         <h1 className="font-display text-xl md:text-3xl font-extrabold text-foreground mb-1.5">
-          Website Packages for Indian Businesses
+          Web Development Services &amp; Packages
         </h1>
         <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl">
           Fixed-price, no-surprise web development. Pick the package that fits
@@ -83,7 +83,7 @@ export default async function ServicesPage() {
             const IconComponent = ICON_MAP[s.icon] ?? Zap;
             const badgeStyle = BADGE_STYLES[s.badge ?? ""] ?? "";
             const cardHighlight = CARD_HIGHLIGHT[s.badge ?? ""] ?? "";
-            const isMonthly = s.slug === "care-security-plan";
+            const isPopular = s.badge === "Most Popular";
 
             return (
               <Card
@@ -120,16 +120,13 @@ export default async function ServicesPage() {
                   </h2>
 
                   {/* Price */}
-                  <div className="flex items-baseline gap-1 mb-3">
-                    <span className="font-mono text-2xl font-extrabold text-primary">
-                      {s.price}
-                    </span>
-                    {isMonthly && (
-                      <span className="font-mono text-xs text-muted-foreground">
-                        add-on
+                  {s.price && (
+                    <div className="flex items-baseline gap-1 mb-3">
+                      <span className="font-mono text-2xl font-extrabold text-primary">
+                        {s.price}
                       </span>
-                    )}
-                  </div>
+                    </div>
+                  )}
 
                   {/* Description */}
                   <p className="text-xs text-muted-foreground leading-relaxed mb-4">
@@ -157,7 +154,7 @@ export default async function ServicesPage() {
                   className={cn(
                     buttonVariants({ size: "default" }),
                     "w-full h-10 py-2.5 rounded-xl text-xs font-semibold text-center transition",
-                    s.badge === "Most Popular" || s.badge === "Most Advanced"
+                    isPopular || s.badge === "Most Advanced"
                       ? "bg-primary text-primary-foreground hover:opacity-90"
                       : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
                   )}

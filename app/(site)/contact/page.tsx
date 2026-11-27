@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/card";
 export const metadata = {
   title: "Project Inquiry & Contact | Rahul Tanwar",
   description:
-    "Submit a project brief or reach Rahul Tanwar directly for startup MVP sprints, full-stack engineering, and technical audits.",
+    "Submit a project brief or reach Rahul Tanwar directly for Starter Launch, SEO Growth Pro, AI & Scale Engine packages, or custom full-stack engineering.",
 };
 
 const FAQS = [

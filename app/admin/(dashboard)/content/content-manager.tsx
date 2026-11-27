@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   createServiceAction,
+  updateServiceAction,
   deleteServiceAction,
   createSkillAction,
   deleteSkillAction,
@@ -13,7 +14,7 @@ import {
   deleteTestimonialAction,
 } from "@/lib/actions/admin";
 import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
+import { Loader2, Pencil } from "lucide-react";
 
 type Service = {
   id: string;
@@ -21,6 +22,8 @@ type Service = {
   title: string;
   description: string;
   icon: string;
+  badge: string | null;
+  price: string | null;
   features: string[];
   order: number;
   visible: boolean;
@@ -80,11 +83,14 @@ export function ContentManager({
   >("services");
   const [loading, setLoading] = useState(false);
 
+  const [editingServiceId, setEditingServiceId] = useState<string | null>(null);
   const [serviceForm, setServiceForm] = useState({
     title: "",
     description: "",
-    icon: "2–4 Weeks",
-    features: "TypeScript, PostgreSQL",
+    icon: "Rocket",
+    badge: "",
+    price: "",
+    features: "",
   });
 
   const [skillForm, setSkillForm] = useState({
@@ -111,33 +117,60 @@ export function ContentManager({
     rating: "5",
   });
 
-  async function handleAddService(e: React.FormEvent) {
+  function resetServiceForm() {
+    setEditingServiceId(null);
+    setServiceForm({
+      title: "",
+      description: "",
+      icon: "Rocket",
+      badge: "",
+      price: "",
+      features: "",
+    });
+  }
+
+  function startEditService(s: Service) {
+    setEditingServiceId(s.id);
+    setServiceForm({
+      title: s.title,
+      description: s.description,
+      icon: s.icon || "Rocket",
+      badge: s.badge || "",
+      price: s.price || "",
+      features: s.features.join(", "),
+    });
+  }
+
+  async function handleSaveService(e: React.FormEvent) {
     e.preventDefault();
     if (!serviceForm.title || !serviceForm.description) {
       toast.error("Title and description are required.");
       return;
     }
     setLoading(true);
+    const payload = {
+      title: serviceForm.title,
+      description: serviceForm.description,
+      icon: serviceForm.icon || "Zap",
+      badge: serviceForm.badge.trim() || null,
+      price: serviceForm.price.trim() || null,
+      features: serviceForm.features
+        .split(",")
+        .map((f) => f.trim())
+        .filter(Boolean),
+    };
     try {
-      await createServiceAction({
-        title: serviceForm.title,
-        description: serviceForm.description,
-        icon: serviceForm.icon,
-        features: serviceForm.features
-          .split(",")
-          .map((f) => f.trim())
-          .filter(Boolean),
-      });
-      toast.success("Service added & revalidated");
-      setServiceForm({
-        title: "",
-        description: "",
-        icon: "2–4 Weeks",
-        features: "",
-      });
+      if (editingServiceId) {
+        await updateServiceAction(editingServiceId, payload);
+        toast.success("Service updated & revalidated");
+      } else {
+        await createServiceAction(payload);
+        toast.success("Service added & revalidated");
+      }
+      resetServiceForm();
       router.refresh();
     } catch {
-      toast.error("Failed to add service");
+      toast.error(editingServiceId ? "Failed to update service" : "Failed to add service");
     } finally {
       setLoading(false);
     }
@@ -318,8 +351,20 @@ export function ContentManager({
                 className="p-4 rounded-2xl bento-card flex items-start justify-between gap-3"
               >
                 <div>
-                  <div className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-white">
-                    0{idx + 1} · {s.title}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-white">
+                      0{idx + 1} · {s.title}
+                    </span>
+                    {s.price && (
+                      <span className="font-mono text-xs font-bold text-primary">
+                        {s.price}
+                      </span>
+                    )}
+                    {s.badge && (
+                      <span className="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-mono text-[10px] font-semibold">
+                        {s.badge}
+                      </span>
+                    )}
                   </div>
                   <div className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
                     {s.description}
@@ -335,22 +380,44 @@ export function ContentManager({
                     ))}
                   </div>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => handleDeleteService(s.id)}
-                  className="text-xs text-rose-500 px-2 py-1 rounded-lg hover:bg-rose-500/10 transition"
-                >
-                  ✕
-                </button>
+                <div className="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => startEditService(s)}
+                    title="Edit package"
+                    className="text-xs text-zinc-500 hover:text-primary px-2 py-1 rounded-lg hover:bg-primary/10 transition"
+                  >
+                    <Pencil className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteService(s.id)}
+                    title="Delete package"
+                    className="text-xs text-rose-500 px-2 py-1 rounded-lg hover:bg-rose-500/10 transition"
+                  >
+                    ✕
+                  </button>
+                </div>
               </div>
             ))}
           </div>
 
           <div className="p-4 sm:p-5 rounded-2xl bento-card h-fit space-y-3">
-            <h2 className="font-display text-sm font-bold text-zinc-900 dark:text-white">
-              Add Capability
-            </h2>
-            <form onSubmit={handleAddService} className="space-y-3">
+            <div className="flex items-center justify-between">
+              <h2 className="font-display text-sm font-bold text-zinc-900 dark:text-white">
+                {editingServiceId ? "Edit Service Package" : "Add Service Package"}
+              </h2>
+              {editingServiceId && (
+                <button
+                  type="button"
+                  onClick={resetServiceForm}
+                  className="text-[11px] text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+                >
+                  Cancel
+                </button>
+              )}
+            </div>
+            <form onSubmit={handleSaveService} className="space-y-3">
               <div>
                 <label className="block text-[11px] font-medium mb-1">
                   Title
@@ -360,23 +427,56 @@ export function ContentManager({
                   onChange={(e) =>
                     setServiceForm({ ...serviceForm, title: e.target.value })
                   }
-                  placeholder="e.g. Next.js MVP Engineering"
+                  placeholder="e.g. SEO Growth Pro"
                   required
                   className={inputCls}
                 />
               </div>
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label className="block text-[11px] font-medium mb-1">
+                    Price
+                  </label>
+                  <input
+                    value={serviceForm.price}
+                    onChange={(e) =>
+                      setServiceForm({ ...serviceForm, price: e.target.value })
+                    }
+                    placeholder="e.g. ₹14,999"
+                    className={inputCls}
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-medium mb-1">
+                    Badge
+                  </label>
+                  <input
+                    value={serviceForm.badge}
+                    onChange={(e) =>
+                      setServiceForm({ ...serviceForm, badge: e.target.value })
+                    }
+                    placeholder="e.g. Most Popular"
+                    className={inputCls}
+                  />
+                </div>
+              </div>
               <div>
                 <label className="block text-[11px] font-medium mb-1">
-                  Sprint Timeline
+                  Icon Key
                 </label>
-                <input
+                <select
                   value={serviceForm.icon}
                   onChange={(e) =>
                     setServiceForm({ ...serviceForm, icon: e.target.value })
                   }
-                  placeholder="2–4 Weeks"
                   className={inputCls}
-                />
+                >
+                  <option value="Bot">Bot (AI / Automation)</option>
+                  <option value="TrendingUp">TrendingUp (SEO / Growth)</option>
+                  <option value="Rocket">Rocket (Launch)</option>
+                  <option value="ShieldCheck">ShieldCheck (Security / Care)</option>
+                  <option value="Zap">Zap (General)</option>
+                </select>
               </div>
               <div>
                 <label className="block text-[11px] font-medium mb-1">
@@ -397,7 +497,7 @@ export function ContentManager({
               </div>
               <div>
                 <label className="block text-[11px] font-medium mb-1">
-                  Badges (comma separated)
+                  Included Features (comma separated)
                 </label>
                 <input
                   value={serviceForm.features}
@@ -413,7 +513,9 @@ export function ContentManager({
                 className="w-full py-2.5 rounded-xl bg-primary hover:opacity-90 text-primary-foreground text-xs font-semibold transition flex items-center justify-center gap-1.5"
               >
                 {loading && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                <span>+ Add Service</span>
+                <span>
+                  {editingServiceId ? "Save Changes" : "+ Add Service"}
+                </span>
               </button>
             </form>
           </div>

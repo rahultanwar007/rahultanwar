@@ -63,18 +63,18 @@ export interface SettingsData {
       initialSettings.hourlyRate || "₹2,500 / hr"
     );
     const [projectStartingRate, setProjectStartingRate] = useState(
-      initialSettings.projectStartingRate || "₹75,000"
+      initialSettings.projectStartingRate || "₹7,999"
     );
     const [retainerMonthlyRate, setRetainerMonthlyRate] = useState(
-      initialSettings.retainerMonthlyRate || "₹1,50,000 / mo"
+      initialSettings.retainerMonthlyRate || "₹1,499 / month"
     );
     const [advisoryWeeklyRate, setAdvisoryWeeklyRate] = useState(
-      initialSettings.advisoryWeeklyRate || "₹40,000 / week"
+      initialSettings.advisoryWeeklyRate || "₹24,999"
     );
     const [budgetOptionsStr, setBudgetOptionsStr] = useState(
       initialSettings.budgetOptions
         ? initialSettings.budgetOptions.join(", ")
-        : "₹50,000 – ₹1,50,000, ₹1,50,000 – ₹3,00,000, ₹3,00,000 – ₹5,00,000, ₹5,00,000+"
+        : "₹7,999 (Starter Launch), ₹14,999 (SEO Growth Pro), ₹24,999 (AI & Scale Engine), ₹1,499/mo (Care & Security Plan)"
     );
     const [resumeUrl, setResumeUrl] = useState(
       initialSettings.resumeUrl || null
@@ -367,7 +367,7 @@ export interface SettingsData {
                       type="text"
                       value={budgetOptionsStr}
                       onChange={(e) => setBudgetOptionsStr(e.target.value)}
-                      placeholder="₹50,000 – ₹1,50,000, ₹1,50,000 – ₹3,00,000, ₹3,00,000 – ₹5,00,000, ₹5,00,000+"
+                      placeholder="₹7,999 (Starter Launch), ₹14,999 (SEO Growth Pro), ₹24,999 (AI & Scale Engine), ₹1,499/mo (Care & Security Plan)"
                       className={inputCls}
                     />
                   </div>
