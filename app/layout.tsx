@@ -23,9 +23,34 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://tnwr.in"),
   title: "Rahul Tanwar — Executive Portfolio & Headless CMS",
   description:
     "Full-stack software engineer crafting sub-50ms distributed APIs, Next.js products, applied AI systems, and high-craft interfaces.",
+  icons: {
+    icon: [
+      {
+        url: "/icon-light.png",
+        media: "(prefers-color-scheme: light)",
+        sizes: "64x64",
+        type: "image/png",
+      },
+      {
+        url: "/icon-dark.png",
+        media: "(prefers-color-scheme: dark)",
+        sizes: "64x64",
+        type: "image/png",
+      },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [
+      {
+        url: "/apple-icon.png",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
+  },
   keywords: [
     "Rahul Tanwar",
     "Software Engineer",
