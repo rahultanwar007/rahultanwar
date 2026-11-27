@@ -14,8 +14,8 @@ const SIZE_CLASSES = {
 /**
  * Renders the primary TNWR / Rahul Tanwar brand wordmark via Next.js Image
  * Optimization (`/_next/image`) with optional SSR `<link rel="preload">`.
- * Wraps with a dark obsidian pill in Studio Light mode so white metallic strokes
- * preserve crisp contrast across both themes.
+ * Inverts luminance (while rotating hue 180deg) in light mode so white
+ * metallic strokes become deep obsidian while keeping the indigo brand accent.
  */
 export function BrandLogo({
   size = "md",
@@ -27,22 +27,19 @@ export function BrandLogo({
   className?: string;
 }) {
   return (
-    <span
+    <Image
+      src={BRAND_LOGO_URL}
+      alt="TNWR — Rahul Tanwar"
+      width={BRAND_LOGO_WIDTH}
+      height={BRAND_LOGO_HEIGHT}
+      quality={90}
+      preload={preload}
+      sizes="(max-width: 768px) 112px, 144px"
       className={cn(
-        "inline-flex items-center justify-center rounded-xl px-2.5 py-1 bg-[var(--theme-dark-bg)] border border-[var(--theme-dark-border)] shadow-xs dark:bg-transparent dark:border-transparent dark:p-0 dark:shadow-none transition-opacity group-hover:opacity-90",
+        "object-contain select-none transition-opacity group-hover:opacity-85 [filter:invert(1)_hue-rotate(180deg)_brightness(0.9)_contrast(1.15)_saturate(1.35)] dark:[filter:none]",
+        SIZE_CLASSES[size],
         className
       )}
-    >
-      <Image
-        src={BRAND_LOGO_URL}
-        alt="TNWR — Rahul Tanwar"
-        width={BRAND_LOGO_WIDTH}
-        height={BRAND_LOGO_HEIGHT}
-        quality={90}
-        preload={preload}
-        sizes="(max-width: 768px) 112px, 144px"
-        className={cn("object-contain select-none", SIZE_CLASSES[size])}
-      />
-    </span>
+    />
   );
 }
