@@ -48,10 +48,10 @@ export function getProjectAccent(category: string, slug = ""): DiagramAccent {
 
 export function ProjectDiagram({
   accent = "emerald",
-  title = "CORE ENGINE",
-  centerMetric = "24ms P99",
-  leftLabel = "EDGE API",
-  rightLabel = "CLUSTER",
+  title = "WEBSITE FLOW",
+  centerMetric = "Live Site",
+  leftLabel = "VISITOR",
+  rightLabel = "WHATSAPP",
   heightClass = "h-28",
 }: {
   accent?: DiagramAccent;
@@ -68,7 +68,7 @@ export function ProjectDiagram({
   return (
     <div
       className={`relative ${heightClass} rounded-xl overflow-hidden bg-[var(--theme-dark-bg)] border border-[var(--theme-dark-border)] flex items-center justify-center`}
-      aria-label={title ? `${title} architecture topology` : "Architecture topology"}
+      aria-label={title ? `${title} overview` : "Website flow overview"}
     >
       <svg
         className="w-full h-full"
@@ -139,7 +139,7 @@ export function ProjectDiagram({
           fontWeight="600"
           textAnchor="middle"
         >
-          CORE ENGINE
+          {title}
         </text>
         <text
           x="160"

@@ -2,33 +2,39 @@
 
 import { useState } from "react";
 import { submitInquiry, type InquiryInput } from "@/lib/actions/inquiry";
+import { PUBLIC_SERVICES } from "@/lib/content/services";
+import { IconBadge } from "@/components/site/service-icon";
+import { WhatsAppButton } from "@/components/site/whatsapp-button";
 import { toast } from "sonner";
-import { Loader2, CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Copy, Loader2, Mail } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 
-const PRESET_TYPES = [
-  "Starter Launch",
-  "SEO Growth Pro",
-  "AI & Scale Engine",
-  "Care & Security Plan",
-  "Custom / Consultation",
-];
+const SERVICE_OPTIONS = [
+  ...PUBLIC_SERVICES.map((service) => service.title),
+  "Other",
+] as const;
 
-const DEFAULT_BUDGET_OPTIONS = [
-  "₹7,999 (Starter Launch)",
-  "₹14,999 (SEO Growth Pro)",
-  "₹24,999 (AI & Scale Engine)",
-  "₹1,499/mo (Care & Security Plan)",
-];
+function resolveInitialService(initialProjectType?: string): string {
+  const fallback = PUBLIC_SERVICES[0].title;
+  if (!initialProjectType) return fallback;
 
-function matchBudgetForType(projectType: string, options: string[]): string {
-  const matched = options.find((opt) =>
-    opt.toLowerCase().includes(projectType.toLowerCase())
+  const trimmed = initialProjectType.trim().toLowerCase();
+  if (!trimmed) return fallback;
+
+  const exactOption = SERVICE_OPTIONS.find(
+    (option) => option.toLowerCase() === trimmed
   );
-  return matched || options[1] || options[0];
+  if (exactOption) return exactOption;
+
+  const bySlug = PUBLIC_SERVICES.find(
+    (service) => service.slug.toLowerCase() === trimmed
+  );
+  if (bySlug) return bySlug.title;
+
+  return fallback;
 }
 
 export function CopyEmailCard({ email }: { email: string }) {
@@ -41,39 +47,41 @@ export function CopyEmailCard({ email }: { email: string }) {
     <button
       type="button"
       onClick={handleCopy}
-      className="p-3.5 rounded-2xl bento-card text-left hover:border-primary/40 transition w-full"
+      className="p-4 rounded-2xl bento-card bento-card-interactive text-left transition w-full flex items-center justify-between gap-3"
     >
-      <div className="font-mono text-[9.5px] uppercase text-muted-foreground">
-        Direct Email
+      <div className="flex items-center gap-3 min-w-0">
+        <IconBadge icon={Mail} size="md" />
+        <div className="min-w-0">
+          <div className="font-mono text-sm uppercase text-muted-foreground">
+            Email Us Directly
+          </div>
+          <div className="text-sm font-semibold text-foreground truncate mt-0.5">
+            {email}
+          </div>
+        </div>
       </div>
-      <div className="text-xs sm:text-sm font-semibold text-foreground truncate mt-1">
-        {email}
-      </div>
+
+      <span className="inline-flex items-center gap-1.5 text-sm font-medium text-primary shrink-0">
+        <Copy className="h-4 w-4" aria-hidden="true" />
+        <span className="hidden sm:inline">Copy</span>
+      </span>
     </button>
   );
 }
 
 export function ContactForm({
-  initialProjectType = "SEO Growth Pro",
-  budgetOptions = DEFAULT_BUDGET_OPTIONS,
+  initialProjectType,
 }: {
   initialProjectType?: string;
-  budgetOptions?: string[];
 }) {
-  const activeBudgetOptions =
-    budgetOptions && budgetOptions.length > 0
-      ? budgetOptions
-      : DEFAULT_BUDGET_OPTIONS;
-  const resolvedInitialType = PRESET_TYPES.includes(initialProjectType)
-    ? initialProjectType
-    : "SEO Growth Pro";
+  const resolvedInitialType = resolveInitialService(initialProjectType);
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState<InquiryInput>({
     name: "",
     email: "",
+    phone: "",
     projectType: resolvedInitialType,
-    budget: matchBudgetForType(resolvedInitialType, activeBudgetOptions),
     message: "",
   });
 
@@ -94,7 +102,7 @@ export function ContactForm({
       }
 
       setSubmitted(true);
-      toast.success("Message sent! I'll get back to you soon.");
+      toast.success("Message sent! We will get back to you soon.");
     } catch {
       toast.error("An unexpected error occurred. Please try again.");
     } finally {
@@ -106,31 +114,38 @@ export function ContactForm({
     return (
       <div className="rounded-2xl border border-primary/25 bg-primary/10 p-6 sm:p-8 text-center space-y-4">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/20 text-primary">
-          <CheckCircle2 className="h-6 w-6" />
+          <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
         </div>
         <h3 className="font-display text-lg font-bold text-foreground">
           Message Received!
         </h3>
-        <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto">
-          Thank you for reaching out. I&apos;ll review your message and respond within 24 hours.
+        <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
+          Thanks for reaching out — we will reply within 24 hours. Want a faster
+          answer right now? Message us directly on WhatsApp.
         </p>
-        <Button
-          type="button"
-          variant="outline"
-          onClick={() => {
-            setSubmitted(false);
-            setFormData({
-              name: "",
-              email: "",
-              projectType: resolvedInitialType,
-              budget: matchBudgetForType(resolvedInitialType, activeBudgetOptions),
-              message: "",
-            });
-          }}
-          className="px-4 py-2 h-auto rounded-xl bento-card text-xs font-semibold text-foreground hover:border-primary/40 transition"
-        >
-          Send Another Message
-        </Button>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
+          <WhatsAppButton
+            message="Hi, I just sent a message through your contact form."
+            className="h-auto py-2.5 px-5 rounded-xl"
+          />
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => {
+              setSubmitted(false);
+              setFormData({
+                name: "",
+                email: "",
+                phone: "",
+                projectType: resolvedInitialType,
+                message: "",
+              });
+            }}
+            className="px-4 py-2.5 h-auto rounded-xl bento-card text-sm font-semibold text-foreground hover:border-primary/40 transition"
+          >
+            Send Another Message
+          </Button>
+        </div>
       </div>
     );
   }
@@ -141,9 +156,9 @@ export function ContactForm({
         <div>
           <Label
             htmlFor="name"
-            className="block text-[11px] font-medium text-foreground/80 mb-1"
+            className="block text-sm font-medium text-foreground/85 mb-1.5"
           >
-            Your Name *
+            Your name *
           </Label>
           <Input
             id="name"
@@ -153,42 +168,61 @@ export function ContactForm({
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             required
             disabled={loading}
-            className="w-full h-10 px-3.5 py-2.5 rounded-xl bg-background border-border text-xs sm:text-sm text-foreground focus-visible:border-primary focus-visible:ring-0"
+            className="w-full h-10 px-3.5 py-2.5 rounded-xl bg-background border-border text-sm text-foreground focus-visible:border-primary focus-visible:ring-0"
           />
         </div>
 
         <div>
           <Label
             htmlFor="contact-email"
-            className="block text-[11px] font-medium text-foreground/80 mb-1"
+            className="block text-sm font-medium text-foreground/85 mb-1.5"
           >
-            Work Email *
+            Email address *
           </Label>
           <Input
             id="contact-email"
             type="email"
-            placeholder="you@company.com"
+            placeholder="you@business.com"
             value={formData.email}
             onChange={(e) =>
               setFormData({ ...formData, email: e.target.value })
             }
             required
             disabled={loading}
-            className="w-full h-10 px-3.5 py-2.5 rounded-xl bg-background border-border text-xs sm:text-sm text-foreground focus-visible:border-primary focus-visible:ring-0"
+            className="w-full h-10 px-3.5 py-2.5 rounded-xl bg-background border-border text-sm text-foreground focus-visible:border-primary focus-visible:ring-0"
           />
         </div>
       </div>
 
       <div>
-        <span className="block text-[11px] font-medium text-foreground/80 mb-1.5">
-          Engagement Type
+        <Label
+          htmlFor="contact-phone"
+          className="block text-sm font-medium text-foreground/85 mb-1.5"
+        >
+          Phone or WhatsApp (optional)
+        </Label>
+        <Input
+          id="contact-phone"
+          type="tel"
+          autoComplete="tel"
+          placeholder="+91 98765 43210"
+          value={formData.phone ?? ""}
+          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+          disabled={loading}
+          className="w-full h-10 px-3.5 py-2.5 rounded-xl bg-background border-border text-sm text-foreground focus-visible:border-primary focus-visible:ring-0"
+        />
+      </div>
+
+      <div>
+        <span className="block text-sm font-medium text-foreground/85 mb-2">
+          Which service are you interested in?
         </span>
-        <div className="flex flex-wrap gap-1.5">
-          {PRESET_TYPES.map((t) => {
-            const active = formData.projectType === t;
+        <div className="flex flex-wrap gap-2">
+          {SERVICE_OPTIONS.map((option) => {
+            const active = formData.projectType === option;
             return (
               <Button
-                key={t}
+                key={option}
                 type="button"
                 variant="outline"
                 size="sm"
@@ -196,17 +230,16 @@ export function ContactForm({
                 onClick={() =>
                   setFormData({
                     ...formData,
-                    projectType: t,
-                    budget: matchBudgetForType(t, activeBudgetOptions),
+                    projectType: option,
                   })
                 }
-                className={`h-auto px-3 py-1.5 rounded-lg text-[11px] font-medium border transition ${
+                className={`h-auto px-3 py-1.5 rounded-lg text-sm font-medium border transition ${
                   active
                     ? "bg-primary border-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground"
                     : "bg-background border-border text-muted-foreground hover:text-foreground hover:border-primary/40"
                 }`}
               >
-                {t}
+                {option}
               </Button>
             );
           })}
@@ -215,59 +248,37 @@ export function ContactForm({
 
       <div>
         <Label
-          htmlFor="budget"
-          className="block text-[11px] font-medium text-foreground/80 mb-1"
-        >
-          Estimated Budget
-        </Label>
-        <select
-          id="budget"
-          value={formData.budget}
-          onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-          disabled={loading}
-          className="w-full px-3.5 py-2.5 rounded-xl bg-background border border-border text-xs sm:text-sm text-foreground focus:outline-none focus:border-primary"
-        >
-          {activeBudgetOptions.map((opt) => (
-            <option key={opt} value={opt}>
-              {opt}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div>
-        <Label
           htmlFor="message"
-          className="block text-[11px] font-medium text-foreground/80 mb-1"
+          className="block text-sm font-medium text-foreground/85 mb-1.5"
         >
-          Project Details *
+          How can we help? *
         </Label>
         <Textarea
           id="message"
           rows={4}
-          placeholder="Outline your project goals, stack, and target timeline..."
+          placeholder="Tell us what your business does and what you want customers to do on your website..."
           value={formData.message}
           onChange={(e) =>
             setFormData({ ...formData, message: e.target.value })
           }
           required
           disabled={loading}
-          className="w-full px-3.5 py-2.5 rounded-xl bg-background border-border text-xs sm:text-sm text-foreground focus-visible:border-primary focus-visible:ring-0 resize-none"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-background border-border text-sm text-foreground focus-visible:border-primary focus-visible:ring-0 resize-none"
         />
       </div>
 
       <Button
         type="submit"
         disabled={loading}
-        className="w-full h-10 py-2.5 px-4 rounded-xl bg-primary text-primary-foreground text-xs sm:text-sm font-semibold hover:opacity-95 transition flex items-center justify-center gap-2 disabled:opacity-60"
+        className="w-full h-10 py-2.5 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:opacity-95 transition flex items-center justify-center gap-2 disabled:opacity-60"
       >
         {loading ? (
           <>
-            <Loader2 className="h-4 w-4 animate-spin" />
-            <span>Sending Project Inquiry...</span>
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+            <span>Sending...</span>
           </>
         ) : (
-          <span>Send Project Inquiry →</span>
+          <span>Send Message</span>
         )}
       </Button>
     </form>

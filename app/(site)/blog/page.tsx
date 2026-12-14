@@ -1,11 +1,34 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getPosts, getAllTags } from "@/lib/queries/site";
+import { BRAND_NAME } from "@/lib/brand";
 import { BlogExplorer } from "@/components/site/blog-explorer";
+import { SectionHeader } from "@/components/site/section-header";
+import { WhatsAppButton } from "@/components/site/whatsapp-button";
+import { CtaStrip } from "@/components/site/cta-strip";
 
-export const metadata = {
-  title: "Engineering Blog & Notes | Rahul Tanwar",
+export const metadata: Metadata = {
+  title: `Blog & Website Guides | ${BRAND_NAME}`,
   description:
-    "Notes on systems architecture, Next.js internals, PostgreSQL scalability, and production performance.",
+    "Plain-English tips on fast websites, Google visibility, and turning visitors into WhatsApp enquiries.",
+  alternates: {
+    canonical: "/blog",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/blog",
+    siteName: BRAND_NAME,
+    title: `Blog & Website Guides | ${BRAND_NAME}`,
+    description:
+      "Plain-English tips on fast websites, Google visibility, and turning visitors into WhatsApp enquiries.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Blog & Website Guides | ${BRAND_NAME}`,
+    description:
+      "Plain-English tips on fast websites, Google visibility, and turning visitors into WhatsApp enquiries.",
+  },
 };
 
 export default function BlogPage({
@@ -14,18 +37,61 @@ export default function BlogPage({
   searchParams?: Promise<{ tag?: string }>;
 }) {
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6 md:py-12">
-      <Suspense
-        fallback={
-          <div className="space-y-4 animate-pulse">
-            <div className="h-7 w-52 bg-zinc-200 dark:bg-white/10 rounded" />
-            <div className="h-10 w-full bg-zinc-200 dark:bg-white/10 rounded-xl" />
-            <div className="h-32 bg-zinc-200 dark:bg-white/10 rounded-2xl" />
-          </div>
-        }
-      >
-        <BlogContent searchParams={searchParams} />
-      </Suspense>
+    <div>
+      {/* 1. Hero Header */}
+      <section className="border-b border-border">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 md:pt-12 md:pb-12">
+          <SectionHeader
+            as="h1"
+            eyebrow="Helpful Guides"
+            title="Blog & Website Guides"
+            intro="Plain-English tips to help customers find, trust, and message your business."
+            action={
+              <WhatsAppButton
+                message="Hi, I was reading your blog and would like a website for my business."
+                className="h-auto py-2.5 px-5 rounded-xl"
+              />
+            }
+          />
+        </div>
+      </section>
+
+      {/* 2. Guides Explorer */}
+      <section className="border-b border-border">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14">
+          <Suspense
+            fallback={
+              <div className="space-y-4 animate-pulse">
+                <div className="h-10 w-full bg-muted rounded-xl" />
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="h-72 bg-muted rounded-2xl" />
+                  <div className="h-72 bg-muted rounded-2xl" />
+                  <div className="h-72 bg-muted rounded-2xl" />
+                </div>
+              </div>
+            }
+          >
+            <BlogContent searchParams={searchParams} />
+          </Suspense>
+        </div>
+      </section>
+
+      {/* 3. Closing WhatsApp CTA */}
+      <section>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14">
+          <CtaStrip
+            eyebrow="Ready When You Are"
+            title="Want a website that brings you more customers?"
+            description="Send a quick message on WhatsApp and tell us about your business."
+            whatsappMessage="Hi, I was reading your website guides and would like to discuss my business website."
+            primaryLabel="Chat on WhatsApp"
+            showSecondaryCta
+            secondaryLabel="See our work"
+            secondaryHref="/projects"
+            variant="dark"
+          />
+        </div>
+      </section>
     </div>
   );
 }
@@ -39,18 +105,5 @@ async function BlogContent({
   const activeTag = params?.tag;
   const [posts, tags] = await Promise.all([getPosts(), getAllTags()]);
 
-  return (
-    <div className="space-y-4">
-      <div>
-        <h1 className="font-display text-xl md:text-3xl font-extrabold text-zinc-900 dark:text-white mb-1.5">
-          Engineering Blog
-        </h1>
-        <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
-          Notes on systems architecture, Next.js internals, and performance.
-        </p>
-      </div>
-
-      <BlogExplorer posts={posts} tags={tags} initialTag={activeTag} />
-    </div>
-  );
+  return <BlogExplorer posts={posts} tags={tags} initialTag={activeTag} />;
 }

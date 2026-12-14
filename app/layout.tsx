@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
+import { BRAND_NAME, BRAND_TAGLINE, SITE_URL } from "@/lib/brand";
 import "./globals.css";
-//
 
 const inter = Inter({
   variable: "--font-inter",
@@ -23,10 +23,30 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://tnwr.in"),
-  title: "Rahul Tanwar — Executive Portfolio & Headless CMS",
+  metadataBase: new URL(SITE_URL),
+  title: `${BRAND_NAME} — ${BRAND_TAGLINE}`,
   description:
-    "Full-stack software engineer crafting sub-50ms distributed APIs, Next.js products, applied AI systems, and high-craft interfaces.",
+    "Custom business websites that load fast on every phone, get found on Google, and bring you customers.",
+  alternates: {
+    types: {
+      "application/rss+xml": "/feed.xml",
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: SITE_URL,
+    siteName: BRAND_NAME,
+    title: `${BRAND_NAME} — ${BRAND_TAGLINE}`,
+    description:
+      "Custom business websites that load fast on every phone, get found on Google, and bring you customers.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${BRAND_NAME} — ${BRAND_TAGLINE}`,
+    description:
+      "Custom business websites that load fast on every phone, get found on Google, and bring you customers.",
+  },
   icons: {
     icon: [
       {
@@ -52,15 +72,11 @@ export const metadata: Metadata = {
     ],
   },
   keywords: [
-    "Rahul Tanwar",
-    "Software Engineer",
-    "Freelance Developer",
-    "Full-Stack Developer",
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Node.js",
-    "PostgreSQL",
+    BRAND_NAME,
+    "Business Websites",
+    "Web Design India",
+    "Google Visibility",
+    "Website Support",
   ],
 };
 

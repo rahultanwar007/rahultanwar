@@ -1,7 +1,13 @@
 import { prisma } from "@/lib/prisma";
+import { BRAND_NAME, BRAND_TAGLINE, SITE_URL } from "@/lib/brand";
+import { formatPublicPost } from "@/lib/content/blog";
+
+function escapeCdata(value: string): string {
+  return value.replace(/]]>/g, "]]]]><![CDATA[>");
+}
 
 export async function GET() {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tnwr.in";
+  const baseUrl = SITE_URL;
 
   let posts: {
     title: string;
@@ -28,6 +34,7 @@ export async function GET() {
 
   const rssItemsXml = posts
     .map((post) => {
+      const display = formatPublicPost(post);
       const postUrl = `${baseUrl}/blog/${post.slug}`;
       const pubDate = post.publishedAt
         ? new Date(post.publishedAt).toUTCString()
@@ -35,10 +42,10 @@ export async function GET() {
 
       return `
     <item>
-      <title><![CDATA[${post.title}]]></title>
+      <title><![CDATA[${escapeCdata(display.title)}]]></title>
       <link>${postUrl}</link>
       <guid isPermaLink="true">${postUrl}</guid>
-      <description><![CDATA[${post.excerpt}]]></description>
+      <description><![CDATA[${escapeCdata(display.leadExcerpt)}]]></description>
       <pubDate>${pubDate}</pubDate>
     </item>`;
     })
@@ -47,9 +54,9 @@ export async function GET() {
   const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Rahul Tanwar — Engineering Articles &amp; Insights</title>
+    <title>${BRAND_NAME} — Website &amp; Growth Guides</title>
     <link>${baseUrl}/blog</link>
-    <description>Articles on Next.js, TypeScript, PostgreSQL, and full-stack software engineering.</description>
+    <description>${BRAND_TAGLINE}. Plain-English tips to help customers find, trust, and message your business.</description>
     <language>en-us</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${baseUrl}/feed.xml" rel="self" type="application/rss+xml"/>
@@ -64,4 +71,3 @@ export async function GET() {
     },
   });
 }
-

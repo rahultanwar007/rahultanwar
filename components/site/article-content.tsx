@@ -68,13 +68,13 @@ export function ArticleContent({ html }: { html: string }) {
           return (
             <div
               key={idx}
-              className="rounded-2xl bg-[var(--theme-dark-bg)] text-[var(--theme-dark-fg)] p-4 font-mono text-[11.5px] overflow-x-auto border border-[var(--theme-dark-border)] shadow-lg"
+              className="rounded-2xl bg-[var(--theme-dark-bg)] text-[var(--theme-dark-fg)] p-4 font-mono text-sm overflow-x-auto border border-[var(--theme-dark-border)] shadow-lg"
             >
-              <div className="flex items-center justify-between text-[10px] text-zinc-500 pb-2.5 mb-2.5 border-b border-[var(--theme-dark-border)]">
+              <div className="flex items-center justify-between text-sm text-zinc-500 pb-2.5 mb-2.5 border-b border-[var(--theme-dark-border)]">
                 <div className="flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-rose-500/75" />
                   <span className="w-2 h-2 rounded-full bg-primary/50" />
-                  <span className="w-2 h-2 rounded-full bg-primary/" />
+                  <span className="w-2 h-2 rounded-full bg-emerald-500/75" />
                   <span className="ml-1.5 text-[var(--theme-dark-fg)]/60">{filename}</span>
                 </div>
                 <button
@@ -95,7 +95,7 @@ export function ArticleContent({ html }: { html: string }) {
         return (
           <div
             key={idx}
-            className="prose prose-sm sm:prose-base prose-stone dark:prose-invert max-w-none prose-headings:font-display prose-headings:font-bold prose-p:text-foreground/85 prose-p:leading-relaxed prose-a:text-primary prose-code:font-mono prose-code:text-xs"
+            className="prose prose-sm sm:prose-base prose-stone dark:prose-invert max-w-none prose-headings:font-display prose-headings:font-bold prose-p:text-foreground/85 prose-p:leading-relaxed prose-a:text-primary prose-code:font-mono prose-code:text-sm"
             dangerouslySetInnerHTML={{ __html: block.content }}
           />
         );

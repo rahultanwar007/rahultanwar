@@ -34,7 +34,7 @@ export function StudioControlBar({
         <div className="inline-flex items-center p-0.5 rounded-xl bg-zinc-900 border border-white/10">
           <Link
             href="/"
-            className={`px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition-all ${
+            className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
               mode === "public"
                 ? "bg-white text-zinc-950 shadow-xs font-semibold"
                 : "text-zinc-400 hover:text-white"
@@ -44,7 +44,7 @@ export function StudioControlBar({
           </Link>
           <Link
             href="/admin"
-            className={`px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition-all flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${
               mode === "admin"
                 ? "bg-white text-zinc-950 shadow-xs font-semibold"
                 : "text-zinc-400 hover:text-white"
@@ -62,7 +62,7 @@ export function StudioControlBar({
 
         <div className="flex items-center gap-2">
           {/* Live Route Inspector */}
-          <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900/90 border border-white/10 text-[11px] font-mono text-zinc-400">
+          <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900/90 border border-white/10 text-sm font-mono text-zinc-400">
             <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
             <span className="text-zinc-500">ROUTE:</span>
             <span className="text-primary font-semibold">{pathname}</span>
@@ -76,10 +76,10 @@ export function StudioControlBar({
             onClick={() => setTheme(isDark ? "light" : "dark")}
             title="Toggle Obsidian / Studio Light"
             aria-label="Toggle Dark or Light Theme"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-200 text-xs font-medium transition active:scale-95"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-200 text-sm font-medium transition active:scale-95"
           >
             <span aria-hidden="true">{isDark ? "☾" : "☀"}</span>
-            <span className="font-mono text-[11px]">
+            <span className="font-mono text-sm">
               {isDark ? "Obsidian" : "Studio Light"}
             </span>
           </button>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { cn } from "cn";
 import {
+  BRAND_NAME,
   BRAND_LOGO_URL,
   BRAND_LOGO_WIDTH,
   BRAND_LOGO_HEIGHT,
@@ -12,7 +13,7 @@ const SIZE_CLASSES = {
 } as const;
 
 /**
- * Renders the primary TNWR / Rahul Tanwar brand wordmark via Next.js Image
+ * Renders the primary brand wordmark via Next.js Image
  * Optimization (`/_next/image`) with optional SSR `<link rel="preload">`.
  * Inverts luminance (while rotating hue 180deg) in light mode so white
  * metallic strokes become deep obsidian while keeping the indigo brand accent.
@@ -29,7 +30,7 @@ export function BrandLogo({
   return (
     <Image
       src={BRAND_LOGO_URL}
-      alt="TNWR — Rahul Tanwar"
+      alt={BRAND_NAME}
       width={BRAND_LOGO_WIDTH}
       height={BRAND_LOGO_HEIGHT}
       quality={90}

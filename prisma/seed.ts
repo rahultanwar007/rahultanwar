@@ -96,16 +96,11 @@ async function main() {
     githubUrl: "https://github.com/rahultanwar007",
     linkedinUrl: "https://linkedin.com/in/rahultanwar",
     resumeDownloads: 0,
-    hourlyRate: "₹2,500 / hr",
-    projectStartingRate: "₹7,999",
-    retainerMonthlyRate: "₹1,499 / month",
-    advisoryWeeklyRate: "₹24,999",
-    budgetOptions: [
-      "₹7,999 (Starter Launch)",
-      "₹14,999 (SEO Growth Pro)",
-      "₹24,999 (AI & Scale Engine)",
-      "₹1,499/mo (Care & Security Plan)",
-    ],
+    hourlyRate: null,
+    projectStartingRate: null,
+    retainerMonthlyRate: null,
+    advisoryWeeklyRate: null,
+    budgetOptions: [],
     defaultSeoTitle:
       "Rahul Tanwar — Full-Stack Software Engineer (Next.js, React, Laravel, PostgreSQL)",
     defaultSeoDescription:
@@ -130,10 +125,10 @@ async function main() {
       description:
         "Full Admin + AI + Local SEO — Built for multi-city service businesses, agencies, and growing brands scaling content fast.",
       icon: "Bot",
-      badge: "Most Advanced",
-      price: "₹24,999",
+      badge: null,
+      price: null,
       features: [
-        "Everything in SEO Growth Pro",
+        "Custom multi-page business website",
         "Full Admin Panel: Edit site text, services, banners & galleries without code",
         "AI SEO Assistant (BYOK): 1-click AI generator inside CMS for meta tags, outlines & FAQs",
         "Programmatic SEO: Dynamic template to auto-generate city/service landing pages with unique schemas",
@@ -146,10 +141,10 @@ async function main() {
       description:
         "Dynamic + Blog CMS — Built for small businesses & startups wanting organic Google traffic without hiring an agency.",
       icon: "TrendingUp",
-      badge: "Most Popular",
-      price: "₹14,999",
+      badge: null,
+      price: null,
       features: [
-        "Everything in Starter (up to 8 pages)",
+        "Up to 8 custom responsive pages",
         "Custom Blog CMS (easy post editor)",
         "Technical SEO Suite: Auto-updating sitemap, dynamic robots.txt, Article & FAQ Schema generator",
         "Speed Boost: Auto WebP image compression on upload + caching",
@@ -163,8 +158,8 @@ async function main() {
       description:
         "Static Website — Ideal for local shops, clinics, and solo consultants needing a fast online presence.",
       icon: "Rocket",
-      badge: "Best Value",
-      price: "₹7,999",
+      badge: null,
+      price: null,
       features: [
         "4–5 custom responsive pages",
         "Basic on-page SEO & meta tags",
@@ -178,10 +173,10 @@ async function main() {
       slug: "care-security-plan",
       title: "Care & Security Plan",
       description:
-        "Optional Monthly Add-On — For any client from Packages 1–3 who wants zero technical headaches post-launch.",
+        "Ongoing Care — For clients who want zero technical headaches post-launch.",
       icon: "ShieldCheck",
-      badge: "Add-On",
-      price: "₹1,499 / month",
+      badge: null,
+      price: null,
       features: [
         "Weekly automated database & file backups",
         "24/7 uptime & SSL monitoring",
@@ -265,25 +260,26 @@ async function main() {
   console.log(`✅ ${skillsData.length} skills seeded`);
 
   // 5. Projects (Single Flagship Client Project)
+  // TODO(owner): Add verified client outcome metrics or client quote for The Vow Atelier once shared and approved by the client.
   const projectsData = [
     {
       slug: "the-vow-atelier-ecommerce-cms",
-      title: "The Vow Atelier — Full-Stack E-Commerce Storefront & Admin CMS",
-      category: "Full-Stack",
+      title: "The Vow Atelier",
+      category: "Online Store & Custom Orders",
       summary:
-        "Full-stack luxury bouquet storefront, 4-step interactive custom-order configurator, and role-protected admin CMS/CRM built with Next.js 16, React 19, TypeScript, PostgreSQL, Drizzle ORM, NextAuth v5, and Cloudinary.",
+        "Custom bouquet shop where visitors build bespoke orders in four steps and send them straight to WhatsApp.",
       content: `
-        <h2>01 // Problem Statement</h2>
-        <p>The Vow Atelier, a handcrafted satin-ribbon bouquet studio, relied on manual catalog sharing and unstructured chat messages to collect custom order specifications, pricing preferences, and delivery notes—leading to slow response cycles and lost enquiries.</p>
-        <h2>02 // Architecture &amp; Technical Highlights</h2>
-        <p>Engineered a full-stack e-commerce storefront and admin CMS/CRM spanning ~5,860+ lines of TypeScript, TSX, and CSS across 67 source files, 8 Zod v4-validated REST API route handlers, 4 normalized PostgreSQL tables with Drizzle ORM, and 15 custom Radix/Tailwind v4 UI primitives.</p>
+        <h2>The Challenge</h2>
+        <p>The Vow Atelier, a handcrafted satin-ribbon bouquet studio, relied on manual catalog sharing and scattered chat messages to collect custom order choices, bouquet size preferences, and delivery notes—leading to slow replies and missed customer enquiries.</p>
+        <h2>What We Built</h2>
+        <p>We built a fast online bouquet shop and one simple place to manage everything, so shoppers can customize orders on any screen and send ready-to-confirm requests straight to WhatsApp.</p>
         <ul>
-          <li><strong>4-Step Bespoke Bouquet Configurator:</strong> Guided shoppers through occasion selection, curated color palette swatches, bouquet size tiers (7 to 50+ roses), and personalized calligraphy notes with live summary previews and fault-tolerant dual-channel lead capture (PostgreSQL persistence + pre-filled WhatsApp order handoff).</li>
-          <li><strong>Split Edge/Node NextAuth v5 Security:</strong> Separated Edge-safe JWT middleware config (<code>auth.config.ts</code>) from Node-runtime Drizzle/<code>bcryptjs</code> verification (<code>auth.ts</code>), paired with defense-in-depth session checks on all mutating endpoints.</li>
-          <li><strong>6-Stage Order CRM &amp; Cloud Media Pipeline:</strong> Built a protected <code>/admin</code> portal featuring real-time SQL KPI aggregations, inline category editing, parallel drag-and-drop Cloudinary v2 multi-image uploads behind a Strategy-pattern storage interface (S3-ready) with remote asset cleanup, and an interactive 6-stage order enquiry lifecycle (<code>new</code> → <code>read</code> → <code>confirmed</code> → <code>shipped</code> → <code>delivered</code> | <code>cancelled</code>).</li>
+          <li><strong>Guided 4-Step Bouquet Builder:</strong> Shoppers pick an occasion, choose curated ribbon colours, select a bouquet size, and add a personal card note with a live summary preview.</li>
+          <li><strong>Instant WhatsApp Order Handoff:</strong> Every enquiry saves automatically and opens a pre-filled WhatsApp message for the studio.</li>
+          <li><strong>Simple Order &amp; Photo Management:</strong> A private editing area protected from spam and hackers lets the owner update photos, edit categories, and track every order from first enquiry to delivery.</li>
         </ul>
-        <h2>03 // Execution &amp; Results</h2>
-        <p>Delivered zero-downtime user journeys using React Server Components with <code>&lt;Suspense&gt;</code> streaming, Embla touch/keyboard image carousels with per-product ambient CSS theming, graceful static catalog fallback when the database is unreachable, and seamless WhatsApp commerce continuity.</p>
+        <h2>Day-to-Day Result</h2>
+        <p>Pages open instantly on every phone, the studio updates bouquet photos in minutes without calling a developer, and every customer enquiry stays organised in one place.</p>
       `,
       techStack: [
         "Next.js 16",
@@ -295,16 +291,15 @@ async function main() {
         "Tailwind CSS v4",
         "Cloudinary",
       ],
-      metrics: "4-Step Configurator · 6-Stage Order CRM",
+      metrics: "4-Step Bouquet Builder · Instant WhatsApp Orders",
       featured: true,
       status: "PUBLISHED",
       order: 1,
       liveUrl: "https://thevowatelier.in",
       repoUrl: null,
-      seoTitle:
-        "The Vow Atelier — Full-Stack E-Commerce Storefront & Admin CMS",
+      seoTitle: "The Vow Atelier — Client Case Study",
       seoDescription:
-        "Case study on building The Vow Atelier with Next.js 16, React 19, PostgreSQL, Drizzle ORM, NextAuth v5, Cloudinary, and a 4-step custom bouquet configurator.",
+        "How a guided 4-step bouquet builder and instant WhatsApp orders helped The Vow Atelier organize custom customer enquiries.",
       publishedAt: new Date("2026-10-20T10:00:00Z"),
     },
   ];
@@ -393,13 +388,14 @@ async function main() {
   }
   console.log(`✅ ${testimonials.length} testimonial seeded`);
 
-  // 8. Engineering Blog Posts & Tags
+  // 8. Website Guides & Tags
   const tagSpecs = [
-    { slug: "architecture", name: "Architecture" },
-    { slug: "distributed-systems", name: "Distributed Systems" },
-    { slug: "nextjs", name: "Next.js" },
-    { slug: "performance", name: "Performance" },
-    { slug: "web-development", name: "Web Development" },
+    { slug: "orders-enquiries", name: "Orders & Enquiries" },
+    { slug: "whatsapp-leads", name: "WhatsApp Leads" },
+    { slug: "easy-updates", name: "Easy Updates" },
+    { slug: "safety-care", name: "Safety & Care" },
+    { slug: "fast-websites", name: "Fast Websites" },
+    { slug: "google-visibility", name: "Google Visibility" },
   ];
 
   const tagMap = new Map<string, string>();
@@ -415,89 +411,87 @@ async function main() {
   const postsData = [
     {
       slug: "fault-tolerant-hybrid-commerce-nextjs-drizzle-whatsapp",
-      title:
-        "Architecting Fault-Tolerant E-Commerce Funnels with Next.js 16, Drizzle ORM & WhatsApp Handoff",
+      title: "How WhatsApp order handoff prevents lost customer leads",
       excerpt:
-        "How combining PostgreSQL enquiry persistence, Suspense-streamed catalogs with static fallbacks, and pre-filled WhatsApp briefs ensures zero lost customer leads.",
+        "Save every custom order enquiry and hand shoppers straight to your WhatsApp.",
       contentHtml: `
-        <h2>Never Dropping a Customer Lead</h2>
-        <p>For bespoke storefronts, transient database hiccups or cold starts should never block a shopper from placing a custom order. In The Vow Atelier configurator, enquiries are first validated with Zod v4 and persisted to PostgreSQL via Drizzle ORM, while always degrading gracefully to a structured WhatsApp order handoff.</p>
-        <h2>Dual-Channel Submission Flow</h2>
-        <pre><code class="language-ts">try {
-  await fetch("/api/enquiries", {
-    method: "POST",
-    body: JSON.stringify(orderPayload),
-  });
-} catch {
-  // Graceful degradation: preserve lead capture via WhatsApp even if DB write fails
-} finally {
-  window.open(buildWhatsAppOrderUrl(orderPayload), "_blank");
-}</code></pre>
-        <h2>Streaming with Graceful Catalog Fallbacks</h2>
-        <p>Wrapping the async product query in a React <code>&lt;Suspense&gt;</code> boundary lets the hero and brand story render immediately while database items stream in—with an automatic fallback dataset if PostgreSQL is unreachable.</p>
-      `,
-      readingTime: "4 min read",
-      status: "PUBLISHED",
-      views: 0,
-      likes: 0,
-      seoTitle:
-        "Fault-Tolerant E-Commerce Funnels with Next.js 16 & Drizzle ORM",
-      seoDescription:
-        "Designing resilient custom-order configurators with Next.js 16 Suspense streaming, PostgreSQL Drizzle persistence, and WhatsApp commerce fallbacks.",
-      publishedAt: new Date("2026-10-25T10:00:00Z"),
-      tags: ["Architecture", "Next.js"],
-    },
-    {
-      slug: "nextjs-edge-compatible-auth-pluggable-cloud-storage",
-      title:
-        "Edge-Compatible NextAuth v5 & Strategy-Pattern Cloud Storage in Next.js App Router",
-      excerpt:
-        "Splitting Edge middleware auth from Node database drivers and isolating Cloudinary v2 behind an S3-ready storage interface.",
-      contentHtml: `
-        <h2>Splitting Edge and Node Auth Configurations</h2>
-        <p>Edge middleware cannot bundle Node-native dependencies such as <code>pg</code> or <code>bcryptjs</code>. By keeping stateless JWT authorization callbacks in <code>auth.config.ts</code> and extending them in <code>auth.ts</code> for Node API routes, protected <code>/admin/*</code> routes stay fast and secure.</p>
-        <h2>Zero-Lock-In Media Uploads</h2>
-        <pre><code class="language-ts">export interface StorageProvider {
-  upload(buffer: Buffer, filename: string): Promise&lt;{ url: string; publicId: string }&gt;;
-  delete(publicId: string): Promise&lt;void&gt;;
-}</code></pre>
-        <p>Storing both the CDN <code>url</code> and provider <code>publicId</code> lets admins upload auto-optimized WebP assets in parallel and cleanly delete remote cloud objects when products are updated.</p>
-      `,
-      readingTime: "4 min read",
-      status: "PUBLISHED",
-      views: 0,
-      likes: 0,
-      seoTitle:
-        "Edge-Compatible NextAuth v5 & Strategy-Pattern Cloud Storage",
-      seoDescription:
-        "Practical patterns for splitting Edge NextAuth v5 config and decoupling Cloudinary/S3 media uploads in Next.js App Router.",
-      publishedAt: new Date("2026-11-05T10:00:00Z"),
-      tags: ["Architecture", "Web Development"],
-    },
-    {
-      slug: "building-production-ready-web-applications-with-nextjs",
-      title:
-        "Building Production-Ready Web Applications with Next.js & Type-Safe APIs",
-      excerpt:
-        "A practical guide on structuring scalable full-stack applications with Next.js 16, App Router, caching patterns, and database best practices.",
-      contentHtml: `
-        <h2>Introduction</h2>
-        <p>Building high-performing web applications in modern production environments demands clean architecture, solid database schemas, and intelligent caching.</p>
-        <h2>Why Next.js App Router?</h2>
-        <p>The App Router unlocks React Server Components (RSC), allowing data fetching directly on the server without shipping bulky client JavaScript bundles.</p>
-        <h2>Database Integrity with Prisma &amp; Drizzle</h2>
-        <p>Using schema-first ORMs with PostgreSQL provides end-to-end type safety, reliable migrations, and predictable runtime queries.</p>
+        <h2>Why shoppers drop off before messaging you</h2>
+        <p>When customers have to type out sizes, colours, and delivery dates from scratch, many close the tab and leave. A guided order picker lets them tap their choices in seconds on any phone.</p>
+        <h2>Save the enquiry and open WhatsApp together</h2>
+        <p>The best order flow records every customer request in one simple place first, then opens WhatsApp with a pre-filled message. Even on a slow mobile connection, you never lose a lead.</p>
+        <ul>
+          <li>Customers see a clear summary of what they picked before sending</li>
+          <li>Every customer enquiry stays organised in one place for your team</li>
+          <li>You reply faster on WhatsApp because all the details are already there</li>
+        </ul>
+        <h2>Make ordering effortless on every phone</h2>
+        <p>Most local shoppers tap your link from Instagram or Google on their phones. Pages that open instantly and hand straight over to WhatsApp turn casual visitors into real orders.</p>
       `,
       readingTime: "3 min read",
       status: "PUBLISHED",
       views: 0,
       likes: 0,
-      seoTitle:
-        "Building Production-Ready Web Applications with Next.js",
+      seoTitle: "How WhatsApp Order Handoff Prevents Lost Customer Leads",
       seoDescription:
-        "A practical guide on structuring scalable full-stack applications with Next.js 16, App Router, caching patterns, and database best practices.",
+        "Save every custom order enquiry automatically and hand shoppers straight to your WhatsApp with their choices filled in.",
+      publishedAt: new Date("2026-10-25T10:00:00Z"),
+      tags: ["Orders & Enquiries", "WhatsApp Leads"],
+    },
+    {
+      slug: "nextjs-edge-compatible-auth-pluggable-cloud-storage",
+      title: "Keep your website fast, safe, and updated",
+      excerpt:
+        "Protect your editing panel from spam and keep product photos loading fast.",
+      contentHtml: `
+        <h2>Update text and photos without waiting on a developer</h2>
+        <p>Your business changes every week with new work, seasonal offers, and fresh photos. You should be able to publish posts and update pages yourself in minutes from one simple place.</p>
+        <h2>Fast photos on every customer screen</h2>
+        <p>Large phone photos can slow a website down when uploaded raw. Automatic image resizing keeps your gallery crisp while every page loads fast on every phone.</p>
+        <ul>
+          <li>One simple place to manage everything from laptop or phone</li>
+          <li>Protected from spam and hackers around the clock</li>
+          <li>We keep it updated, backed up, and online so nothing breaks</li>
+        </ul>
+        <h2>Peace of mind while you run your business</h2>
+        <p>When your login is locked down and backups run automatically, you can post updates with confidence and stay focused on serving customers.</p>
+      `,
+      readingTime: "3 min read",
+      status: "PUBLISHED",
+      views: 0,
+      likes: 0,
+      seoTitle: "Keep Your Website Fast, Safe, and Easy to Update",
+      seoDescription:
+        "Keep your editing area protected from spam and hackers while photos load fast on every customer phone.",
+      publishedAt: new Date("2026-11-05T10:00:00Z"),
+      tags: ["Easy Updates", "Safety & Care"],
+    },
+    {
+      slug: "building-production-ready-web-applications-with-nextjs",
+      title: "What makes a modern business website open instantly",
+      excerpt:
+        "Simple habits that help your pages load fast on every customer phone.",
+      contentHtml: `
+        <h2>First impressions happen in the first two seconds</h2>
+        <p>Visitors tapping your link from Google or WhatsApp decide right away whether to stay. When pages open instantly and look great on any screen, people trust your business immediately.</p>
+        <h2>Clear structure helps customers find you on Google</h2>
+        <p>Search engines reward websites that load fast on every phone and answer customer questions clearly. Clean headings and helpful service pages bring steady local enquiries month after month.</p>
+        <ul>
+          <li>Pages open instantly even on everyday mobile networks</li>
+          <li>Looks great on any screen with clear WhatsApp buttons</li>
+          <li>Customers find you on Google when searching for what you offer</li>
+        </ul>
+        <h2>Turn every visit into a conversation</h2>
+        <p>A fast website does one job well: show visitors how you help and make it effortless to message you on WhatsApp.</p>
+      `,
+      readingTime: "3 min read",
+      status: "PUBLISHED",
+      views: 0,
+      likes: 0,
+      seoTitle: "What Makes a Modern Business Website Open Instantly",
+      seoDescription:
+        "Simple habits that make your business pages open instantly, look great on any screen, and earn customer trust.",
       publishedAt: new Date("2026-09-15T10:00:00Z"),
-      tags: ["Web Development", "Next.js"],
+      tags: ["Fast Websites", "Google Visibility"],
     },
   ];
 

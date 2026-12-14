@@ -7,28 +7,29 @@ import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { BrandLogo } from "@/components/site/brand-logo";
-import { ArrowUpRight, FileDown, Mail } from "lucide-react";
+import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
+import {
+  BRAND_NAME,
+  BRAND_SOCIALS,
+  BRAND_TAGLINE,
+  CONTACT_EMAIL,
+} from "@/lib/brand";
+import { getWhatsAppUrl, isExternalWhatsAppUrl } from "@/lib/whatsapp";
+import { PUBLIC_SERVICES } from "@/lib/content/services";
 
 const EXPLORE_LINKS = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
   { label: "Services", href: "/services" },
-  { label: "Engineering Blog", href: "/blog" },
+  { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
-const PACKAGE_LINKS = [
-  { label: "AI & Scale Engine", price: "₹24,999" },
-  { label: "SEO Growth Pro", price: "₹14,999" },
-  { label: "Starter Launch", price: "₹7,999" },
-  { label: "Care & Security Plan", price: "₹1,499/mo" },
-];
-
 export function Footer({
-  email = process.env.NEXT_PUBLIC_EMAIL || "rahul@tnwr.in",
-  githubUrl = "https://github.com/rahultanwar007",
-  linkedinUrl = "https://linkedin.com/in/rahultanwar",
+  email = CONTACT_EMAIL,
+  githubUrl = BRAND_SOCIALS.github,
+  linkedinUrl = BRAND_SOCIALS.linkedin,
 }: {
   email?: string;
   githubUrl?: string;
@@ -36,6 +37,11 @@ export function Footer({
 }) {
   const [subEmail, setSubEmail] = useState("");
   const [subscribing, setSubscribing] = useState(false);
+
+  const whatsappHref = getWhatsAppUrl(
+    "Hi, I'd like to discuss a website for my business."
+  );
+  const isExternalWhatsApp = isExternalWhatsAppUrl(whatsappHref);
 
   async function handleSubscribe() {
     const trimmed = subEmail.trim();
@@ -66,18 +72,18 @@ export function Footer({
         {/* Newsletter Banner */}
         <div className="rounded-2xl bento-card p-4 sm:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-3.5 md:gap-8">
           <div>
-            <div className="font-mono text-[10px] uppercase tracking-widest text-primary mb-1">
+            <div className="font-mono text-sm uppercase tracking-widest text-primary mb-1">
               Newsletter
             </div>
-            <div className="font-display text-sm sm:text-base font-bold text-foreground">
-              Engineering &amp; Product Notes
+            <div className="font-display text-base font-bold text-foreground">
+              Website &amp; Growth Tips
             </div>
-            <p className="text-[11px] sm:text-xs text-muted-foreground mt-0.5 leading-relaxed">
-              Practical articles on full-stack architecture, performance, and technical SEO. Zero noise.
+            <p className="text-sm text-muted-foreground mt-0.5 leading-relaxed">
+              Short, plain-English tips to help your website bring in more customers.
             </p>
           </div>
 
-          <div className="flex flex-col xs:flex-row sm:flex-row gap-2 w-full md:max-w-sm shrink-0">
+          <div className="flex flex-col sm:flex-row gap-2 w-full md:max-w-sm shrink-0">
             <Input
               type="text"
               inputMode="email"
@@ -92,13 +98,13 @@ export function Footer({
               placeholder="you@domain.com"
               aria-label="Newsletter email address"
               disabled={subscribing}
-              className="flex-1 min-w-0 h-10 px-3.5 py-2 rounded-xl bg-background border-border text-xs text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-0"
+              className="flex-1 min-w-0 h-10 px-3.5 py-2 rounded-xl bg-background border-border text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-0"
             />
             <Button
               type="button"
               onClick={handleSubscribe}
               disabled={subscribing}
-              className="w-full sm:w-auto shrink-0 h-10 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-semibold hover:opacity-90 transition disabled:opacity-60"
+              className="w-full sm:w-auto shrink-0 h-10 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition disabled:opacity-60"
             >
               {subscribing ? "Saving..." : "Subscribe"}
             </Button>
@@ -111,61 +117,72 @@ export function Footer({
           <div className="md:col-span-5 space-y-3.5">
             <Link
               href="/"
-              aria-label="Rahul Tanwar — Home"
+              aria-label={`${BRAND_NAME} — Home`}
               className="inline-flex items-center group"
             >
               <BrandLogo size="md" />
             </Link>
-            <p className="text-xs text-muted-foreground leading-relaxed max-w-sm">
-              Full-Stack Software Engineer building scalable web platforms,
-              custom CMS/CRM systems, and SEO-first websites for businesses.
+            <p className="text-sm text-muted-foreground leading-relaxed max-w-sm">
+              {BRAND_TAGLINE} — built fast, easy to manage, and ready for Google.
             </p>
 
-            {/* Symmetrical 2x2 grid on mobile, clean wrapped row on desktop */}
-            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 pt-1">
+            {/* Contact & social links */}
+            <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 pt-1">
+              {isExternalWhatsApp ? (
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center sm:justify-start gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl bento-card bento-card-interactive text-sm font-medium text-foreground"
+                >
+                  <MessageCircle className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+                  <span>Chat on WhatsApp</span>
+                </a>
+              ) : (
+                <Link
+                  href={whatsappHref}
+                  className="inline-flex items-center justify-center sm:justify-start gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl bento-card bento-card-interactive text-sm font-medium text-foreground"
+                >
+                  <MessageCircle className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+                  <span>Chat on WhatsApp</span>
+                </Link>
+              )}
               <a
                 href={`mailto:${email}`}
-                className="inline-flex items-center justify-center sm:justify-start gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl bento-card bento-card-interactive text-xs font-medium text-foreground min-w-0"
+                className="inline-flex items-center justify-center sm:justify-start gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl bento-card bento-card-interactive text-sm font-medium text-foreground min-w-0"
               >
-                <Mail className="h-3.5 w-3.5 text-primary shrink-0" />
+                <Mail className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
                 <span className="truncate">{email}</span>
-              </a>
-              <a
-                href="/api/resume"
-                className="inline-flex items-center justify-center sm:justify-start gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl bento-card bento-card-interactive text-xs font-medium text-foreground"
-              >
-                <FileDown className="h-3.5 w-3.5 text-primary shrink-0" />
-                <span>Resume PDF</span>
               </a>
               <a
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="inline-flex items-center justify-center sm:justify-start gap-1 px-3 py-2 sm:py-1.5 rounded-xl bento-card bento-card-interactive text-xs font-medium text-muted-foreground hover:text-foreground"
+                className="inline-flex items-center justify-center sm:justify-start gap-1 px-3 py-2 sm:py-1.5 rounded-xl bento-card bento-card-interactive text-sm font-medium text-muted-foreground hover:text-foreground"
               >
                 <span>GitHub</span>
-                <ArrowUpRight className="h-3 w-3 shrink-0" />
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </a>
               <a
                 href={linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="inline-flex items-center justify-center sm:justify-start gap-1 px-3 py-2 sm:py-1.5 rounded-xl bento-card bento-card-interactive text-xs font-medium text-muted-foreground hover:text-foreground"
+                className="inline-flex items-center justify-center sm:justify-start gap-1 px-3 py-2 sm:py-1.5 rounded-xl bento-card bento-card-interactive text-sm font-medium text-muted-foreground hover:text-foreground"
               >
                 <span>LinkedIn</span>
-                <ArrowUpRight className="h-3 w-3 shrink-0" />
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          {/* Site Navigation — 2-col compact grid on mobile, stacked column on desktop */}
+          {/* Site Navigation */}
           <div className="md:col-span-3 space-y-2.5 md:space-y-3 pt-2 md:pt-0 border-t border-border/60 md:border-t-0">
-            <div className="font-mono text-[10.5px] uppercase tracking-widest text-muted-foreground">
+            <div className="font-mono text-sm uppercase tracking-widest text-muted-foreground">
               Explore
             </div>
-            <ul className="grid grid-cols-2 md:grid-cols-1 gap-x-4 gap-y-2 text-xs">
+            <ul className="grid grid-cols-2 md:grid-cols-1 gap-x-4 gap-y-2 text-sm">
               {EXPLORE_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
@@ -179,22 +196,19 @@ export function Footer({
             </ul>
           </div>
 
-          {/* Packages Quick Links — crisp touch cards on mobile, sleek rows on desktop */}
+          {/* Services Quick Links */}
           <div className="md:col-span-4 space-y-2.5 md:space-y-3 pt-2 md:pt-0 border-t border-border/60 md:border-t-0">
-            <div className="font-mono text-[10.5px] uppercase tracking-widest text-muted-foreground">
-              Packages
+            <div className="font-mono text-sm uppercase tracking-widest text-muted-foreground">
+              Services
             </div>
-            <ul className="grid grid-cols-1 gap-2 md:gap-2 text-xs">
-              {PACKAGE_LINKS.map((pkg) => (
-                <li key={pkg.label}>
+            <ul className="grid grid-cols-1 gap-2 text-sm">
+              {PUBLIC_SERVICES.map((service) => (
+                <li key={service.slug}>
                   <Link
-                    href={`/contact?type=${encodeURIComponent(pkg.label)}`}
-                    className="flex items-center justify-between gap-2 px-3 py-2 md:p-0 rounded-xl md:rounded-none bg-background/70 md:bg-transparent border border-border/70 md:border-0 hover:border-primary/40 text-foreground/85 hover:text-primary transition-colors group"
+                    href={`/services#${service.slug}`}
+                    className="inline-flex py-0.5 text-foreground/85 hover:text-primary transition-colors"
                   >
-                    <span className="font-medium md:font-normal">{pkg.label}</span>
-                    <span className="font-mono text-[11px] font-semibold md:font-normal text-primary md:text-muted-foreground group-hover:text-primary transition-colors">
-                      {pkg.price}
-                    </span>
+                    {service.title}
                   </Link>
                 </li>
               ))}
@@ -203,15 +217,27 @@ export function Footer({
         </div>
 
         {/* Bottom Copyright & CTA */}
-        <div className="pt-5 border-t border-border flex flex-col items-center text-center sm:flex-row sm:text-left sm:justify-between gap-2.5 text-[11px] text-muted-foreground">
-          <span>© 2026 Rahul Tanwar · All rights reserved.</span>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
-          >
-            <span>Start a project</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
+        <div className="pt-5 border-t border-border flex flex-col items-center text-center sm:flex-row sm:text-left sm:justify-between gap-2.5 text-sm text-muted-foreground">
+          <span>© 2026 {BRAND_NAME}. All rights reserved.</span>
+          {isExternalWhatsApp ? (
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+            >
+              <span>Chat on WhatsApp</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          ) : (
+            <Link
+              href={whatsappHref}
+              className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+            >
+              <span>Chat on WhatsApp</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          )}
         </div>
       </div>
     </footer>

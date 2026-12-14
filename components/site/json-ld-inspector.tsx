@@ -18,14 +18,14 @@ export function JsonLdInspector({
         <button
           type="button"
           onClick={() => setOpen((prev) => !prev)}
-          className="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-white/[0.06] border border-zinc-200/70 dark:border-white/10 font-mono text-[11px] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition"
+          className="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-white/[0.06] border border-zinc-200/70 dark:border-white/10 font-mono text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition"
         >
           {"{ }"} {type}
         </button>
       </div>
 
       {open && (
-        <pre className="p-3.5 rounded-xl bg-zinc-950 text-primary font-mono text-[11px] border border-white/10 overflow-x-auto fade-slide">
+        <pre className="p-3.5 rounded-xl bg-zinc-950 text-primary font-mono text-sm border border-white/10 overflow-x-auto fade-slide">
           {JSON.stringify(schema, null, 2)}
         </pre>
       )}
@@ -43,7 +43,7 @@ export function ShareArticleButton({ url }: { url: string }) {
     <button
       type="button"
       onClick={handleCopy}
-      className="font-mono text-xs text-primary font-semibold hover:underline"
+      className="font-mono text-sm text-primary font-semibold hover:underline"
     >
       Share ↗
     </button>

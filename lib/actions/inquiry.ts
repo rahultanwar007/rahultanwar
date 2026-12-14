@@ -7,12 +7,18 @@ import { prisma } from "@/lib/prisma";
 import { checkContactFormRateLimit } from "@/lib/rate-limit";
 import { Resend } from "resend";
 import { env, SITE_EMAIL } from "@/lib/env";
+import { BRAND_NAME } from "@/lib/brand";
 
 const inquirySchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters").max(100),
   email: z.string().email("Please enter a valid email address"),
-  projectType: z.string().min(1, "Please select a project type"),
-  budget: z.string().min(1, "Please select a budget range"),
+  phone: z
+    .string()
+    .trim()
+    .max(40, "Phone or WhatsApp number must be 40 characters or fewer")
+    .optional(),
+  projectType: z.string().min(1, "Please select a service"),
+  budget: z.string().optional(),
   message: z.string().min(10, "Message must be at least 10 characters").max(2000),
   turnstileToken: z.string().optional(),
 });
@@ -54,7 +60,15 @@ export async function submitInquiry(
     };
   }
 
-  const { name, email, projectType, budget, message } = validation.data;
+  const { name, email, phone, projectType, budget, message } = validation.data;
+  const normalizedBudget = budget?.trim() || null;
+  const normalizedPhone = phone
+    ? phone.replace(/[\r\n]+/g, " ").trim() || null
+    : null;
+  const storedMessage =
+    normalizedPhone && !message.startsWith("Phone/WhatsApp:")
+      ? `Phone/WhatsApp: ${normalizedPhone}\n\n${message}`
+      : message;
 
   // 3. Save to database
   try {
@@ -63,8 +77,8 @@ export async function submitInquiry(
         name,
         email,
         projectType,
-        budget,
-        message,
+        budget: normalizedBudget,
+        message: storedMessage,
         status: "NEW",
         ipHash: clientIp,
       },
@@ -79,12 +93,22 @@ export async function submitInquiry(
         const resend = new Resend(
           env.RESEND_API_KEY || process.env.RESEND_API_KEY
         );
+        const emailLines = [
+          `Name: ${name}`,
+          `Email: ${email}`,
+          ...(normalizedPhone ? [`Phone/WhatsApp: ${normalizedPhone}`] : []),
+          `Service: ${projectType}`,
+          ...(normalizedBudget ? [`Budget: ${normalizedBudget}`] : []),
+          "",
+          "Message:",
+          storedMessage,
+        ];
         await resend.emails.send({
-          from: "Portfolio Contact <onboarding@resend.dev>",
+          from: `${BRAND_NAME} Contact <onboarding@resend.dev>`,
           to: SITE_EMAIL,
           replyTo: email,
           subject: `New Inquiry from ${name} (${projectType})`,
-          text: `Name: ${name}\nEmail: ${email}\nProject Type: ${projectType}\nBudget: ${budget}\n\nMessage:\n${message}`,
+          text: emailLines.join("\n"),
         });
       } catch (emailErr) {
         console.warn("[inquiry] Resend email failed:", emailErr);

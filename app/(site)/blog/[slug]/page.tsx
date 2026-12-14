@@ -1,17 +1,26 @@
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
 import { connection } from "next/server";
 import { cacheLife, cacheTag } from "next/cache";
+import { ArrowLeft } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getPosts, getPostBySlug } from "@/lib/queries/site";
 import { incrementPostView, getPostLikes } from "@/lib/views";
+import { BRAND_NAME, OWNER_NAME, SITE_URL } from "@/lib/brand";
+import {
+  formatPublicPost,
+  getBlogPostWhatsAppMessage,
+  isUnoptimizedBlogImageSrc,
+} from "@/lib/content/blog";
 import { LikeButton } from "@/components/site/like-button";
 import { ArticleJsonLd } from "@/components/site/json-ld";
 import { ShareArticleButton } from "@/components/site/json-ld-inspector";
 import { ReadingProgress } from "@/components/site/reading-progress";
 import { ArticleContent } from "@/components/site/article-content";
+import { CtaStrip } from "@/components/site/cta-strip";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 
@@ -35,16 +44,40 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getPostBySlug(slug);
 
-  if (!post) return { title: "Post Not Found" };
+  if (!post) return { title: "Article Not Found" };
+
+  const display = formatPublicPost(post);
 
   return {
-    title: `${post.seoTitle || post.title} | Rahul Tanwar`,
-    description: post.seoDescription || post.excerpt,
+    title: `${display.seoTitle} | ${BRAND_NAME}`,
+    description: display.seoDescription,
+    alternates: {
+      canonical: `/blog/${post.slug}`,
+    },
     openGraph: {
-      title: post.title,
-      description: post.excerpt,
+      title: display.title,
+      description: display.leadExcerpt,
+      url: `/blog/${post.slug}`,
+      siteName: BRAND_NAME,
+      locale: "en_US",
       type: "article",
       publishedTime: post.publishedAt?.toISOString(),
+      ...(post.coverMedia?.url
+        ? {
+            images: [
+              {
+                url: post.coverMedia.url,
+                alt: display.imageAlt,
+              },
+            ],
+          }
+        : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: display.title,
+      description: display.leadExcerpt,
+      ...(post.coverMedia?.url ? { images: [post.coverMedia.url] } : {}),
     },
   };
 }
@@ -55,30 +88,18 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tnwr.in";
+  const baseUrl = SITE_URL;
 
   return (
     <>
       <ReadingProgress />
-      <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6 md:py-12 space-y-5">
+      <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 md:py-12 space-y-6">
         <Link
           href="/blog"
-          className="hidden md:inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground mb-2 transition"
+          className="hidden md:inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition"
         >
-          <svg
-            className="w-3.5 h-3.5"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M19 12H5m7-7l-7 7 7 7"
-            />
-          </svg>
-          <span>Back to Engineering Blog</span>
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <span>All guides &amp; articles</span>
         </Link>
 
         <PostHeader slug={slug} baseUrl={baseUrl} />
@@ -98,11 +119,33 @@ export default async function BlogPostPage({
         <PostBodyContent slug={slug} />
 
         {/* Author & Share Bar */}
-        <div className="pt-4 border-t border-border flex items-center justify-between text-[11px] font-mono text-muted-foreground">
-          <span>Written by Rahul Tanwar</span>
+        <div className="pt-5 border-t border-border flex items-center justify-between gap-3 text-sm text-muted-foreground">
+          <span>
+            Written by{" "}
+            <strong className="font-semibold text-foreground">
+              {OWNER_NAME}
+            </strong>
+          </span>
           <ShareArticleButton url={`${baseUrl}/blog/${slug}`} />
         </div>
       </article>
+
+      {/* Closing WhatsApp CTA */}
+      <section className="border-t border-border">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14">
+          <CtaStrip
+            eyebrow="Need Help With Your Website?"
+            title="Want a website that brings you customers?"
+            description="Send a quick message on WhatsApp and tell us about your business."
+            whatsappMessage={getBlogPostWhatsAppMessage(slug)}
+            primaryLabel="Chat on WhatsApp"
+            showSecondaryCta
+            secondaryLabel="See our work"
+            secondaryHref="/projects"
+            variant="dark"
+          />
+        </div>
+      </section>
     </>
   );
 }
@@ -123,6 +166,7 @@ async function PostHeader({
     post = await prisma.post.findUnique({
       where: { slug, status: "PUBLISHED" },
       include: {
+        coverMedia: true,
         tags: { include: { tag: true } },
       },
     });
@@ -133,6 +177,8 @@ async function PostHeader({
   if (!post) {
     notFound();
   }
+
+  const display = formatPublicPost(post);
 
   const formattedDate = post.publishedAt
     ? new Intl.DateTimeFormat("en-US", {
@@ -145,36 +191,64 @@ async function PostHeader({
   const publishedIso =
     post.publishedAt?.toISOString() || "2026-01-01T00:00:00.000Z";
 
+  const jsonLdImage = display.imageSrc.startsWith("http")
+    ? display.imageSrc
+    : `${baseUrl}${display.imageSrc}`;
+
   return (
     <>
       <ArticleJsonLd
-        title={post.title}
-        description={post.excerpt}
+        title={display.title}
+        description={display.leadExcerpt}
         publishedAt={publishedIso}
         url={`${baseUrl}/blog/${post.slug}`}
+        imageUrl={jsonLdImage}
       />
 
-      <header className="space-y-3">
-        <div className="flex flex-wrap gap-1.5">
-          {post.tags.map(({ tag }) => (
-            <Badge
-              key={tag.id}
-              variant="secondary"
-              className="h-auto px-2 py-0.5 rounded-md bg-primary/10 text-primary font-mono text-[10.5px] font-normal"
-            >
-              #{tag.name}
-            </Badge>
-          ))}
-        </div>
+      <header className="space-y-4">
+        {display.tags.length > 0 && (
+          <div className="flex flex-wrap gap-1.5">
+            {display.tags.map((tag) => (
+              <Badge
+                key={tag.slug}
+                variant="secondary"
+                className="h-auto px-3 py-0.5 rounded-full bg-primary/10 text-primary text-sm font-medium"
+              >
+                {tag.label}
+              </Badge>
+            ))}
+          </div>
+        )}
 
-        <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground leading-snug">
-          {post.title}
+        <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
+          {display.title}
         </h1>
 
-        <div className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
+        <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+          {display.leadExcerpt}
+        </p>
+
+        <div className="flex flex-wrap items-center gap-2 font-mono text-sm text-muted-foreground">
           <span>{formattedDate}</span>
-          <span>·</span>
-          <span>{post.readingTime || "4 min read"}</span>
+          <span aria-hidden="true">·</span>
+          <span>{post.readingTime || "3 min read"}</span>
+          <span aria-hidden="true">·</span>
+          <span>By {OWNER_NAME}</span>
+        </div>
+
+        <div className="rounded-2xl bento-card overflow-hidden p-2 sm:p-3">
+          <div className="rounded-xl overflow-hidden border border-border/60 bg-secondary/30 aspect-[16/10]">
+            <Image
+              src={display.imageSrc}
+              alt={display.imageAlt}
+              width={display.hasCoverPhoto ? 1200 : 800}
+              height={display.hasCoverPhoto ? 630 : 600}
+              sizes="(max-width: 768px) 100vw, 768px"
+              preload
+              unoptimized={isUnoptimizedBlogImageSrc(display.imageSrc)}
+              className="w-full h-full object-cover block"
+            />
+          </div>
         </div>
       </header>
     </>
@@ -190,7 +264,12 @@ async function PostBodyContent({ slug }: { slug: string }) {
   try {
     post = await prisma.post.findUnique({
       where: { slug, status: "PUBLISHED" },
-      select: { excerpt: true, contentHtml: true },
+      select: {
+        slug: true,
+        title: true,
+        excerpt: true,
+        contentHtml: true,
+      },
     });
   } catch {
     // DB offline
@@ -198,14 +277,9 @@ async function PostBodyContent({ slug }: { slug: string }) {
 
   if (!post) return null;
 
-  return (
-    <div className="space-y-4">
-      <p className="text-[13.5px] sm:text-[15px] font-medium text-foreground leading-relaxed">
-        {post.excerpt}
-      </p>
-      <ArticleContent html={post.contentHtml} />
-    </div>
-  );
+  const display = formatPublicPost(post);
+
+  return <ArticleContent html={display.contentHtml} />;
 }
 
 async function PostStatsHole({ slug }: { slug: string }) {
@@ -223,13 +297,13 @@ async function PostStatsHole({ slug }: { slug: string }) {
   const { likes } = await getPostLikes(slug);
 
   return (
-    <Card className="gap-0 ring-0 px-3.5 py-2.5 rounded-2xl bento-card flex flex-row items-center justify-between">
-      <div className="flex items-center gap-2 text-xs text-foreground/80">
-        <span className="w-2 h-2 rounded-full bg-primary" />
+    <Card className="gap-0 ring-0 px-4 py-2.5 rounded-2xl bento-card flex flex-row items-center justify-between">
+      <div className="flex items-center gap-2 text-sm text-foreground/80">
+        <span className="w-2 h-2 rounded-full bg-primary" aria-hidden="true" />
         <span className="font-mono font-semibold">
           {views.toLocaleString()}
         </span>
-        <span className="text-[11px] text-muted-foreground">views</span>
+        <span className="text-sm text-muted-foreground">views</span>
       </div>
 
       <LikeButton slug={slug} initialLikes={likes} />

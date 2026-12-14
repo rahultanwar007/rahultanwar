@@ -1,13 +1,37 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  ChevronDown,
+  MessageCircle,
+  SlidersHorizontal,
+  Sparkles,
+} from "lucide-react";
+import { cn } from "cn";
 import { getProjectBySlug, getProjects } from "@/lib/queries/site";
+import { BRAND_NAME, SITE_URL } from "@/lib/brand";
+import {
+  cleanProjectDomain,
+  formatPublicProject,
+  resolveProjectImageSrc,
+} from "@/lib/content/projects";
+import { optimizeScreenshotUrl } from "@/lib/screenshot";
 import { ProjectJsonLd } from "@/components/site/json-ld";
 import { ProjectArchitectureGallery } from "@/components/site/project-architecture-gallery";
-import { getProjectAccent } from "@/components/site/project-diagram";
+import { BrowserFrame } from "@/components/site/device-frames";
+import { IconBadge } from "@/components/site/service-icon";
+import { SectionHeader } from "@/components/site/section-header";
+import { IllustrationCard, SplitSection } from "@/components/site/split-section";
+import { CtaStrip } from "@/components/site/cta-strip";
+import { WhatsAppButton } from "@/components/site/whatsapp-button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
-import { cn } from "cn";
+
+const HIGHLIGHT_ICONS = [Sparkles, MessageCircle, SlidersHorizontal] as const;
 
 export async function generateStaticParams() {
   try {
@@ -31,33 +55,39 @@ export async function generateMetadata({
 
   if (!project) return { title: "Project Not Found" };
 
+  const display = formatPublicProject(project);
+
   return {
-    title: `${project.seoTitle || project.title} | Rahul Tanwar`,
-    description: project.seoDescription || project.summary,
+    title: `${display.seoTitle} | ${BRAND_NAME}`,
+    description: display.seoDescription,
+    alternates: {
+      canonical: `/projects/${project.slug}`,
+    },
     openGraph: {
-      title: project.title,
-      description: project.summary,
+      title: display.title,
+      description: display.heroSummary,
+      url: `/projects/${project.slug}`,
+      siteName: BRAND_NAME,
+      locale: "en_US",
       type: "article",
+      ...(project.coverMedia?.url
+        ? {
+            images: [
+              {
+                url: project.coverMedia.url,
+                alt: project.coverMedia.alt || display.title,
+              },
+            ],
+          }
+        : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: display.title,
+      description: display.heroSummary,
+      ...(project.coverMedia?.url ? { images: [project.coverMedia.url] } : {}),
     },
   };
-}
-
-function splitCaseStudySections(
-  html: string
-): { heading: string; bodyHtml: string }[] {
-  const sections: { heading: string; bodyHtml: string }[] = [];
-  const regex = /<h2[^>]*>([\s\S]*?)<\/h2>([\s\S]*?)(?=<h2[^>]*>|$)/gi;
-  let match: RegExpExecArray | null;
-
-  while ((match = regex.exec(html)) !== null) {
-    const heading = match[1].replace(/<[^>]+>/g, "").trim();
-    const bodyHtml = match[2].trim();
-    if (heading && bodyHtml) {
-      sections.push({ heading, bodyHtml });
-    }
-  }
-
-  return sections;
 }
 
 export default async function ProjectDetailPage({
@@ -72,223 +102,315 @@ export default async function ProjectDetailPage({
     notFound();
   }
 
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tnwr.in";
-  const projectUrl = `${baseUrl}/projects/${project.slug}`;
-  const accent = getProjectAccent(project.category, project.slug);
-  const metricParts = project.metrics ? project.metrics.split("·") : [];
-  const primaryMetric = metricParts[0]?.trim() || "Production Ready";
-  const secondaryMetric = metricParts[1]?.trim() || "Full-Stack";
-  const parsedSections = project.content
-    ? splitCaseStudySections(project.content)
-    : [];
+  const display = formatPublicProject(project);
+  const projectUrl = `${SITE_URL}/projects/${project.slug}`;
+  const cacheVersion = project.screenshotCapturedAt
+    ? new Date(project.screenshotCapturedAt).getTime()
+    : null;
+
+  const desktopSrc = resolveProjectImageSrc({
+    coverUrl: project.coverMedia?.url,
+    mobileCoverUrl: project.mobileCoverMedia?.url,
+    liveUrl: project.liveUrl,
+    viewport: "desktop",
+    cacheVersion,
+  });
+
+  const mobileSrc = resolveProjectImageSrc({
+    coverUrl: project.coverMedia?.url,
+    mobileCoverUrl: project.mobileCoverMedia?.url,
+    liveUrl: project.liveUrl,
+    viewport: "mobile",
+    cacheVersion,
+  });
+
+  const galleryImages = (project.images || []).map(({ media }) => ({
+    id: media.id,
+    url: optimizeScreenshotUrl(media.url, "desktop"),
+    alt: media.alt,
+  }));
+
+  const extraGalleryImages = galleryImages.slice(display.storySections.length);
 
   return (
-    <article className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6 md:py-12">
+    <article>
       <ProjectJsonLd
-        title={project.title}
-        description={project.summary}
+        title={display.title}
+        description={display.heroSummary}
         url={projectUrl}
       />
 
-      {/* Desktop Back Link */}
-      <Link
-        href="/projects"
-        className="hidden md:inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground mb-6 transition"
-      >
-        <svg
-          className="w-3.5 h-3.5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M19 12H5m7-7l-7 7 7 7"
-          />
-        </svg>
-        <span>Back to Projects Directory</span>
-      </Link>
+      {/* 1. Case Study Hero & Live Device Previews */}
+      <section className="border-b border-border">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 md:pt-12 md:pb-14 space-y-6">
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span>See all projects</span>
+          </Link>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-        {/* Main Editorial Column */}
-        <div className="lg:col-span-8">
-          <div className="mb-3">
-            <Badge
-              variant="outline"
-              className="h-auto px-2.5 py-0.5 rounded-md bg-primary/10 border-primary/25 text-primary text-[11px] font-medium"
-            >
-              {project.category}
-            </Badge>
+          <div className="space-y-4 max-w-3xl">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge
+                variant="outline"
+                className="h-auto px-3 py-1 rounded-full bg-primary/10 border-primary/25 text-primary text-sm font-medium"
+              >
+                {display.categoryLabel}
+              </Badge>
+              <Badge
+                variant="secondary"
+                className="h-auto px-3 py-1 rounded-full bg-secondary text-secondary-foreground text-sm font-medium"
+              >
+                {display.highlightBadge}
+              </Badge>
+            </div>
+
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-foreground">
+              {display.title}
+            </h1>
+
+            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+              {display.heroSummary}
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+              <WhatsAppButton
+                size="lg"
+                message={display.whatsappMessage}
+                className="h-auto py-3 px-6 rounded-xl shadow-lg shadow-primary/15"
+              />
+              {project.liveUrl ? (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(
+                    buttonVariants({ variant: "outline", size: "lg" }),
+                    "h-auto py-3 px-5 rounded-xl bento-card bento-card-interactive text-foreground text-sm font-semibold gap-1.5"
+                  )}
+                >
+                  <span>Visit {cleanProjectDomain(project.liveUrl)}</span>
+                  <ArrowUpRight
+                    className="h-4 w-4 text-primary"
+                    aria-hidden="true"
+                  />
+                </a>
+              ) : (
+                <Link
+                  href="/projects"
+                  className={cn(
+                    buttonVariants({ variant: "outline", size: "lg" }),
+                    "h-auto py-3 px-5 rounded-xl bento-card bento-card-interactive text-foreground text-sm font-semibold gap-1.5"
+                  )}
+                >
+                  <span>See our work</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              )}
+            </div>
           </div>
 
-          <h1 className="font-display text-xl md:text-3xl font-extrabold text-foreground leading-tight mb-3">
-            {project.title}
-          </h1>
-          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-5">
-            {project.summary}
-          </p>
+          {/* Honest Client-Facing Highlights */}
+          {display.highlights.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {display.highlights.map((highlight, idx) => {
+                const Icon = HIGHLIGHT_ICONS[idx % HIGHLIGHT_ICONS.length];
+                return (
+                  <Card
+                    key={highlight}
+                    className="gap-0 ring-0 p-4 rounded-2xl bento-card flex flex-row items-center gap-3"
+                  >
+                    <IconBadge icon={Icon} size="md" />
+                    <span className="text-sm font-medium text-foreground leading-snug">
+                      {highlight}
+                    </span>
+                  </Card>
+                );
+              })}
+            </div>
+          )}
 
-          {/* Interactive Gallery Switcher */}
-          <div className="mb-6">
+          {/* Real Desktop & Phone Previews (Hero image uses priority) */}
+          <div className="pt-2">
             <ProjectArchitectureGallery
-              accent={accent}
-              title={project.title}
-              metrics={project.metrics}
+              title={display.title}
+              liveUrl={project.liveUrl}
+              desktopSrc={desktopSrc}
+              mobileSrc={mobileSrc}
+              coverAlt={project.coverMedia?.alt}
+              mobileCoverAlt={project.mobileCoverMedia?.alt}
+              cacheVersion={cacheVersion}
+              galleryImages={galleryImages}
+              priority
             />
           </div>
-
-          {/* Case Study Breakdown */}
-          {parsedSections.length > 0 ? (
-            <div className="space-y-4">
-              {parsedSections.map((sec) => (
-                <Card
-                  key={sec.heading}
-                  className="gap-0 ring-0 p-4 sm:p-5 rounded-2xl bento-card"
-                >
-                  <h2 className="font-display text-sm font-bold text-foreground mb-1.5">
-                    {sec.heading}
-                  </h2>
-                  <div
-                    className="text-xs sm:text-sm leading-relaxed text-foreground/85 prose prose-sm prose-stone dark:prose-invert max-w-none prose-p:my-1"
-                    dangerouslySetInnerHTML={{ __html: sec.bodyHtml }}
-                  />
-                </Card>
-              ))}
-            </div>
-          ) : (
-            project.content && (
-              <Card className="gap-0 ring-0 p-4 sm:p-5 rounded-2xl bento-card">
-                <section
-                  className="prose prose-sm prose-stone dark:prose-invert max-w-none"
-                  dangerouslySetInnerHTML={{ __html: project.content }}
-                />
-              </Card>
-            )
-          )}
-
-          {/* Uploaded Project Gallery Images */}
-          {project.images && project.images.length > 0 && (
-            <section className="space-y-3 pt-6">
-              <div className="font-mono text-[10.5px] uppercase tracking-wider text-muted-foreground">
-                Project Gallery
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {project.images.map(({ media }, idx) => (
-                  <Card
-                    key={media.id || idx}
-                    className="gap-0 ring-0 p-0 overflow-hidden rounded-2xl bento-card"
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={media.url}
-                      alt={media.alt || project.title}
-                      className="w-full h-auto object-cover"
-                    />
-                  </Card>
-                ))}
-              </div>
-            </section>
-          )}
         </div>
+      </section>
 
-        {/* Sticky Metadata & Action Sidebar */}
-        <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
-          <div className="grid grid-cols-2 lg:grid-cols-1 gap-2.5 lg:gap-3">
-            <Card className="gap-0 ring-0 p-3.5 rounded-2xl bg-primary/10 border border-primary/25">
-              <div className="font-mono text-[10px] uppercase text-primary">
-                Key Highlight
-              </div>
-              <div className="font-mono text-base font-bold text-primary mt-0.5">
-                {primaryMetric}
-              </div>
-            </Card>
-            <Card className="gap-0 ring-0 p-3.5 rounded-2xl bento-card">
-              <div className="font-mono text-[10px] uppercase text-muted-foreground">
-                Architecture
-              </div>
-              <div className="font-mono text-base font-bold text-foreground mt-0.5">
-                {secondaryMetric}
-              </div>
-            </Card>
+      {/* 2. Visual Project Story (Alternating Split Cards) */}
+      <section className="border-b border-border">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14 space-y-6 md:space-y-8">
+          <SectionHeader
+            eyebrow="Project Story"
+            title="How the website helps customers buy"
+            intro="A clear path from choosing custom options to sending a ready-to-confirm WhatsApp order."
+          />
+
+          <div className="space-y-6 md:space-y-8">
+            {display.storySections.map((section, index) => {
+              const uploadedScreen = galleryImages[index];
+
+              return (
+                <Card
+                  key={section.heading}
+                  className="gap-0 ring-0 rounded-3xl bento-card p-5 sm:p-7 md:p-8"
+                >
+                  <SplitSection
+                    reverse={index % 2 === 1}
+                    visual={
+                      uploadedScreen ? (
+                        <BrowserFrame
+                          src={uploadedScreen.url}
+                          alt={
+                            uploadedScreen.alt ||
+                            `${display.title} screen ${index + 1}`
+                          }
+                          liveUrl={project.liveUrl}
+                          showVisitBadge={false}
+                          fallbackTitle={display.title}
+                          fallbackSubtitle="Project screenshot"
+                          sizes="(max-width: 1024px) 100vw, 50vw"
+                        />
+                      ) : (
+                        <IllustrationCard
+                          src={section.illustration}
+                          alt={section.illustrationAlt}
+                          sizes="(max-width: 1024px) 100vw, 50vw"
+                        />
+                      )
+                    }
+                  >
+                    <div className="font-mono text-sm uppercase tracking-widest text-primary">
+                      {section.step}
+                    </div>
+
+                    <h2 className="font-display text-xl sm:text-2xl font-bold text-foreground leading-snug">
+                      {section.heading}
+                    </h2>
+
+                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                      {section.body}
+                    </p>
+
+                    {section.bullets.length > 0 && (
+                      <ul className="space-y-2 pt-1">
+                        {section.bullets.map((bullet) => (
+                          <li
+                            key={bullet}
+                            className="flex items-start gap-2.5 text-sm text-foreground/85"
+                          >
+                            <CheckCircle2
+                              className="h-4 w-4 text-primary shrink-0 mt-0.5"
+                              aria-hidden="true"
+                            />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </SplitSection>
+                </Card>
+              );
+            })}
           </div>
 
-          <Card className="gap-0 ring-0 p-4 rounded-2xl bento-card">
-            <div className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground mb-2.5">
-              Tech Stack
+          {/* Any Additional Uploaded Gallery Screenshots */}
+          {extraGalleryImages.length > 0 && (
+            <div className="space-y-4 pt-4">
+              <SectionHeader
+                eyebrow="More Screens"
+                title="Additional views from the live site"
+                intro="Explore extra screens from the customer journey and editing area."
+              />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {extraGalleryImages.map((img, idx) => (
+                  <BrowserFrame
+                    key={img.id || idx}
+                    src={img.url}
+                    alt={img.alt || `${display.title} extra screen ${idx + 1}`}
+                    liveUrl={project.liveUrl}
+                    showVisitBadge={false}
+                    fallbackTitle={display.title}
+                    fallbackSubtitle="Project screenshot"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
+                ))}
+              </div>
             </div>
-            <div className="flex flex-wrap gap-1.5 mb-4">
-              {project.techStack.map((t) => (
-                <Badge
-                  key={t}
-                  variant="secondary"
-                  className="h-auto px-2.5 py-1 rounded-lg bg-secondary font-mono text-[11px] font-normal text-secondary-foreground"
-                >
-                  {t}
-                </Badge>
-              ))}
-            </div>
+          )}
+        </div>
+      </section>
 
-            {(project.liveUrl || project.repoUrl) && (
-              <div className="space-y-2">
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={cn(
-                      buttonVariants({ size: "default" }),
-                      "w-full h-10 py-2.5 px-3 rounded-xl bg-primary text-primary-foreground text-xs font-semibold gap-1.5 hover:opacity-95 transition"
-                    )}
+      {/* 3. Collapsed Tech Details & Built With Strip */}
+      {project.techStack.length > 0 && (
+        <section className="border-b border-border">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8">
+            <details className="group rounded-2xl bento-card p-4 sm:p-5">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-muted-foreground hover:text-foreground transition">
+                <span>Tech details</span>
+                <ChevronDown
+                  className="h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-180"
+                  aria-hidden="true"
+                />
+              </summary>
+              <div className="pt-3 mt-3 border-t border-border flex flex-wrap items-center gap-2">
+                <span className="text-sm text-muted-foreground mr-1">
+                  Built with:
+                </span>
+                {project.techStack.map((tech) => (
+                  <Badge
+                    key={tech}
+                    variant="secondary"
+                    className="h-auto px-2.5 py-1 rounded-lg bg-secondary font-mono text-sm font-normal text-secondary-foreground"
                   >
-                    <span>Live Application</span>
-                    <span>↗</span>
-                  </a>
-                )}
+                    {tech}
+                  </Badge>
+                ))}
                 {project.repoUrl && (
                   <a
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={cn(
-                      buttonVariants({ variant: "outline", size: "default" }),
-                      "w-full h-10 py-2.5 px-3 rounded-xl bento-card bento-card-interactive text-xs font-medium text-foreground gap-1.5"
-                    )}
+                    className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline ml-auto"
                   >
-                    <svg
-                      className="w-3.5 h-3.5"
-                      fill="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M12 .5C5.37.5 0 5.78 0 12.29c0 5.21 3.43 9.63 8.2 11.19.6.11.82-.26.82-.57v-2.02c-3.34.72-4.04-1.58-4.04-1.58-.55-1.36-1.33-1.72-1.33-1.72-1.09-.73.08-.72.08-.72 1.2.08 1.84 1.22 1.84 1.22 1.07 1.81 2.81 1.29 3.5.98.11-.76.42-1.29.76-1.58-2.67-.3-5.47-1.31-5.47-5.85 0-1.29.47-2.35 1.24-3.18-.12-.3-.54-1.51.12-3.14 0 0 1.01-.32 3.3 1.21a11.6 11.6 0 0 1 6 0c2.29-1.53 3.3-1.21 3.3-1.21.66 1.63.24 2.84.12 3.14.77.83 1.24 1.89 1.24 3.18 0 4.55-2.81 5.55-5.48 5.84.43.37.81 1.09.81 2.2v3.26c0 .31.22.68.82.57C20.57 21.92 24 17.5 24 12.29 24 5.78 18.63.5 12 .5z" />
-                    </svg>
-                    <span>Source Code</span>
+                    <span>Source repository</span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                 )}
               </div>
-            )}
-          </Card>
+            </details>
+          </div>
+        </section>
+      )}
 
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-[var(--theme-dark-surface)] to-[color-mix(in_srgb,var(--theme-dark-accent)_16%,var(--theme-dark-surface))] text-[var(--theme-dark-fg)] border border-[var(--theme-dark-border)] text-center shadow-lg">
-              <div className="font-display text-sm font-bold mb-1">
-                Have a similar project in mind?
-              </div>
-                <p className="text-[11.5px] text-[var(--theme-dark-fg)]/70 mb-3">
-                  Let&apos;s plan and build your product together.
-                </p>
-                <Link
-                  href="/contact"
-                  className={cn(
-                    buttonVariants({ size: "default" }),
-                "w-full h-10 py-2.5 rounded-xl bg-[var(--theme-dark-accent)] text-[var(--theme-dark-bg)] text-xs font-semibold hover:opacity-90 transition"
-                  )}
-                >
-                  Schedule a Discussion →
-                </Link>
-            </div>
-        </aside>
-      </div>
+      {/* 4. Closing WhatsApp CTA */}
+      <section>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14">
+          <CtaStrip
+            eyebrow="Like What You See?"
+            title="Want a website like this for your business?"
+            description="Send a quick message on WhatsApp and tell us what you want customers to do."
+            whatsappMessage={display.whatsappMessage}
+            primaryLabel="Chat on WhatsApp"
+            showSecondaryCta
+            secondaryLabel="See our work"
+            secondaryHref="/projects"
+            variant="dark"
+          />
+        </div>
+      </section>
     </article>
   );
 }

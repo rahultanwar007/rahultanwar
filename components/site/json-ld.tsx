@@ -1,29 +1,58 @@
 import React from "react";
-import { BRAND_LOGO_URL } from "@/lib/brand";
+import {
+  BRAND_LOCATION,
+  BRAND_LOGO_URL,
+  BRAND_NAME,
+  BRAND_SOCIALS,
+  BRAND_TAGLINE,
+  CONTACT_EMAIL,
+  OWNER_NAME,
+  SITE_URL,
+} from "@/lib/brand";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://tnwr.in";
+export function OrganizationJsonLd() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: BRAND_NAME,
+    description: BRAND_TAGLINE,
+    url: SITE_URL,
+    logo: BRAND_LOGO_URL,
+    email: CONTACT_EMAIL,
+    founder: {
+      "@type": "Person",
+      name: OWNER_NAME,
+    },
+    address: {
+      "@type": "PostalAddress",
+      addressRegion: BRAND_LOCATION,
+      addressCountry: "IN",
+    },
+    sameAs: [BRAND_SOCIALS.github, BRAND_SOCIALS.linkedin],
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
 
 export function PersonJsonLd() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "Rahul Tanwar",
+    name: OWNER_NAME,
     url: SITE_URL,
     image: BRAND_LOGO_URL,
-    jobTitle: "Software Engineer & Freelance Full-Stack Developer",
-    sameAs: [
-      "https://github.com/rahultanwar",
-      "https://linkedin.com/in/rahultanwar",
-    ],
-    knowsAbout: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Node.js",
-      "PostgreSQL",
-      "Redis",
-      "Cloud Architectures",
-    ],
+    jobTitle: `Founder at ${BRAND_NAME}`,
+    worksFor: {
+      "@type": "Organization",
+      name: BRAND_NAME,
+      url: SITE_URL,
+    },
+    sameAs: [BRAND_SOCIALS.github, BRAND_SOCIALS.linkedin],
   };
 
   return (
@@ -55,11 +84,19 @@ export function ArticleJsonLd({
     datePublished: publishedAt,
     dateModified: publishedAt,
     url,
-    image: imageUrl || `${SITE_URL}/og.png`,
+    image: imageUrl || `${SITE_URL}/opengraph-image`,
     author: {
       "@type": "Person",
-      name: "Rahul Tanwar",
+      name: OWNER_NAME,
       url: SITE_URL,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: BRAND_NAME,
+      logo: {
+        "@type": "ImageObject",
+        url: BRAND_LOGO_URL,
+      },
     },
   };
 
@@ -87,8 +124,13 @@ export function ProjectJsonLd({
     description,
     url,
     creator: {
+      "@type": "Organization",
+      name: BRAND_NAME,
+      url: SITE_URL,
+    },
+    author: {
       "@type": "Person",
-      name: "Rahul Tanwar",
+      name: OWNER_NAME,
     },
   };
 
@@ -99,4 +141,3 @@ export function ProjectJsonLd({
     />
   );
 }
-

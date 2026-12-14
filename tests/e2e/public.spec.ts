@@ -5,7 +5,7 @@ test.describe("Public Site E2E Tests", () => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
 
     // Verify title and hero headline
-    await expect(page).toHaveTitle(/Rahul Tanwar/i);
+    await expect(page).toHaveTitle(/ClickGrow/i);
     const heroHeading = page.locator("h1");
     await expect(heroHeading).toBeVisible();
 
@@ -77,6 +77,11 @@ test.describe("Public Site E2E Tests", () => {
     const feedText = await feedRes.text();
     expect(feedText).toContain("<rss version=\"2.0\"");
     expect(feedText).toContain("<channel>");
+
+    // 4. Default Open Graph image
+    const ogRes = await request.get("/opengraph-image");
+    expect(ogRes.status()).toBe(200);
+    expect(ogRes.headers()["content-type"]).toContain("image/png");
   });
 });
 

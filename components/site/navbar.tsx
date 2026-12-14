@@ -4,11 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { BrandLogo } from "@/components/site/brand-logo";
-import { cn } from "cn";
+import { WhatsAppButton } from "@/components/site/whatsapp-button";
+import { BRAND_NAME } from "@/lib/brand";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -20,12 +20,12 @@ const NAV_LINKS = [
 ];
 
 const DRAWER_LINKS = [
-  { label: "Home Overview", href: "/" },
-  { label: "Projects & Case Studies", href: "/projects" },
-  { label: "Engineering Blog", href: "/blog" },
+  { label: "Home", href: "/" },
+  { label: "Projects", href: "/projects" },
   { label: "Services", href: "/services" },
+  { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
-  { label: "Start a Project", href: "/contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const DOCK_ITEMS = [
@@ -37,7 +37,7 @@ const DOCK_ITEMS = [
   {
     href: "/projects",
     label: "Work",
-    icon: "M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4",
+    icon: "M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z",
   },
   {
     href: "/blog",
@@ -60,13 +60,7 @@ function isActivePath(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
 }
 
-export function Navbar({
-  availableForWork = true,
-  availabilityText = "Available for Full-Stack Projects",
-}: {
-  availableForWork?: boolean;
-  availabilityText?: string;
-}) {
+export function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const pathname = usePathname() || "/";
 
@@ -85,7 +79,7 @@ export function Navbar({
           {isDetail && (
             <Link
               href={backTarget}
-              className="md:hidden inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground py-1 pr-2 transition"
+              className="md:hidden inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground py-1 pr-2 transition"
             >
               <svg
                 className="w-4 h-4"
@@ -93,6 +87,7 @@ export function Navbar({
                 stroke="currentColor"
                 strokeWidth="2"
                 viewBox="0 0 24 24"
+                aria-hidden="true"
               >
                 <path
                   strokeLinecap="round"
@@ -105,13 +100,13 @@ export function Navbar({
           )}
           <Link
             href="/"
-            aria-label="Rahul Tanwar — Home"
+            aria-label={`${BRAND_NAME} — Home`}
             className={`${
               isDetail ? "hidden md:flex" : "flex"
             } items-center text-left group shrink-0`}
           >
             <BrandLogo size="md" preload />
-            <span className="sr-only">Rahul Tanwar</span>
+            <span className="sr-only">{BRAND_NAME}</span>
           </Link>
 
           {/* Center: desktop primary navigation */}
@@ -125,7 +120,7 @@ export function Navbar({
                 <Link
                   key={l.href}
                   href={l.href}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition ${
+                  className={`px-3.5 py-1.5 rounded-xl text-sm font-medium transition ${
                     active
                       ? "bg-card text-foreground shadow-xs font-semibold"
                       : "text-muted-foreground hover:text-foreground"
@@ -137,46 +132,29 @@ export function Navbar({
             })}
           </nav>
 
-          {/* Right: theme toggle, availability, CV, mobile menu */}
+          {/* Right: theme toggle, WhatsApp CTA, mobile menu */}
           <div className="flex items-center gap-2 md:gap-2.5 shrink-0">
             <ThemeToggle />
 
-            {availableForWork && (
-              <Link href="/contact" title={availabilityText}>
-                <Badge
-                  variant="outline"
-                  className="h-auto px-2.5 md:px-3 py-1 md:py-1.5 rounded-full bg-primary/10 border-primary/25 text-[10.5px] md:text-xs font-medium text-primary hover:bg-primary/15 transition gap-1.5 md:gap-2"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-                  <span className="sm:hidden">Open</span>
-                  <span className="hidden sm:inline max-w-[210px] truncate">
-                    {availabilityText}
-                  </span>
-                </Badge>
-              </Link>
-            )}
-
-            <a
-              href="/api/resume"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "sm" }),
-                "hidden md:inline-flex h-9 px-3.5 rounded-xl bento-card bento-card-interactive text-xs font-semibold text-foreground gap-1.5"
-              )}
-            >
-              <span className="text-primary">↓</span>
-              <span>CV</span>
-            </a>
+            <WhatsAppButton
+              size="sm"
+              className="hidden sm:inline-flex h-9 px-3.5 rounded-xl text-sm font-semibold"
+            />
 
             <Button
               type="button"
               variant="outline"
               size="icon"
               onClick={() => setDrawerOpen((prev) => !prev)}
-              aria-label="Command Menu"
+              aria-label="Open navigation menu"
               aria-expanded={drawerOpen}
-              className="md:hidden w-8 h-8 rounded-xl bg-secondary border-border text-foreground active:scale-95 hover:border-primary/40"
+              className="md:hidden w-9 h-9 rounded-xl bg-secondary border-border text-foreground active:scale-95 hover:border-primary/40"
             >
-              {drawerOpen ? <X className="size-4" /> : <Menu className="size-4" />}
+              {drawerOpen ? (
+                <X className="size-4" aria-hidden="true" />
+              ) : (
+                <Menu className="size-4" aria-hidden="true" />
+              )}
             </Button>
           </div>
         </div>
@@ -195,18 +173,18 @@ export function Navbar({
             className="w-full max-w-md rounded-3xl bg-card/95 backdrop-blur-xl border border-border shadow-2xl p-4 flex flex-col gap-4"
           >
             <div className="flex items-center justify-between px-2">
-              <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+              <div className="font-mono text-sm uppercase tracking-widest text-muted-foreground">
                 Navigation
               </div>
               <Button
                 type="button"
                 variant="ghost"
-                size="icon-xs"
+                size="icon-sm"
                 aria-label="Close navigation menu"
                 onClick={() => setDrawerOpen(false)}
                 className="text-muted-foreground hover:text-foreground"
               >
-                <X className="size-3.5" />
+                <X className="size-4" aria-hidden="true" />
               </Button>
             </div>
 
@@ -222,38 +200,28 @@ export function Navbar({
                       : "text-foreground/80 hover:bg-secondary"
                   }`}
                 >
-                  <span className="text-xs">{l.label}</span>
-                  <span className="text-xs text-muted-foreground">→</span>
+                  <span className="text-sm">{l.label}</span>
+                  <span className="text-sm text-muted-foreground">→</span>
                 </Link>
               ))}
             </div>
 
             <div className="pt-3 border-t border-border">
-              <a
-                href="/api/resume"
+              <WhatsAppButton
                 onClick={() => setDrawerOpen(false)}
-                className={cn(
-                  buttonVariants({ variant: "outline" }),
-                  "w-full h-10 px-4 rounded-xl bento-card text-xs font-medium flex items-center justify-between text-foreground"
-                )}
-              >
-                <span className="flex items-center gap-2">
-                  <span className="text-primary">↓</span>
-                  <span>Download Resume PDF</span>
-                </span>
-                <span className="text-xs text-muted-foreground">PDF</span>
-              </a>
+                className="w-full h-10 px-4 rounded-xl text-sm font-semibold"
+              />
             </div>
           </div>
         </div>
       )}
 
       {/* Mobile floating glass dock */}
-      <div className="md:hidden fixed bottom-2.5 inset-x-3.5 z-30 pointer-events-none flex justify-center">
+      <div className="md:hidden fixed bottom-2.5 inset-x-2.5 z-30 pointer-events-none flex justify-center">
         <div
           role="toolbar"
           aria-label="Mobile quick navigation"
-          className="pointer-events-auto w-full max-w-[380px] px-1.5 py-1.5 rounded-2xl bg-card/90 backdrop-blur-xl border border-border shadow-2xl flex items-center justify-between"
+          className="pointer-events-auto w-full max-w-[420px] px-1 py-1.5 rounded-2xl bg-card/90 backdrop-blur-xl border border-border shadow-2xl flex items-center justify-between"
         >
           {DOCK_ITEMS.map((it) => (
             <Link
@@ -266,15 +234,16 @@ export function Navbar({
               }`}
             >
               <svg
-                className="w-3.5 h-3.5"
+                className="w-4 h-4"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
                 viewBox="0 0 24 24"
+                aria-hidden="true"
               >
                 <path strokeLinecap="round" strokeLinejoin="round" d={it.icon} />
               </svg>
-              <span className="text-[9.5px] font-medium tracking-tight">
+              <span className="text-sm font-medium tracking-tight leading-none">
                 {it.label}
               </span>
             </Link>

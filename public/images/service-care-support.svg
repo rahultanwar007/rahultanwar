@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <radialGradient id="glowCare" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(400 280) rotate(90) scale(280 340)">
+      <stop stop-color="#4F46E5" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#4F46E5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" rx="28" fill="#0B0B12"/>
+  <rect width="800" height="600" rx="28" fill="url(#glowCare)"/>
+  <rect x="0.75" y="0.75" width="798.5" height="598.5" rx="27.25" stroke="#252538" stroke-width="1.5"/>
+
+  <!-- Central Concentric Rings -->
+  <circle cx="400" cy="248" r="144" stroke="#252538" stroke-dasharray="6 6"/>
+  <circle cx="400" cy="248" r="102" fill="#13131D" stroke="#363650" stroke-width="1.5"/>
+
+  <!-- Protective Shield Emblem -->
+  <path d="M400 174L454 196V248C454 285 430 315 400 326C370 315 346 285 346 248V196L400 174Z" fill="url(#shieldGrad)" fill-opacity="0.22" stroke="url(#shieldGrad)" stroke-width="3"/>
+  <path d="M380 250L394 264L424 232" stroke="#FAFAFC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 3 Status Cards across bottom -->
+  <!-- Card 1: Daily Backups -->
+  <rect x="64" y="408" width="210" height="122" rx="18" fill="#13131D" stroke="#252538" stroke-width="1.5"/>
+  <circle cx="96" cy="442" r="14" fill="#10B981" fill-opacity="0.2"/>
+  <path d="M90 442L94.5 446.5L103 437.5" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="84" y="484" fill="#FAFAFC" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Safe Backups</text>
+  <rect x="84" y="500" width="150" height="7" rx="3.5" fill="#9D9DAF" fill-opacity="0.5"/>
+
+  <!-- Card 2: Protected & Updated -->
+  <rect x="295" y="408" width="210" height="122" rx="18" fill="#13131D" stroke="#4F46E5" stroke-opacity="0.6" stroke-width="1.5"/>
+  <circle cx="327" cy="442" r="14" fill="#4F46E5" fill-opacity="0.25"/>
+  <rect x="321" y="440" width="12" height="9" rx="2" fill="#818CF8"/>
+  <path d="M323 440V437C323 434.8 324.8 433 327 433C329.2 433 331 434.8 331 437V440" stroke="#818CF8" stroke-width="2"/>
+  <text x="315" y="484" fill="#FAFAFC" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Always Protected</text>
+  <rect x="315" y="500" width="156" height="7" rx="3.5" fill="#9D9DAF" fill-opacity="0.5"/>
+
+  <!-- Card 3: Fast & Online -->
+  <rect x="526" y="408" width="210" height="122" rx="18" fill="#13131D" stroke="#252538" stroke-width="1.5"/>
+  <circle cx="558" cy="442" r="14" fill="#10B981" fill-opacity="0.2"/>
+  <circle cx="558" cy="442" r="5" fill="#10B981"/>
+  <text x="546" y="484" fill="#FAFAFC" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Fast &amp; Online</text>
+  <rect x="546" y="500" width="164" height="8" rx="4" fill="#1A1A26"/>
+  <rect x="546" y="500" width="144" height="8" rx="4" fill="#10B981"/>
+</svg>

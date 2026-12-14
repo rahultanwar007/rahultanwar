@@ -20,15 +20,15 @@ export function FaqAccordion({ faqs }: { faqs: FaqItem[] }) {
               type="button"
               onClick={() => setOpenIdx(isOpen ? -1 : idx)}
               aria-expanded={isOpen}
-              className="w-full p-4 text-left flex items-center justify-between gap-3 text-xs sm:text-sm font-semibold text-zinc-900 dark:text-white"
+              className="w-full p-4 text-left flex items-center justify-between gap-3 text-sm font-semibold text-foreground"
             >
               <span>{f.q}</span>
-              <span className="font-mono text-zinc-400 shrink-0">
+              <span className="font-mono text-muted-foreground shrink-0" aria-hidden="true">
                 {isOpen ? "−" : "+"}
               </span>
             </button>
             {isOpen && (
-              <div className="px-4 pb-4 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed border-t border-zinc-100 dark:border-white/[0.05] pt-3">
+              <div className="px-4 pb-4 text-sm text-muted-foreground leading-relaxed border-t border-border pt-3">
                 {f.a}
               </div>
             )}

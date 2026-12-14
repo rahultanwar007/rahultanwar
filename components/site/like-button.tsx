@@ -72,7 +72,7 @@ export function LikeButton({
       variant="outline"
       size="sm"
       onClick={handleToggle}
-      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 h-auto rounded-full text-xs font-semibold border transition ${
+      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 h-auto rounded-full text-sm font-semibold border transition ${
         liked
           ? "bg-rose-500/15 border-rose-500/30 text-rose-500 hover:bg-rose-500/20"
           : "bg-zinc-100 dark:bg-white/[0.06] border-transparent text-zinc-700 dark:text-zinc-200 hover:border-rose-500/30"
