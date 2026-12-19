@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <radialGradient id="glowBook" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 140) rotate(25) scale(420 260)">
+      <stop stop-color="#B4532F" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#B4532F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bookGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#B4532F"/>
+      <stop offset="1" stop-color="#D97757"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" rx="28" fill="#F4F5F6"/>
+  <rect width="800" height="600" rx="28" fill="url(#glowBook)"/>
+  <rect x="0.75" y="0.75" width="798.5" height="598.5" rx="27.25" stroke="#E1E4E7" stroke-width="1.5"/>
+
+  <!-- Left Card: Booking Calendar -->
+  <rect x="64" y="76" width="326" height="448" rx="22" fill="#FFFFFF" stroke="#E1E4E7" stroke-width="1.5"/>
+  <text x="92" y="116" fill="#1A1D21" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">Pick a Date &amp; Time</text>
+  <rect x="92" y="132" width="128" height="8" rx="4" fill="#5E6670" fill-opacity="0.55"/>
+
+  <!-- Calendar Grid (4 rows x 5 cols) -->
+  <g fill="#F4F5F6" stroke="#E1E4E7">
+    <rect x="92" y="166" width="46" height="40" rx="10"/>
+    <rect x="148" y="166" width="46" height="40" rx="10"/>
+    <rect x="204" y="166" width="46" height="40" rx="10"/>
+    <rect x="260" y="166" width="46" height="40" rx="10"/>
+    <rect x="316" y="166" width="46" height="40" rx="10"/>
+
+    <rect x="92" y="218" width="46" height="40" rx="10"/>
+    <rect x="148" y="218" width="46" height="40" rx="10"/>
+    <rect x="260" y="218" width="46" height="40" rx="10"/>
+    <rect x="316" y="218" width="46" height="40" rx="10"/>
+
+    <rect x="92" y="270" width="46" height="40" rx="10"/>
+    <rect x="148" y="270" width="46" height="40" rx="10"/>
+    <rect x="204" y="270" width="46" height="40" rx="10"/>
+    <rect x="260" y="270" width="46" height="40" rx="10"/>
+    <rect x="316" y="270" width="46" height="40" rx="10"/>
+  </g>
+  <!-- Selected Date Cell -->
+  <rect x="204" y="218" width="46" height="40" rx="10" fill="url(#bookGrad)"/>
+  <circle cx="227" cy="238" r="5" fill="#FFFFFF"/>
+
+  <!-- Time Slots -->
+  <rect x="92" y="336" width="128" height="38" rx="11" fill="#F4F5F6" stroke="#E1E4E7"/>
+  <text x="156" y="360" text-anchor="middle" fill="#5E6670" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">10:00 AM</text>
+  <rect x="234" y="336" width="128" height="38" rx="11" fill="#B4532F" fill-opacity="0.22" stroke="#B4532F"/>
+  <text x="298" y="360" text-anchor="middle" fill="#1A1D21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">11:30 AM</text>
+
+  <!-- Confirm Button -->
+  <rect x="92" y="446" width="270" height="48" rx="14" fill="#10B981"/>
+  <text x="227" y="475" text-anchor="middle" fill="#06281E" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Booking Confirmed</text>
+
+  <!-- Right Card: Organised Customer Enquiries & Orders -->
+  <rect x="418" y="76" width="318" height="448" rx="22" fill="#FFFFFF" stroke="#E1E4E7" stroke-width="1.5"/>
+  <text x="446" y="116" fill="#1A1D21" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">All Enquiries in One Place</text>
+
+  <!-- Row 1 -->
+  <rect x="446" y="144" width="262" height="84" rx="16" fill="#F4F5F6" stroke="#E1E4E7"/>
+  <circle cx="476" cy="186" r="16" fill="#B4532F" fill-opacity="0.28"/>
+  <rect x="506" y="168" width="108" height="10" rx="5" fill="#1A1D21"/>
+  <rect x="506" y="188" width="84" height="7" rx="3.5" fill="#5E6670" fill-opacity="0.6"/>
+  <rect x="626" y="172" width="68" height="24" rx="12" fill="#10B981" fill-opacity="0.2"/>
+  <text x="660" y="188" text-anchor="middle" fill="#059669" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700">Booked</text>
+
+  <!-- Row 2 -->
+  <rect x="446" y="246" width="262" height="84" rx="16" fill="#F4F5F6" stroke="#E1E4E7"/>
+  <circle cx="476" cy="288" r="16" fill="#10B981" fill-opacity="0.25"/>
+  <rect x="506" y="270" width="96" height="10" rx="5" fill="#1A1D21"/>
+  <rect x="506" y="290" width="92" height="7" rx="3.5" fill="#5E6670" fill-opacity="0.6"/>
+  <rect x="626" y="274" width="68" height="24" rx="12" fill="#B4532F" fill-opacity="0.25"/>
+  <text x="660" y="290" text-anchor="middle" fill="#B4532F" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700">Order</text>
+
+  <!-- Row 3 -->
+  <rect x="446" y="348" width="262" height="84" rx="16" fill="#F4F5F6" stroke="#E1E4E7"/>
+  <circle cx="476" cy="390" r="16" fill="#F59E0B" fill-opacity="0.22"/>
+  <rect x="506" y="372" width="114" height="10" rx="5" fill="#1A1D21"/>
+  <rect x="506" y="392" width="76" height="7" rx="3.5" fill="#5E6670" fill-opacity="0.6"/>
+  <rect x="626" y="376" width="68" height="24" rx="12" fill="#F59E0B" fill-opacity="0.2"/>
+  <text x="660" y="392" text-anchor="middle" fill="#B45309" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700">New</text>
+
+  <!-- Summary Pill -->
+  <rect x="446" y="452" width="262" height="42" rx="12" fill="#ECEEF0" stroke="#E1E4E7"/>
+  <circle cx="468" cy="473" r="5" fill="#10B981"/>
+  <text x="484" y="478" fill="#5E6670" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">Zero missed enquiries or orders</text>
+</svg>

@@ -16,7 +16,7 @@ export default async function SiteLayout({
     env.NEXT_EMAIL || settings?.email || SITE_EMAIL || CONTACT_EMAIL;
 
   return (
-    <div className="min-h-screen flex flex-col w-full text-zinc-900 dark:text-zinc-100">
+    <div className="min-h-screen flex flex-col w-full text-foreground">
       <OrganizationJsonLd />
       <PersonJsonLd />
 

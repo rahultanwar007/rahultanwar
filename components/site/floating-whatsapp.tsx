@@ -9,7 +9,7 @@ export function FloatingWhatsApp() {
   const external = isExternalWhatsAppUrl(href);
 
   const classes =
-    "fixed z-30 bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] right-4 md:bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] md:right-6 h-12 w-12 md:h-14 md:w-14 rounded-full bg-emerald-700 text-white hover:bg-emerald-600 shadow-lg shadow-emerald-700/25 active:scale-95 transition flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+    "fixed z-30 bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] right-4 md:bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] md:right-6 h-12 w-12 md:h-14 md:w-14 rounded-full bg-emerald-700 text-white hover:bg-emerald-600 hover:scale-105 floating-wa-pulse shadow-lg shadow-emerald-700/25 active:scale-95 transition flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
   const content = (
     <>

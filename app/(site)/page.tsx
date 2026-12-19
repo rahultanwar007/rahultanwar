@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -22,9 +22,15 @@ import {
 } from "@/lib/content/blog";
 import { optimizeScreenshotUrl } from "@/lib/screenshot";
 import { BrowserFrame, PhoneFrame } from "@/components/site/device-frames";
+import { HeroIllustration } from "@/components/site/hero-illustration";
+import { Reveal } from "@/components/site/reveal";
 import { IconBadge } from "@/components/site/service-icon";
 import { SectionHeader } from "@/components/site/section-header";
-import { IllustrationCard, SplitSection } from "@/components/site/split-section";
+import {
+  IllustrationCard,
+  SplitSection,
+  ThemedCoverImage,
+} from "@/components/site/split-section";
 import { CtaStrip } from "@/components/site/cta-strip";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
 import {
@@ -204,7 +210,6 @@ export default async function HomePage() {
   const featuredProjects = projects.filter((p) => p.featured).slice(0, 2);
   const displayProjects =
     featuredProjects.length > 0 ? featuredProjects : projects.slice(0, 2);
-  const heroProject = displayProjects[0] ?? null;
 
   const verifiedTestimonials: TestimonialItem[] = testimonials
     .filter(isNamedClientTestimonial)
@@ -216,69 +221,32 @@ export default async function HomePage() {
   const displayPosts = recentPosts.slice(0, 3);
   const [leadService, ...otherServices] = PUBLIC_SERVICES;
 
-  const heroCacheVersion = heroProject?.screenshotCapturedAt
-    ? new Date(heroProject.screenshotCapturedAt).getTime()
-    : null;
-  const heroDesktopSrc = heroProject
-    ? resolveScreenshotSrc({
-        coverUrl: heroProject.coverMedia?.url,
-        mobileCoverUrl: heroProject.mobileCoverMedia?.url,
-        liveUrl: heroProject.liveUrl,
-        viewport: "desktop",
-        cacheVersion: heroCacheVersion,
-      })
-    : null;
-  const heroDisplay = heroProject ? formatHomeProject(heroProject) : null;
-
   return (
     <div>
       {/* 1. Hero Section */}
-      <section className="border-b border-border">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 md:pt-14 md:pb-16">
+      <section className="relative overflow-hidden border-b border-border">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-terracotta/10 blur-3xl"
+        />
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 sm:pt-10 sm:pb-12 md:pt-14 md:pb-16">
           <SplitSection
-            visual={
-              heroProject && heroDisplay ? (
-                <div className="space-y-3">
-                  <BrowserFrame
-                    src={heroDesktopSrc}
-                    alt={`${heroDisplay.title} live website preview`}
-                    liveUrl={heroProject.liveUrl}
-                    cacheVersion={heroCacheVersion}
-                    priority
-                    fallbackTitle={heroDisplay.title}
-                    fallbackSubtitle="Live client website"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="shadow-xl"
-                  />
-                  <div className="flex items-center justify-between gap-3 px-1 text-sm text-muted-foreground">
-                    <span>Live client site: {heroDisplay.title}</span>
-                    <Link
-                      href={`/projects/${heroProject.slug}`}
-                      className="font-medium text-primary hover:underline inline-flex items-center gap-1 shrink-0"
-                    >
-                      <span>See story</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </div>
-              ) : (
-                <IllustrationCard
-                  src={leadService.illustration}
-                  alt={leadService.illustrationAlt}
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-              )
-            }
+            className="gap-8 lg:gap-10 items-center"
+            contentClassName="lg:col-span-6 space-y-4 sm:space-y-5"
+            visualClassName="lg:col-span-6 w-full"
+            visual={<HeroIllustration />}
           >
             {settings?.availableForWork !== false && (
-              <div>
+              <div
+                className="animate-hero-up"
+                style={{ "--stagger-delay": "0ms" } as CSSProperties}
+              >
                 <Badge
                   variant="outline"
-                  className="h-auto px-3 py-1 rounded-full bg-primary/10 border-primary/25 text-primary text-sm font-medium gap-2"
+                  className="h-auto px-3 py-1 rounded-full bg-terracotta/12 border-terracotta/30 text-terracotta text-sm font-medium gap-2"
                 >
                   <span
-                    className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"
+                    className="w-1.5 h-1.5 rounded-full bg-terracotta animate-pulse"
                     aria-hidden="true"
                   />
                   <span>Taking on new website projects</span>
@@ -286,16 +254,32 @@ export default async function HomePage() {
               </div>
             )}
 
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-foreground">
-              {BRAND_TAGLINE}
+            <h1
+              className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.025em] leading-tight text-foreground text-balance animate-hero-up"
+              style={{ "--stagger-delay": "80ms" } as CSSProperties}
+            >
+              {BRAND_TAGLINE === "Websites that bring you customers" ? (
+                <>
+                  Websites that{" "}
+                  <span className="text-terracotta">bring you customers</span>
+                </>
+              ) : (
+                BRAND_TAGLINE
+              )}
             </h1>
 
-            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl">
+            <p
+              className="text-base sm:text-lg text-muted-foreground leading-relaxed text-pretty max-w-xl animate-hero-up"
+              style={{ "--stagger-delay": "150ms" } as CSSProperties}
+            >
               We build fast, easy-to-manage websites that look great on any
               screen and help customers find you on Google.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+            <div
+              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1 animate-hero-up"
+              style={{ "--stagger-delay": "220ms" } as CSSProperties}
+            >
               <WhatsAppButton
                 size="lg"
                 message="Hi, I'd like to discuss a website for my business."
@@ -305,19 +289,25 @@ export default async function HomePage() {
                 href="/projects"
                 className={cn(
                   buttonVariants({ variant: "outline", size: "lg" }),
-                  "h-auto py-3 px-5 rounded-xl bento-card bento-card-interactive text-foreground text-sm font-semibold gap-1.5"
+                  "group h-auto py-3 px-5 rounded-xl bento-card bento-card-interactive text-foreground text-sm font-semibold gap-1.5"
                 )}
               >
                 <span>See our work</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3">
+            <div
+              className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 animate-hero-up"
+              style={{ "--stagger-delay": "290ms" } as CSSProperties}
+            >
               {HERO_BENEFITS.map(({ icon, label }) => (
                 <div
                   key={label}
-                  className="flex items-center gap-2.5 rounded-2xl bento-card p-3"
+                  className="group flex items-center gap-2.5 rounded-2xl bento-card bento-card-interactive p-3"
                 >
                   <IconBadge icon={icon} size="sm" />
                   <span className="text-sm font-medium text-foreground leading-snug">
@@ -372,37 +362,36 @@ export default async function HomePage() {
                 });
 
                 return (
-                  <Card
-                    key={project.id}
-                    className="gap-0 ring-0 rounded-3xl bento-card p-5 sm:p-7"
-                  >
-                    <SplitSection
-                      reverse={index % 2 === 0}
-                      visual={
-                        <div className="relative pb-6 sm:pb-10 sm:pr-10">
-                          <BrowserFrame
-                            src={desktopSrc}
-                            alt={`${item.title} desktop website preview`}
-                            liveUrl={project.liveUrl}
-                            cacheVersion={cacheVersion}
-                            fallbackTitle={item.title}
-                            fallbackSubtitle="Live client website"
-                            sizes="(max-width: 1024px) 100vw, 50vw"
-                          />
-                          <div className="hidden sm:block absolute -bottom-2 right-0 w-36 md:w-40">
-                            <PhoneFrame
-                              src={mobileSrc}
-                              alt={`${item.title} mobile website preview`}
+                  <Reveal key={project.id} variant="up" delay={index * 100}>
+                    <Card className="group gap-0 ring-0 rounded-3xl bento-card p-5 sm:p-7">
+                      <SplitSection
+                        reverse={index % 2 === 0}
+                        visual={
+                          <div className="relative pb-6 sm:pb-10 sm:pr-10">
+                            <BrowserFrame
+                              src={desktopSrc}
+                              alt={`${item.title} desktop website preview`}
                               liveUrl={project.liveUrl}
                               cacheVersion={cacheVersion}
                               fallbackTitle={item.title}
-                              sizes="160px"
-                              className="max-w-none shadow-2xl"
+                              fallbackSubtitle="Live client website"
+                              sizes="(max-width: 1024px) 100vw, 50vw"
+                              className="shadow-lg transition-transform duration-300 group-hover:-translate-y-0.5"
                             />
+                            <div className="hidden sm:block absolute -bottom-2 right-0 w-36 md:w-40 transition-transform duration-300 group-hover:-translate-y-1.5">
+                              <PhoneFrame
+                                src={mobileSrc}
+                                alt={`${item.title} mobile website preview`}
+                                liveUrl={project.liveUrl}
+                                cacheVersion={cacheVersion}
+                                fallbackTitle={item.title}
+                                sizes="160px"
+                                className="max-w-none shadow-2xl"
+                              />
+                            </div>
                           </div>
-                        </div>
-                      }
-                    >
+                        }
+                      >
                       <div>
                         <Badge
                           variant="secondary"
@@ -449,7 +438,7 @@ export default async function HomePage() {
                         />
                         <Link
                           href={`/projects/${project.slug}`}
-                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline px-2 py-2"
+                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-terracotta hover:underline transition-colors px-2 py-2"
                         >
                           <span>Read case study</span>
                           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -471,6 +460,7 @@ export default async function HomePage() {
                       </div>
                     </SplitSection>
                   </Card>
+                  </Reveal>
                 );
               })}
             </div>
@@ -479,7 +469,7 @@ export default async function HomePage() {
       )}
 
       {/* 3. Seven Services Overview */}
-      <section className="border-b border-border">
+      <section className="border-b border-border bg-secondary/35">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14">
           <SectionHeader
             eyebrow="Services"
@@ -488,7 +478,7 @@ export default async function HomePage() {
             action={
               <Link
                 href="/services"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-terracotta hover:underline transition-colors"
               >
                 <span>Explore all services</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -498,61 +488,63 @@ export default async function HomePage() {
           />
 
           {/* Service 01: Business Websites (Featured Split Card) */}
-          <Card className="gap-0 ring-0 rounded-3xl bento-card p-5 sm:p-7 mb-5">
-            <SplitSection
-              visual={
-                <IllustrationCard
-                  src={leadService.illustration}
-                  alt={leadService.illustrationAlt}
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-              }
-            >
-              <div className="flex items-center gap-3">
-                <IconBadge iconName={leadService.icon} size="lg" />
-                <span className="font-mono text-sm uppercase tracking-widest text-primary">
-                  01
-                </span>
-              </div>
+          <Reveal variant="up">
+            <Card className="gap-0 ring-0 rounded-3xl bento-card p-5 sm:p-7 mb-5">
+              <SplitSection
+                visual={
+                  <IllustrationCard
+                    src={leadService.illustration}
+                    alt={leadService.illustrationAlt}
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                  />
+                }
+              >
+                <div className="flex items-center gap-3">
+                  <IconBadge iconName={leadService.icon} size="lg" />
+                  <span className="font-mono text-sm uppercase tracking-widest text-primary">
+                    01
+                  </span>
+                </div>
 
-              <h3 className="font-display text-xl sm:text-2xl font-bold text-foreground leading-snug">
-                {leadService.title}
-              </h3>
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-foreground leading-snug">
+                  {leadService.title}
+                </h3>
 
-              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                {leadService.description}
-              </p>
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  {leadService.description}
+                </p>
 
-              <ul className="space-y-2 pt-1">
-                {leadService.benefits.map((benefit) => (
-                  <li
-                    key={benefit}
-                    className="flex items-start gap-2.5 text-sm text-foreground/85"
+                <ul className="space-y-2 pt-1">
+                  {leadService.benefits.map((benefit) => (
+                    <li
+                      key={benefit}
+                      className="flex items-start gap-2.5 text-sm text-foreground/85"
+                    >
+                      <CheckCircle2
+                        className="h-4 w-4 text-primary shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
+                      <span>{benefit}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <WhatsAppButton
+                    message={leadService.whatsappMessage}
+                    className="h-auto py-2.5 px-4 rounded-xl"
+                  />
+                  <Link
+                    href={`/services#${leadService.slug}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-terracotta hover:underline transition-colors px-2 py-2"
                   >
-                    <CheckCircle2
-                      className="h-4 w-4 text-primary shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <span>{benefit}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <WhatsAppButton
-                  message={leadService.whatsappMessage}
-                  className="h-auto py-2.5 px-4 rounded-xl"
-                />
-                <Link
-                  href={`/services#${leadService.slug}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline px-2 py-2"
-                >
-                  <span>See service details</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </SplitSection>
-          </Card>
+                    <span>See service details</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </SplitSection>
+            </Card>
+          </Reveal>
 
           {/* Services 02-07: Balanced 3x2 Visual Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
@@ -560,41 +552,45 @@ export default async function HomePage() {
               const serviceNumber = String(idx + 2).padStart(2, "0");
 
               return (
-                <Card
+                <Reveal
                   key={service.slug}
-                  className="gap-0 ring-0 p-4 sm:p-5 rounded-2xl bento-card flex flex-col justify-between"
+                  variant="up"
+                  delay={(idx % 3) * 80}
+                  className="h-full"
                 >
-                  <div>
-                    <IllustrationCard
-                      src={service.illustration}
-                      alt={service.illustrationAlt}
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
-                      className="mb-4 p-1.5"
-                    />
+                  <Card className="group h-full gap-0 ring-0 p-4 sm:p-5 rounded-2xl bento-card bento-card-interactive flex flex-col justify-between">
+                    <div>
+                      <IllustrationCard
+                        src={service.illustration}
+                        alt={service.illustrationAlt}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
+                        className="mb-4 p-1.5"
+                      />
 
-                    <div className="flex items-center justify-between gap-2">
-                      <IconBadge iconName={service.icon} size="md" />
-                      <span className="font-mono text-sm text-muted-foreground">
-                        {serviceNumber}
-                      </span>
+                      <div className="flex items-center justify-between gap-2">
+                        <IconBadge iconName={service.icon} size="md" />
+                        <span className="font-mono text-sm text-muted-foreground">
+                          {serviceNumber}
+                        </span>
+                      </div>
+
+                      <h3 className="font-display text-base sm:text-lg font-bold text-foreground mt-3 mb-1.5 leading-snug">
+                        {service.title}
+                      </h3>
+
+                      <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                        {service.description}
+                      </p>
                     </div>
 
-                    <h3 className="font-display text-base sm:text-lg font-bold text-foreground mt-3 mb-1.5 leading-snug">
-                      {service.title}
-                    </h3>
-
-                    <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                      {service.description}
-                    </p>
-                  </div>
-
-                  <WhatsAppButton
-                    variant="secondary"
-                    size="sm"
-                    message={service.whatsappMessage}
-                    className="w-full justify-center h-auto py-2.5 rounded-xl"
-                  />
-                </Card>
+                    <WhatsAppButton
+                      variant="secondary"
+                      size="sm"
+                      message={service.whatsappMessage}
+                      className="w-full justify-center h-auto py-2.5 rounded-xl"
+                    />
+                  </Card>
+                </Reveal>
               );
             })}
           </div>
@@ -611,27 +607,38 @@ export default async function HomePage() {
             className="mb-8"
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
-            {PROCESS_STEPS.map(({ step, icon, title, description }) => (
-              <Card
-                key={step}
-                className="gap-0 ring-0 p-5 sm:p-6 rounded-2xl bento-card flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <IconBadge icon={icon} size="lg" />
-                    <span className="font-mono text-sm uppercase tracking-wider text-primary">
-                      {step}
-                    </span>
+          <div className="relative grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+            <div
+              aria-hidden="true"
+              className="hidden md:block pointer-events-none absolute top-12 left-[16%] right-[16%] border-t-2 border-dashed border-terracotta/30"
+            />
+            {PROCESS_STEPS.map(({ step, icon, title, description }, idx) => (
+              <Reveal key={step} variant="up" delay={idx * 100} className="h-full">
+                <Card className="group relative z-10 h-full gap-0 ring-0 p-5 sm:p-6 rounded-2xl bento-card bento-card-interactive flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-start justify-between gap-2 mb-4">
+                      <IconBadge icon={icon} size="lg" />
+                      <div className="flex flex-col items-end">
+                        <span className="font-mono text-sm uppercase tracking-wider text-terracotta">
+                          {step}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="font-display text-3xl font-extrabold leading-none text-terracotta/15 group-hover:text-terracotta/30 transition-colors select-none mt-1"
+                        >
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                      </div>
+                    </div>
+                    <h3 className="font-display text-lg font-bold text-foreground mb-1.5 leading-snug">
+                      {title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed text-pretty">
+                      {description}
+                    </p>
                   </div>
-                  <h3 className="font-display text-lg font-bold text-foreground mb-1.5 leading-snug">
-                    {title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {description}
-                  </p>
-                </div>
-              </Card>
+                </Card>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -642,7 +649,9 @@ export default async function HomePage() {
         <section className="border-b border-border">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14">
             <div className="max-w-3xl mx-auto">
-              <TestimonialsCarousel testimonials={verifiedTestimonials} />
+              <Reveal variant="fade">
+                <TestimonialsCarousel testimonials={verifiedTestimonials} />
+              </Reveal>
             </div>
           </div>
         </section>
@@ -650,7 +659,7 @@ export default async function HomePage() {
 
       {/* 6. Latest Helpful Guides */}
       {displayPosts.length > 0 && (
-        <section className="border-b border-border">
+        <section className="border-b border-border bg-secondary/35">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14">
             <SectionHeader
               eyebrow="Helpful Guides"
@@ -659,7 +668,7 @@ export default async function HomePage() {
               action={
                 <Link
                   href="/blog"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-terracotta hover:underline transition-colors"
                 >
                   <span>Read all guides</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -669,52 +678,61 @@ export default async function HomePage() {
             />
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
-              {displayPosts.map((post) => {
+              {displayPosts.map((post, idx) => {
                 const formatted = formatPublicPost(post);
 
                 return (
-                  <Link
+                  <Reveal
                     key={post.id}
-                    href={`/blog/${post.slug}`}
-                    className="group block"
+                    variant="up"
+                    delay={idx * 90}
+                    className="h-full"
                   >
-                    <Card className="h-full gap-0 ring-0 w-full p-4 sm:p-5 rounded-2xl bento-card bento-card-interactive text-left flex flex-col justify-between">
-                      <div>
-                        <div className="rounded-xl overflow-hidden border border-border bg-secondary/30 aspect-[16/10] mb-4">
-                          <Image
-                            src={formatted.imageSrc}
-                            alt={formatted.imageAlt}
-                            width={formatted.hasCoverPhoto ? 1200 : 800}
-                            height={formatted.hasCoverPhoto ? 630 : 600}
-                            sizes="(max-width: 768px) 100vw, 360px"
-                            loading="lazy"
-                            unoptimized={isUnoptimizedBlogImageSrc(
-                              formatted.imageSrc
-                            )}
-                            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="group block h-full"
+                    >
+                      <Card className="h-full gap-0 ring-0 w-full p-4 sm:p-5 rounded-2xl bento-card bento-card-interactive text-left flex flex-col justify-between">
+                        <div>
+                          <div className="rounded-xl overflow-hidden border border-border bg-secondary/30 aspect-[16/10] mb-4">
+                            <ThemedCoverImage
+                              src={formatted.imageSrc}
+                              alt={formatted.imageAlt}
+                              width={formatted.hasCoverPhoto ? 1200 : 800}
+                              height={formatted.hasCoverPhoto ? 630 : 600}
+                              sizes="(max-width: 768px) 100vw, 360px"
+                              loading="lazy"
+                              unoptimized={isUnoptimizedBlogImageSrc(
+                                formatted.imageSrc
+                              )}
+                              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                            />
+                          </div>
+
+                          <div className="flex items-center justify-between gap-2 font-mono text-sm text-muted-foreground mb-2">
+                            <span>{formatDate(post.publishedAt)}</span>
+                            <span>{post.readingTime || "Quick read"}</span>
+                          </div>
+
+                          <h3 className="font-display text-base font-bold text-foreground group-hover:text-primary transition-colors leading-snug mb-1.5">
+                            {formatted.title}
+                          </h3>
+
+                          <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                            {formatted.cardExcerpt}
+                          </p>
+                        </div>
+
+                        <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:text-terracotta transition-colors">
+                          <span>Read guide</span>
+                          <ArrowRight
+                            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                            aria-hidden="true"
                           />
                         </div>
-
-                        <div className="flex items-center justify-between gap-2 font-mono text-sm text-muted-foreground mb-2">
-                          <span>{formatDate(post.publishedAt)}</span>
-                          <span>{post.readingTime || "Quick read"}</span>
-                        </div>
-
-                        <h3 className="font-display text-base font-bold text-foreground group-hover:text-primary transition-colors leading-snug mb-1.5">
-                          {formatted.title}
-                        </h3>
-
-                        <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                          {formatted.cardExcerpt}
-                        </p>
-                      </div>
-
-                      <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-                        <span>Read guide</span>
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </div>
-                    </Card>
-                  </Link>
+                      </Card>
+                    </Link>
+                  </Reveal>
                 );
               })}
             </div>

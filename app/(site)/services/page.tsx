@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, HelpCircle } from "lucide-react";
 import { cn } from "cn";
 import { BRAND_NAME } from "@/lib/brand";
 import { PUBLIC_SERVICES } from "@/lib/content/services";
 import { IconBadge, ServiceIcon } from "@/components/site/service-icon";
+import { Reveal } from "@/components/site/reveal";
 import { SectionHeader } from "@/components/site/section-header";
 import { IllustrationCard, SplitSection } from "@/components/site/split-section";
 import { FaqAccordion, type FaqItem } from "@/components/site/faq-accordion";
@@ -91,7 +93,11 @@ export default function ServicesPage() {
             }
           />
 
-          <nav aria-label="Jump to a service" className="flex flex-wrap gap-2">
+          <nav
+            aria-label="Jump to a service"
+            className="flex flex-wrap gap-2 animate-hero-up"
+            style={{ "--stagger-delay": "120ms" } as CSSProperties}
+          >
             {PUBLIC_SERVICES.map((service) => (
               <a
                 key={service.slug}
@@ -116,60 +122,61 @@ export default function ServicesPage() {
             const serviceNumber = String(index + 1).padStart(2, "0");
 
             return (
-              <Card
-                key={service.slug}
-                id={service.slug}
-                className="scroll-mt-24 gap-0 ring-0 rounded-3xl bento-card p-5 sm:p-7 md:p-8"
-              >
-                <SplitSection
-                  reverse={index % 2 === 1}
-                  visual={
-                    <IllustrationCard
-                      src={service.illustration}
-                      alt={service.illustrationAlt}
-                      priority={index === 0}
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                    />
-                  }
+              <Reveal key={service.slug} variant="up">
+                <Card
+                  id={service.slug}
+                  className="scroll-mt-24 gap-0 ring-0 rounded-3xl bento-card p-5 sm:p-7 md:p-8"
                 >
-                  <div className="flex items-center gap-3">
-                    <IconBadge iconName={service.icon} size="lg" />
-                    <span className="font-mono text-sm uppercase tracking-widest text-primary">
-                      Service {serviceNumber}
-                    </span>
-                  </div>
+                  <SplitSection
+                    reverse={index % 2 === 1}
+                    visual={
+                      <IllustrationCard
+                        src={service.illustration}
+                        alt={service.illustrationAlt}
+                        priority={index === 0}
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                      />
+                    }
+                  >
+                    <div className="flex items-center gap-3">
+                      <IconBadge iconName={service.icon} size="lg" />
+                      <span className="font-mono text-sm uppercase tracking-widest text-primary">
+                        Service {serviceNumber}
+                      </span>
+                    </div>
 
-                  <h2 className="font-display text-xl sm:text-2xl font-bold text-foreground leading-snug">
-                    {service.title}
-                  </h2>
+                    <h2 className="font-display text-xl sm:text-2xl font-bold text-foreground leading-snug">
+                      {service.title}
+                    </h2>
 
-                  <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                    {service.description}
-                  </p>
+                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                      {service.description}
+                    </p>
 
-                  <ul className="space-y-2 pt-1">
-                    {service.benefits.map((benefit) => (
-                      <li
-                        key={benefit}
-                        className="flex items-start gap-2.5 text-sm text-foreground/85"
-                      >
-                        <CheckCircle2
-                          className="h-4 w-4 text-primary shrink-0 mt-0.5"
-                          aria-hidden="true"
-                        />
-                        <span>{benefit}</span>
-                      </li>
-                    ))}
-                  </ul>
+                    <ul className="space-y-2 pt-1">
+                      {service.benefits.map((benefit) => (
+                        <li
+                          key={benefit}
+                          className="flex items-start gap-2.5 text-sm text-foreground/85"
+                        >
+                          <CheckCircle2
+                            className="h-4 w-4 text-primary shrink-0 mt-0.5"
+                            aria-hidden="true"
+                          />
+                          <span>{benefit}</span>
+                        </li>
+                      ))}
+                    </ul>
 
-                  <div className="pt-2">
-                    <WhatsAppButton
-                      message={service.whatsappMessage}
-                      className="h-auto py-2.5 px-5 rounded-xl"
-                    />
-                  </div>
-                </SplitSection>
-              </Card>
+                    <div className="pt-2">
+                      <WhatsAppButton
+                        message={service.whatsappMessage}
+                        className="h-auto py-2.5 px-5 rounded-xl"
+                      />
+                    </div>
+                  </SplitSection>
+                </Card>
+              </Reveal>
             );
           })}
         </div>
@@ -194,7 +201,9 @@ export default function ServicesPage() {
             </div>
 
             <div className="lg:col-span-7">
-              <FaqAccordion faqs={SERVICE_FAQS} />
+              <Reveal variant="up" delay={100}>
+                <FaqAccordion faqs={SERVICE_FAQS} />
+              </Reveal>
             </div>
           </div>
         </div>

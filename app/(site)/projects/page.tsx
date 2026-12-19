@@ -10,6 +10,7 @@ import {
   type PublicProjectFilterKey,
 } from "@/lib/content/projects";
 import { ProjectCard } from "@/components/site/project-card";
+import { Reveal } from "@/components/site/reveal";
 import { SectionHeader } from "@/components/site/section-header";
 import { IconBadge } from "@/components/site/service-icon";
 import { CtaStrip } from "@/components/site/cta-strip";
@@ -119,19 +120,23 @@ export default function ProjectsPage({
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
-            {PROJECT_STANDARDS.map(({ icon, title, description }) => (
-              <Card
+            {PROJECT_STANDARDS.map(({ icon, title, description }, idx) => (
+              <Reveal
                 key={title}
-                className="gap-0 ring-0 p-5 sm:p-6 rounded-2xl bento-card space-y-3"
+                variant="up"
+                delay={idx * 90}
+                className="h-full"
               >
-                <IconBadge icon={icon} size="lg" />
-                <h3 className="font-display text-lg font-bold text-foreground leading-snug">
-                  {title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {description}
-                </p>
-              </Card>
+                <Card className="group h-full gap-0 ring-0 p-5 sm:p-6 rounded-2xl bento-card bento-card-interactive space-y-3">
+                  <IconBadge icon={icon} size="lg" />
+                  <h3 className="font-display text-lg font-bold text-foreground leading-snug">
+                    {title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {description}
+                  </p>
+                </Card>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -233,15 +238,20 @@ async function ProjectsContent({
       )}
 
       {filtered.length === 1 ? (
-        <ProjectCard project={filtered[0]} featuredLayout priority />
+        <Reveal variant="up">
+          <ProjectCard project={filtered[0]} featuredLayout priority />
+        </Reveal>
       ) : filtered.length > 1 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
           {filtered.map((project, index) => (
-            <ProjectCard
+            <Reveal
               key={project.id}
-              project={project}
-              priority={index === 0}
-            />
+              variant="up"
+              delay={Math.min(index * 80, 240)}
+              className="h-full"
+            >
+              <ProjectCard project={project} priority={index === 0} />
+            </Reveal>
           ))}
         </div>
       ) : (

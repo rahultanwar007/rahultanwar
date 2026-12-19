@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" fill="none">
   <defs>
     <radialGradient id="glowAdmin" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(560 140) rotate(140) scale(420 280)">
-      <stop stop-color="#818CF8" stop-opacity="0.26"/>
-      <stop offset="1" stop-color="#818CF8" stop-opacity="0"/>
+      <stop stop-color="#E08A66" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#E08A66" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="accentAdmin" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#4F46E5"/>
-      <stop offset="1" stop-color="#818CF8"/>
+      <stop stop-color="#B4532F"/>
+      <stop offset="1" stop-color="#E08A66"/>
     </linearGradient>
   </defs>
-  <rect width="800" height="600" rx="28" fill="#0B0B12"/>
+  <rect width="800" height="600" rx="28" fill="#0E1012"/>
   <rect width="800" height="600" rx="28" fill="url(#glowAdmin)"/>
-  <rect x="0.75" y="0.75" width="798.5" height="598.5" rx="27.25" stroke="#252538" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="798.5" height="598.5" rx="27.25" stroke="#25292D" stroke-width="1.5"/>
 
   <!-- Editor Window -->
-  <rect x="64" y="68" width="672" height="464" rx="22" fill="#13131D" stroke="#252538" stroke-width="1.5"/>
-  <path d="M64 90C64 77.8497 73.8497 68 86 68H714C726.15 68 736 77.8497 736 90V122H64V90Z" fill="#1A1A26"/>
-  <line x1="64" y1="122" x2="736" y2="122" stroke="#252538" stroke-width="1.5"/>
+  <rect x="64" y="68" width="672" height="464" rx="22" fill="#15181B" stroke="#25292D" stroke-width="1.5"/>
+  <path d="M64 90C64 77.8497 73.8497 68 86 68H714C726.15 68 736 77.8497 736 90V122H64V90Z" fill="#1B1F23"/>
+  <line x1="64" y1="122" x2="736" y2="122" stroke="#25292D" stroke-width="1.5"/>
 
   <!-- Top Bar Controls -->
   <circle cx="94" cy="95" r="5.5" fill="#F87171" fill-opacity="0.8"/>
   <circle cx="112" cy="95" r="5.5" fill="#FBBF24" fill-opacity="0.8"/>
   <circle cx="130" cy="95" r="5.5" fill="#34D399" fill-opacity="0.8"/>
-  <text x="162" y="100" fill="#FAFAFC" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Easy Page Editor</text>
+  <text x="162" y="100" fill="#F2F3F4" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Easy Page Editor</text>
 
   <!-- Saved Badge -->
   <rect x="590" y="81" width="118" height="28" rx="14" fill="#10B981" fill-opacity="0.18" stroke="#10B981" stroke-opacity="0.5"/>
@@ -30,62 +30,62 @@
   <text x="622" y="100" fill="#34D399" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Changes Live</text>
 
   <!-- Left Editable Page Canvas -->
-  <rect x="92" y="148" width="388" height="356" rx="16" fill="#0E0E17" stroke="#252538"/>
+  <rect x="92" y="148" width="388" height="356" rx="16" fill="#111417" stroke="#25292D"/>
 
   <!-- Highlighted Editable Headline Block -->
-  <rect x="114" y="170" width="344" height="84" rx="12" fill="#4F46E5" fill-opacity="0.12" stroke="#818CF8" stroke-width="1.75" stroke-dasharray="6 4"/>
-  <circle cx="114" cy="170" r="4.5" fill="#818CF8"/>
-  <circle cx="458" cy="170" r="4.5" fill="#818CF8"/>
-  <circle cx="114" cy="254" r="4.5" fill="#818CF8"/>
-  <circle cx="458" cy="254" r="4.5" fill="#818CF8"/>
-  <rect x="132" y="188" width="236" height="16" rx="5" fill="#FAFAFC"/>
-  <rect x="132" y="214" width="184" height="10" rx="5" fill="#9D9DAF" fill-opacity="0.7"/>
+  <rect x="114" y="170" width="344" height="84" rx="12" fill="#B4532F" fill-opacity="0.12" stroke="#E08A66" stroke-width="1.75" stroke-dasharray="6 4"/>
+  <circle cx="114" cy="170" r="4.5" fill="#E08A66"/>
+  <circle cx="458" cy="170" r="4.5" fill="#E08A66"/>
+  <circle cx="114" cy="254" r="4.5" fill="#E08A66"/>
+  <circle cx="458" cy="254" r="4.5" fill="#E08A66"/>
+  <rect x="132" y="188" width="236" height="16" rx="5" fill="#F2F3F4"/>
+  <rect x="132" y="214" width="184" height="10" rx="5" fill="#98A0A8" fill-opacity="0.7"/>
   <rect x="380" y="180" width="64" height="22" rx="8" fill="url(#accentAdmin)"/>
-  <text x="412" y="195" text-anchor="middle" fill="#FAFAFC" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700">Editing</text>
+  <text x="412" y="195" text-anchor="middle" fill="#F2F3F4" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700">Editing</text>
 
   <!-- Editable Photo Card -->
-  <rect x="114" y="274" width="344" height="122" rx="14" fill="#1A1A26" stroke="#252538"/>
-  <rect x="132" y="292" width="132" height="86" rx="10" fill="url(#accentAdmin)" fill-opacity="0.22" stroke="#818CF8" stroke-opacity="0.35"/>
-  <circle cx="170" cy="322" r="11" fill="#818CF8" fill-opacity="0.7"/>
-  <path d="M144 366L174 336L198 358L220 340L252 366H144Z" fill="#818CF8" fill-opacity="0.45"/>
-  <rect x="284" y="302" width="144" height="12" rx="5" fill="#FAFAFC" fill-opacity="0.85"/>
-  <rect x="284" y="324" width="118" height="8" rx="4" fill="#9D9DAF" fill-opacity="0.55"/>
-  <rect x="284" y="346" width="112" height="28" rx="9" fill="#252538"/>
-  <text x="340" y="364" text-anchor="middle" fill="#FAFAFC" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600">Swap Photo</text>
+  <rect x="114" y="274" width="344" height="122" rx="14" fill="#1B1F23" stroke="#25292D"/>
+  <rect x="132" y="292" width="132" height="86" rx="10" fill="url(#accentAdmin)" fill-opacity="0.22" stroke="#E08A66" stroke-opacity="0.35"/>
+  <circle cx="170" cy="322" r="11" fill="#E08A66" fill-opacity="0.7"/>
+  <path d="M144 366L174 336L198 358L220 340L252 366H144Z" fill="#E08A66" fill-opacity="0.45"/>
+  <rect x="284" y="302" width="144" height="12" rx="5" fill="#F2F3F4" fill-opacity="0.85"/>
+  <rect x="284" y="324" width="118" height="8" rx="4" fill="#98A0A8" fill-opacity="0.55"/>
+  <rect x="284" y="346" width="112" height="28" rx="9" fill="#25292D"/>
+  <text x="340" y="364" text-anchor="middle" fill="#F2F3F4" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600">Swap Photo</text>
 
   <!-- Quick Hours Row -->
-  <rect x="114" y="414" width="344" height="68" rx="14" fill="#1A1A26" stroke="#252538"/>
-  <rect x="134" y="434" width="140" height="10" rx="5" fill="#FAFAFC" fill-opacity="0.8"/>
-  <rect x="134" y="454" width="196" height="8" rx="4" fill="#9D9DAF" fill-opacity="0.55"/>
+  <rect x="114" y="414" width="344" height="68" rx="14" fill="#1B1F23" stroke="#25292D"/>
+  <rect x="134" y="434" width="140" height="10" rx="5" fill="#F2F3F4" fill-opacity="0.8"/>
+  <rect x="134" y="454" width="196" height="8" rx="4" fill="#98A0A8" fill-opacity="0.55"/>
   <rect x="382" y="436" width="56" height="24" rx="12" fill="#10B981" fill-opacity="0.2"/>
   <circle cx="424" cy="448" r="8" fill="#10B981"/>
 
   <!-- Right Control Sidebar -->
-  <rect x="502" y="148" width="206" height="356" rx="16" fill="#1A1A26" stroke="#252538"/>
-  <text x="524" y="180" fill="#FAFAFC" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Page Controls</text>
+  <rect x="502" y="148" width="206" height="356" rx="16" fill="#1B1F23" stroke="#25292D"/>
+  <text x="524" y="180" fill="#F2F3F4" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Page Controls</text>
 
   <!-- Toggle 1 -->
-  <rect x="522" y="200" width="166" height="54" rx="12" fill="#13131D" stroke="#252538"/>
-  <rect x="536" y="216" width="76" height="8" rx="4" fill="#FAFAFC" fill-opacity="0.85"/>
-  <rect x="536" y="232" width="52" height="6" rx="3" fill="#9D9DAF" fill-opacity="0.5"/>
-  <rect x="636" y="217" width="38" height="20" rx="10" fill="#4F46E5"/>
-  <circle cx="664" cy="227" r="7" fill="#FAFAFC"/>
+  <rect x="522" y="200" width="166" height="54" rx="12" fill="#15181B" stroke="#25292D"/>
+  <rect x="536" y="216" width="76" height="8" rx="4" fill="#F2F3F4" fill-opacity="0.85"/>
+  <rect x="536" y="232" width="52" height="6" rx="3" fill="#98A0A8" fill-opacity="0.5"/>
+  <rect x="636" y="217" width="38" height="20" rx="10" fill="#B4532F"/>
+  <circle cx="664" cy="227" r="7" fill="#F2F3F4"/>
 
   <!-- Toggle 2 -->
-  <rect x="522" y="268" width="166" height="54" rx="12" fill="#13131D" stroke="#252538"/>
-  <rect x="536" y="284" width="84" height="8" rx="4" fill="#FAFAFC" fill-opacity="0.85"/>
-  <rect x="536" y="300" width="60" height="6" rx="3" fill="#9D9DAF" fill-opacity="0.5"/>
+  <rect x="522" y="268" width="166" height="54" rx="12" fill="#15181B" stroke="#25292D"/>
+  <rect x="536" y="284" width="84" height="8" rx="4" fill="#F2F3F4" fill-opacity="0.85"/>
+  <rect x="536" y="300" width="60" height="6" rx="3" fill="#98A0A8" fill-opacity="0.5"/>
   <rect x="636" y="285" width="38" height="20" rx="10" fill="#10B981"/>
-  <circle cx="664" cy="295" r="7" fill="#FAFAFC"/>
+  <circle cx="664" cy="295" r="7" fill="#F2F3F4"/>
 
   <!-- Toggle 3 -->
-  <rect x="522" y="336" width="166" height="54" rx="12" fill="#13131D" stroke="#252538"/>
-  <rect x="536" y="352" width="70" height="8" rx="4" fill="#FAFAFC" fill-opacity="0.85"/>
-  <rect x="536" y="368" width="54" height="6" rx="3" fill="#9D9DAF" fill-opacity="0.5"/>
-  <rect x="636" y="353" width="38" height="20" rx="10" fill="#4F46E5"/>
-  <circle cx="664" cy="363" r="7" fill="#FAFAFC"/>
+  <rect x="522" y="336" width="166" height="54" rx="12" fill="#15181B" stroke="#25292D"/>
+  <rect x="536" y="352" width="70" height="8" rx="4" fill="#F2F3F4" fill-opacity="0.85"/>
+  <rect x="536" y="368" width="54" height="6" rx="3" fill="#98A0A8" fill-opacity="0.5"/>
+  <rect x="636" y="353" width="38" height="20" rx="10" fill="#B4532F"/>
+  <circle cx="664" cy="363" r="7" fill="#F2F3F4"/>
 
   <!-- Save Button -->
   <rect x="522" y="424" width="166" height="46" rx="13" fill="url(#accentAdmin)"/>
-  <text x="605" y="452" text-anchor="middle" fill="#FAFAFC" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Save Updates</text>
+  <text x="605" y="452" text-anchor="middle" fill="#F2F3F4" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Save Updates</text>
 </svg>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
+import { toggleThemeWithTransition } from "@/lib/theme-transition";
 
 const emptySubscribe = () => () => {};
 
@@ -73,7 +74,9 @@ export function StudioControlBar({
           {/* Theme Toggle (separated from main navbar) */}
           <button
             type="button"
-            onClick={() => setTheme(isDark ? "light" : "dark")}
+            onClick={(e) =>
+              toggleThemeWithTransition(isDark ? "light" : "dark", setTheme, e)
+            }
             title="Toggle Obsidian / Studio Light"
             aria-label="Toggle Dark or Light Theme"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-200 text-sm font-medium transition active:scale-95"

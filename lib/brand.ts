@@ -18,7 +18,7 @@ export const BRAND_SOCIALS = {
 } as const;
 
 export const BRAND_LOGO_URL =
-  "https://res.cloudinary.com/duzsrrztk/image/upload/v1795770233/tnwr.png";
+  "https://res.cloudinary.com/duzsrrztk/image/upload/v1797412268/clickgrow_xhdwio.png";
 
 export const BRAND_LOGO_WIDTH = 2172;
 export const BRAND_LOGO_HEIGHT = 724;

@@ -29,10 +29,10 @@ export default async function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "56px 64px",
-          backgroundColor: "#09090D",
+          backgroundColor: "#0E1012",
           backgroundImage:
-            "radial-gradient(circle at 18% 12%, rgba(129, 140, 248, 0.22), transparent 46%), radial-gradient(circle at 86% 84%, rgba(79, 70, 229, 0.20), transparent 48%)",
-          color: "#FAFAFC",
+            "radial-gradient(circle at 18% 12%, rgba(224, 138, 102, 0.22), transparent 46%), radial-gradient(circle at 86% 84%, rgba(180, 83, 47, 0.20), transparent 48%)",
+          color: "#F2F3F4",
           fontFamily: "sans-serif",
         }}
       >
@@ -52,10 +52,10 @@ export default async function OpenGraphImage() {
               gap: "12px",
               padding: "10px 20px",
               borderRadius: "9999px",
-              backgroundColor: "#121218",
-              border: "1px solid #22222E",
+              backgroundColor: "#15181B",
+              border: "1px solid #25292D",
               fontSize: "20px",
-              color: "#FAFAFC",
+              color: "#F2F3F4",
             }}
           >
             <div
@@ -75,10 +75,10 @@ export default async function OpenGraphImage() {
               alignItems: "center",
               padding: "10px 20px",
               borderRadius: "9999px",
-              backgroundColor: "#121218",
-              border: "1px solid #22222E",
+              backgroundColor: "#15181B",
+              border: "1px solid #25292D",
               fontSize: "20px",
-              color: "#9D9DAF",
+              color: "#98A0A8",
             }}
           >
             {domain}
@@ -102,7 +102,7 @@ export default async function OpenGraphImage() {
               fontWeight: 700,
               letterSpacing: "0.08em",
               textTransform: "uppercase",
-              color: "#818CF8",
+              color: "#E08A66",
             }}
           >
             {BRAND_NAME}
@@ -115,7 +115,7 @@ export default async function OpenGraphImage() {
               fontWeight: 800,
               lineHeight: 1.08,
               letterSpacing: "-0.02em",
-              color: "#FAFAFC",
+              color: "#F2F3F4",
             }}
           >
             {BRAND_TAGLINE}
@@ -126,7 +126,7 @@ export default async function OpenGraphImage() {
               display: "flex",
               fontSize: "26px",
               lineHeight: 1.4,
-              color: "#9D9DAF",
+              color: "#98A0A8",
             }}
           >
             Pages open instantly, look great on any screen, and help customers
@@ -185,8 +185,8 @@ export default async function OpenGraphImage() {
               gap: "10px",
               padding: "14px 26px",
               borderRadius: "16px",
-              backgroundColor: "#4F46E5",
-              color: "#FAFAFC",
+              backgroundColor: "#B4532F",
+              color: "#F4F5F6",
               fontSize: "22px",
               fontWeight: 700,
             }}

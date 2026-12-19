@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
@@ -21,6 +20,7 @@ import { ShareArticleButton } from "@/components/site/json-ld-inspector";
 import { ReadingProgress } from "@/components/site/reading-progress";
 import { ArticleContent } from "@/components/site/article-content";
 import { CtaStrip } from "@/components/site/cta-strip";
+import { ThemedCoverImage } from "@/components/site/split-section";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 
@@ -238,7 +238,7 @@ async function PostHeader({
 
         <div className="rounded-2xl bento-card overflow-hidden p-2 sm:p-3">
           <div className="rounded-xl overflow-hidden border border-border/60 bg-secondary/30 aspect-[16/10]">
-            <Image
+            <ThemedCoverImage
               src={display.imageSrc}
               alt={display.imageAlt}
               width={display.hasCoverPhoto ? 1200 : 800}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -18,6 +19,7 @@ import {
   type TestimonialItem,
 } from "@/components/site/testimonials-carousel";
 import { IconBadge } from "@/components/site/service-icon";
+import { Reveal } from "@/components/site/reveal";
 import { SectionHeader } from "@/components/site/section-header";
 import { IllustrationCard, SplitSection } from "@/components/site/split-section";
 import { CtaStrip } from "@/components/site/cta-strip";
@@ -109,7 +111,7 @@ export default async function AboutPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 md:pt-14 md:pb-16">
           <SplitSection
             visual={
-              <Card className="gap-3 ring-0 rounded-3xl bento-card p-3 sm:p-4 max-w-md mx-auto lg:ml-auto lg:mr-0">
+              <Card className="gap-3 ring-0 rounded-3xl bento-card p-3 sm:p-4 max-w-md mx-auto lg:ml-auto lg:mr-0 animate-hero-visual">
                 <IllustrationCard
                   src={OWNER_PHOTO_SRC}
                   alt={`${OWNER_NAME}, founder of ${BRAND_NAME}`}
@@ -136,7 +138,10 @@ export default async function AboutPage() {
               </Card>
             }
           >
-            <div>
+            <div
+              className="animate-hero-up"
+              style={{ "--stagger-delay": "0ms" } as CSSProperties}
+            >
               <Badge
                 variant="outline"
                 className="h-auto px-3 py-1 rounded-full bg-primary/10 border-primary/25 text-primary text-sm font-medium"
@@ -145,23 +150,32 @@ export default async function AboutPage() {
               </Badge>
             </div>
 
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-foreground">
+            <h1
+              className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-foreground animate-hero-up"
+              style={{ "--stagger-delay": "80ms" } as CSSProperties}
+            >
               Meet {OWNER_NAME}, founder of {BRAND_NAME}
             </h1>
 
-            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl">
+            <p
+              className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl animate-hero-up"
+              style={{ "--stagger-delay": "150ms" } as CSSProperties}
+            >
               I build fast, clear websites for business owners who want more
               customer enquiries without technical headaches.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-              <div className="flex items-center gap-2.5 rounded-2xl bento-card p-3">
+            <div
+              className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 animate-hero-up"
+              style={{ "--stagger-delay": "220ms" } as CSSProperties}
+            >
+              <div className="flex items-center gap-2.5 rounded-2xl bento-card bento-card-interactive p-3">
                 <IconBadge icon={MapPin} size="sm" />
                 <span className="text-sm font-medium text-foreground leading-snug">
                   Based in {BRAND_LOCATION}
                 </span>
               </div>
-              <div className="flex items-center gap-2.5 rounded-2xl bento-card p-3">
+              <div className="flex items-center gap-2.5 rounded-2xl bento-card bento-card-interactive p-3">
                 <IconBadge icon={MessageCircle} size="sm" />
                 <span className="text-sm font-medium text-foreground leading-snug">
                   Direct WhatsApp access from day one
@@ -169,7 +183,10 @@ export default async function AboutPage() {
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+            <div
+              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 animate-hero-up"
+              style={{ "--stagger-delay": "290ms" } as CSSProperties}
+            >
               <WhatsAppButton
                 size="lg"
                 message="Hi Rahul, I'd like to discuss a website for my business."
@@ -179,11 +196,14 @@ export default async function AboutPage() {
                 href="/projects"
                 className={cn(
                   buttonVariants({ variant: "outline", size: "lg" }),
-                  "h-auto py-3 px-5 rounded-xl bento-card bento-card-interactive text-foreground text-sm font-semibold gap-1.5"
+                  "group h-auto py-3 px-5 rounded-xl bento-card bento-card-interactive text-foreground text-sm font-semibold gap-1.5"
                 )}
               >
                 <span>See our work</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
               </Link>
             </div>
           </SplitSection>
@@ -201,19 +221,23 @@ export default async function AboutPage() {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
-            {WORK_PRINCIPLES.map(({ icon, title, description }) => (
-              <Card
+            {WORK_PRINCIPLES.map(({ icon, title, description }, idx) => (
+              <Reveal
                 key={title}
-                className="gap-0 ring-0 p-5 sm:p-6 rounded-2xl bento-card space-y-3"
+                variant="up"
+                delay={idx * 90}
+                className="h-full"
               >
-                <IconBadge icon={icon} size="lg" />
-                <h3 className="font-display text-lg font-bold text-foreground leading-snug">
-                  {title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {description}
-                </p>
-              </Card>
+                <Card className="group h-full gap-0 ring-0 p-5 sm:p-6 rounded-2xl bento-card bento-card-interactive space-y-3">
+                  <IconBadge icon={icon} size="lg" />
+                  <h3 className="font-display text-lg font-bold text-foreground leading-snug">
+                    {title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {description}
+                  </p>
+                </Card>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -222,53 +246,55 @@ export default async function AboutPage() {
       {/* 3. Built for Busy Business Owners (Alternating Split Section) */}
       <section className="border-b border-border">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14">
-          <SplitSection
-            reverse
-            visual={
-              <IllustrationCard
-                src="/images/service-easy-edit-admin.svg"
-                alt="Simple visual editing panel for changing page text and photos"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
-            }
-          >
-            <IconBadge icon={SlidersHorizontal} size="lg" />
+          <Reveal variant="up">
+            <SplitSection
+              reverse
+              visual={
+                <IllustrationCard
+                  src="/images/service-easy-edit-admin.svg"
+                  alt="Simple visual editing panel for changing page text and photos"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+              }
+            >
+              <IconBadge icon={SlidersHorizontal} size="lg" />
 
-            <h2 className="font-display text-xl sm:text-2xl font-bold text-foreground leading-snug">
-              Made for busy business owners, not tech teams
-            </h2>
+              <h2 className="font-display text-xl sm:text-2xl font-bold text-foreground leading-snug">
+                Made for busy business owners, not tech teams
+              </h2>
 
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-              Your website should save you time, not create another chore. We
-              handle the setup and hand you simple controls anyone on your team
-              can use.
-            </p>
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                Your website should save you time, not create another chore. We
+                handle the setup and hand you simple controls anyone on your team
+                can use.
+              </p>
 
-            <ul className="space-y-2 pt-1">
-              {OWNER_HIGHLIGHTS.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2.5 text-sm text-foreground/85"
+              <ul className="space-y-2 pt-1">
+                {OWNER_HIGHLIGHTS.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm text-foreground/85"
+                  >
+                    <CheckCircle2
+                      className="h-4 w-4 text-primary shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="pt-2">
+                <Link
+                  href="/services"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
                 >
-                  <CheckCircle2
-                    className="h-4 w-4 text-primary shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="pt-2">
-              <Link
-                href="/services"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-              >
-                <span>Explore our services</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </SplitSection>
+                  <span>Explore our services</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </SplitSection>
+          </Reveal>
         </div>
       </section>
 
@@ -277,7 +303,9 @@ export default async function AboutPage() {
         <section className="border-b border-border">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14">
             <div className="max-w-3xl mx-auto">
-              <TestimonialsCarousel testimonials={verifiedTestimonials} />
+              <Reveal variant="fade">
+                <TestimonialsCarousel testimonials={verifiedTestimonials} />
+              </Reveal>
             </div>
           </div>
         </section>

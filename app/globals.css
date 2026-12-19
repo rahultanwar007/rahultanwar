@@ -7,6 +7,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-terracotta: var(--theme-primary-end);
   --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: var(--font-plus-jakarta), var(--font-inter), sans-serif;
   --font-mono: var(--font-jetbrains-mono), monospace;
@@ -57,27 +58,27 @@
  * Global Theme Tokens — Edit ONLY this file to re-theme the site
  * ───────────────────────────────────────────────────────────── */
 :root {
-  /* Light Mode Palette */
-  --theme-bg: #FAFAFC;           /* Studio Alabaster */
-  --theme-surface: #FFFFFF;      /* Pure White */
-  --theme-primary: #4F46E5;      /* Deep Indigo Iris */
-  --theme-primary-end: #818CF8;  /* Luminous Periwinkle */
-  --theme-border: #E4E4EC;       /* Cool Quartz */
-  --theme-fg: #121218;
-  --theme-fg-on-primary: #FAFAFC;
-  --theme-secondary: #F2F2F7;
-  --theme-muted-fg: #6E6E80;
+  /* Light Mode Palette: Mist and terracotta */
+  --theme-bg: #F4F5F6;
+  --theme-surface: #FFFFFF;
+  --theme-primary: #1A1D21;
+  --theme-primary-end: #B4532F;
+  --theme-border: #E1E4E7;
+  --theme-fg: #1A1D21;
+  --theme-fg-on-primary: #F4F5F6;
+  --theme-secondary: #ECEEF0;
+  --theme-muted-fg: #5E6670;
 
-  /* Persistent Dark Surface Tokens (for code blocks & dark showcase banners) */
-  --theme-dark-bg: #09090D;      /* Void Monolith */
-  --theme-dark-surface: #121218; /* Obsidian Slate */
-  --theme-dark-border: #22222E;  /* Monolith Hairline */
-  --theme-dark-fg: #FAFAFC;      /* Studio Alabaster */
-  --theme-dark-accent: #818CF8;  /* Luminous Periwinkle */
+  /* Persistent Dark Surface Tokens (code blocks and dark banners) */
+  --theme-dark-bg: #0E1012;
+  --theme-dark-surface: #15181B;
+  --theme-dark-border: #25292D;
+  --theme-dark-fg: #F2F3F4;
+  --theme-dark-accent: #E08A66;
 
-  /* Ambient Stage Glows */
-  --theme-glow-1: color-mix(in srgb, var(--theme-primary) 8%, transparent);
-  --theme-glow-2: color-mix(in srgb, var(--theme-primary-end) 6%, transparent);
+  /* Glows off */
+  --theme-glow-1: transparent;
+  --theme-glow-2: transparent;
 
   /* Semantic / shadcn Variable Mapping */
   --background: var(--theme-bg);
@@ -115,20 +116,20 @@
 }
 
 .dark {
-  /* Dark Mode Palette */
-  --theme-bg: #09090D;           /* Void Monolith */
-  --theme-surface: #121218;      /* Obsidian Slate */
-  --theme-primary: #818CF8;      /* Luminous Periwinkle */
-  --theme-primary-end: #4F46E5;  /* Deep Indigo Iris */
-  --theme-border: #22222E;       /* Monolith Hairline */
-  --theme-fg: #FAFAFC;           /* Studio Alabaster */
-  --theme-fg-on-primary: #09090D;
-  --theme-secondary: #1A1A24;
-  --theme-muted-fg: #9D9DAF;
+  /* Dark Mode Palette: Mist and terracotta */
+  --theme-bg: #0E1012;
+  --theme-surface: #15181B;
+  --theme-primary: #F2F3F4;
+  --theme-primary-end: #E08A66;
+  --theme-border: #25292D;
+  --theme-fg: #F2F3F4;
+  --theme-fg-on-primary: #0E1012;
+  --theme-secondary: #1B1F23;
+  --theme-muted-fg: #98A0A8;
 
-  /* Ambient Stage Glows */
-  --theme-glow-1: color-mix(in srgb, var(--theme-primary) 13%, transparent);
-  --theme-glow-2: color-mix(in srgb, var(--theme-primary-end) 9%, transparent);
+  /* Glows off */
+  --theme-glow-1: transparent;
+  --theme-glow-2: transparent;
 
   /* Semantic / shadcn Variable Mapping */
   --background: var(--theme-bg);
@@ -184,6 +185,7 @@ body {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -192,44 +194,32 @@ body {
 /* Full-bleed responsive app surface driven by global theme variables */
 .app-stage {
   background-color: var(--theme-bg);
-  background-image:
-    radial-gradient(at 15% 5%, var(--theme-glow-1) 0px, transparent 48%),
-    radial-gradient(at 90% 12%, var(--theme-glow-2) 0px, transparent 42%);
-  background-repeat: no-repeat;
-  background-size: 100% 900px, 100% 900px;
 }
 
 .dark .app-stage {
   background-color: var(--theme-bg);
-  background-image:
-    radial-gradient(at 15% 5%, var(--theme-glow-1) 0px, transparent 48%),
-    radial-gradient(at 90% 12%, var(--theme-glow-2) 0px, transparent 42%),
-    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-  background-size: 100% 900px, 100% 900px, 32px 32px, 32px 32px;
-  background-repeat: no-repeat, no-repeat, repeat, repeat;
 }
 
-/* Bento card driven by global theme variables */
 .bento-card {
   background: var(--theme-surface);
   border: 1px solid var(--theme-border);
-  box-shadow: 0 2px 12px -4px color-mix(in srgb, var(--theme-dark-bg) 5%, transparent);
+  box-shadow: none;
 }
 
-.dark .bento-card {
-  background: var(--theme-surface);
-  border: 1px solid var(--theme-border);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
-}
-
-/* Interactive bento card */
 .bento-card-interactive {
-  transition: all 0.2s ease;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s ease,
+    box-shadow 0.28s ease;
 }
+
 .bento-card-interactive:hover {
-  border-color: var(--theme-primary);
-  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--theme-primary-end) 55%, var(--theme-border));
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px -12px rgba(26, 29, 33, 0.14);
+}
+
+.dark .bento-card-interactive:hover {
+  box-shadow: 0 16px 34px -12px rgba(0, 0, 0, 0.55);
 }
 
 .fade-slide {
@@ -241,6 +231,7 @@ body {
     opacity: 0;
     transform: translateY(6px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -251,9 +242,11 @@ body {
   0% {
     transform: scale(1);
   }
+
   45% {
     transform: scale(1.38);
   }
+
   100% {
     transform: scale(1);
   }
@@ -261,6 +254,144 @@ body {
 
 .heart-pop {
   animation: heartPop 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroScaleIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes heroFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-hero-up {
+  animation: heroFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) var(--stagger-delay, 0ms) both;
+}
+
+.animate-hero-visual {
+  animation: heroScaleIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+}
+
+.animate-hero-float {
+  animation: heroFloat 4.5s ease-in-out 0.9s infinite;
+}
+
+.reveal-item {
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal-item[data-revealed="false"] {
+  opacity: 0;
+}
+
+.reveal-item[data-revealed="false"][data-reveal-variant="up"] {
+  transform: translate3d(0, 40px, 0) scale(0.98);
+}
+
+.reveal-item[data-revealed="false"][data-reveal-variant="down"] {
+  transform: translate3d(0, -32px, 0);
+}
+
+.reveal-item[data-revealed="false"][data-reveal-variant="left"] {
+  transform: translate3d(40px, 0, 0);
+}
+
+.reveal-item[data-revealed="false"][data-reveal-variant="right"] {
+  transform: translate3d(-40px, 0, 0);
+}
+
+.reveal-item[data-revealed="false"][data-reveal-variant="scale"] {
+  transform: translate3d(0, 24px, 0) scale(0.93);
+}
+
+.reveal-item[data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@keyframes waPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(4, 120, 87, 0.45);
+  }
+
+  70% {
+    box-shadow: 0 0 0 12px rgba(4, 120, 87, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(4, 120, 87, 0);
+  }
+}
+
+.floating-wa-pulse {
+  animation: waPulse 2.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .animate-hero-up,
+  .animate-hero-visual,
+  .animate-hero-float,
+  .floating-wa-pulse,
+  .fade-slide {
+    animation: none !important;
+  }
+
+  .reveal-item,
+  .theme-toggle-icon {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .bento-card-interactive:hover {
+    transform: none;
+  }
 }
 
 @layer base {

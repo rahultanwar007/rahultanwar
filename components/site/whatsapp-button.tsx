@@ -27,7 +27,7 @@ export function WhatsAppButton({
   const external = isExternalWhatsAppUrl(href);
   const classes = cn(
     buttonVariants({ variant, size }),
-    "text-sm font-semibold gap-2",
+    "text-sm font-semibold gap-2 active:scale-[0.98] transition-transform",
     className
   );
 

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <radialGradient id="glowBlog" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(260 120) rotate(25) scale(440 280)">
+      <stop stop-color="#B4532F" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#B4532F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="blogGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#B4532F"/>
+      <stop offset="1" stop-color="#D97757"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" rx="28" fill="#F4F5F6"/>
+  <rect width="800" height="600" rx="28" fill="url(#glowBlog)"/>
+  <rect x="0.75" y="0.75" width="798.5" height="598.5" rx="27.25" stroke="#E1E4E7" stroke-width="1.5"/>
+
+  <!-- Main Writing Canvas -->
+  <rect x="92" y="64" width="616" height="472" rx="22" fill="#FFFFFF" stroke="#E1E4E7" stroke-width="1.5"/>
+
+  <!-- Formatting Toolbar -->
+  <path d="M92 86C92 73.8497 101.85 64 114 64H686C698.15 64 708 73.8497 708 86V124H92V86Z" fill="#F4F5F6"/>
+  <line x1="92" y1="124" x2="708" y2="124" stroke="#E1E4E7" stroke-width="1.5"/>
+
+  <rect x="120" y="80" width="32" height="28" rx="8" fill="#E1E4E7"/>
+  <text x="136" y="99" text-anchor="middle" fill="#1A1D21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800">B</text>
+  <rect x="160" y="80" width="32" height="28" rx="8" fill="#FFFFFF" stroke="#E1E4E7"/>
+  <text x="176" y="99" text-anchor="middle" fill="#5E6670" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-style="italic" font-weight="600">I</text>
+  <rect x="200" y="80" width="38" height="28" rx="8" fill="#FFFFFF" stroke="#E1E4E7"/>
+  <text x="219" y="99" text-anchor="middle" fill="#5E6670" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">H2</text>
+  <rect x="246" y="80" width="74" height="28" rx="8" fill="#B4532F" fill-opacity="0.2" stroke="#B4532F" stroke-opacity="0.4"/>
+  <text x="283" y="99" text-anchor="middle" fill="#B4532F" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">+ Photo</text>
+
+  <!-- Publish CTA -->
+  <rect x="556" y="77" width="126" height="34" rx="11" fill="#10B981"/>
+  <text x="619" y="99" text-anchor="middle" fill="#06281E" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Publish Post</text>
+
+  <!-- Cover Photo Banner -->
+  <rect x="132" y="152" width="536" height="148" rx="16" fill="url(#blogGrad)" fill-opacity="0.18" stroke="#B4532F" stroke-opacity="0.3"/>
+  <circle cx="232" cy="204" r="18" fill="#B4532F" fill-opacity="0.7"/>
+  <path d="M162 282L252 206L324 258L398 196L504 282H162Z" fill="#B4532F" fill-opacity="0.45"/>
+  <path d="M350 282L452 214L572 282H350Z" fill="#B4532F" fill-opacity="0.35"/>
+
+  <!-- Category Pills -->
+  <rect x="132" y="322" width="96" height="24" rx="12" fill="#B4532F" fill-opacity="0.2" stroke="#B4532F" stroke-opacity="0.35"/>
+  <text x="180" y="338" text-anchor="middle" fill="#B4532F" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600">Business Tips</text>
+  <rect x="238" y="322" width="82" height="24" rx="12" fill="#F4F5F6" stroke="#E1E4E7"/>
+  <text x="279" y="338" text-anchor="middle" fill="#5E6670" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600">Guides</text>
+
+  <!-- Post Headline & Body Lines -->
+  <rect x="132" y="366" width="420" height="20" rx="6" fill="#1A1D21"/>
+  <rect x="132" y="402" width="516" height="10" rx="5" fill="#5E6670" fill-opacity="0.65"/>
+  <rect x="132" y="424" width="484" height="10" rx="5" fill="#5E6670" fill-opacity="0.5"/>
+  <rect x="132" y="446" width="396" height="10" rx="5" fill="#5E6670" fill-opacity="0.4"/>
+
+  <!-- Typing Cursor & Status Footer -->
+  <rect x="536" y="442" width="3" height="18" rx="1.5" fill="#B4532F"/>
+  <line x1="132" y1="482" x2="668" y2="482" stroke="#E1E4E7"/>
+  <circle cx="144" cy="506" r="5" fill="#10B981"/>
+  <text x="158" y="510" fill="#5E6670" font-family="system-ui, -apple-system, sans-serif" font-size="12">Ready to share with your customers</text>
+</svg>

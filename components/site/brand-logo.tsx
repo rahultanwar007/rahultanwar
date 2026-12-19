@@ -37,7 +37,7 @@ export function BrandLogo({
       preload={preload}
       sizes="(max-width: 768px) 112px, 144px"
       className={cn(
-        "object-contain select-none transition-opacity group-hover:opacity-85 [filter:invert(1)_hue-rotate(180deg)_brightness(0.9)_contrast(1.15)_saturate(1.35)] dark:[filter:none]",
+        "object-contain select-none transition-opacity group-hover:opacity-85 dark:[filter:invert(1)_hue-rotate(180deg)_brightness(0.9)_contrast(1.15)_saturate(1.35)] [filter:none]",
         SIZE_CLASSES[size],
         className
       )}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -62,7 +62,31 @@ function isActivePath(pathname: string, href: string) {
 
 export function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const pathname = usePathname() || "/";
+
+  useEffect(() => {
+    function handleScroll() {
+      const scrollTop = window.scrollY;
+      setScrolled(scrollTop > 12);
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(
+        docHeight > 0
+          ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100)))
+          : 0
+      );
+    }
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, []);
 
   const isProjectDetail =
     pathname.startsWith("/projects/") && pathname !== "/projects";
@@ -73,7 +97,13 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-30 w-full bg-background/85 backdrop-blur-xl border-b border-border">
+      <header
+        className={`sticky top-0 z-30 w-full backdrop-blur-xl border-b border-border transition-shadow duration-200 ${
+          scrolled
+            ? "shadow-md shadow-black/5 dark:shadow-black/25 bg-background/95"
+            : "bg-background/85"
+        }`}
+      >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-4">
           {/* Left: mobile detail back-link, otherwise brand */}
           {isDetail && (
@@ -120,13 +150,19 @@ export function Navbar() {
                 <Link
                   key={l.href}
                   href={l.href}
-                  className={`px-3.5 py-1.5 rounded-xl text-sm font-medium transition ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-sm font-medium transition ${
                     active
                       ? "bg-card text-foreground shadow-xs font-semibold"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  {l.label}
+                  {active && (
+                    <span
+                      className="w-1.5 h-1.5 rounded-full bg-terracotta"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{l.label}</span>
                 </Link>
               );
             })}
@@ -157,6 +193,15 @@ export function Navbar() {
               )}
             </Button>
           </div>
+        </div>
+        <div
+          aria-hidden="true"
+          className="absolute bottom-0 left-0 right-0 h-[2px] pointer-events-none overflow-hidden"
+        >
+          <div
+            className="h-full bg-gradient-to-r from-[var(--theme-primary)] to-[var(--theme-primary-end)] transition-[width] duration-150 ease-out"
+            style={{ width: `${scrollProgress}%` }}
+          />
         </div>
       </header>
 
@@ -196,7 +241,7 @@ export function Navbar() {
                   onClick={() => setDrawerOpen(false)}
                   className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left transition ${
                     isActivePath(pathname, l.href)
-                      ? "bg-primary/15 border border-primary/30 text-primary font-semibold"
+                      ? "bg-terracotta/12 border border-terracotta/30 text-terracotta font-semibold"
                       : "text-foreground/80 hover:bg-secondary"
                   }`}
                 >

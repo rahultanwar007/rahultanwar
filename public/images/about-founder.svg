@@ -1,30 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" fill="none">
   <defs>
     <radialGradient id="aboutGlow1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 150) rotate(35) scale(460 360)">
-      <stop stop-color="#4F46E5" stop-opacity="0.3"/>
-      <stop offset="1" stop-color="#4F46E5" stop-opacity="0"/>
+      <stop stop-color="#B4532F" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#B4532F" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="aboutGlow2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(620 630) rotate(-30) scale(360 280)">
       <stop stop-color="#10B981" stop-opacity="0.22"/>
       <stop offset="1" stop-color="#10B981" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="aboutIndigo" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#4F46E5"/>
-      <stop offset="1" stop-color="#818CF8"/>
+      <stop stop-color="#B4532F"/>
+      <stop offset="1" stop-color="#E08A66"/>
     </linearGradient>
     <linearGradient id="aboutCardBg" x1="120" y1="90" x2="680" y2="690" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#161623"/>
-      <stop offset="1" stop-color="#10101A"/>
+      <stop stop-color="#181C20"/>
+      <stop offset="1" stop-color="#121518"/>
     </linearGradient>
   </defs>
 
-  <rect width="800" height="800" rx="32" fill="#0B0B12"/>
+  <rect width="800" height="800" rx="32" fill="#0E1012"/>
   <rect width="800" height="800" rx="32" fill="url(#aboutGlow1)"/>
   <rect width="800" height="800" rx="32" fill="url(#aboutGlow2)"/>
-  <rect x="0.75" y="0.75" width="798.5" height="798.5" rx="31.25" stroke="#252538" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="798.5" height="798.5" rx="31.25" stroke="#25292D" stroke-width="1.5"/>
 
   <!-- Subtle Studio Grid Dots -->
-  <g fill="#252538" fill-opacity="0.65">
+  <g fill="#25292D" fill-opacity="0.65">
     <circle cx="88" cy="88" r="2.5"/>
     <circle cx="124" cy="88" r="2.5"/>
     <circle cx="160" cy="88" r="2.5"/>
@@ -34,44 +34,44 @@
   </g>
 
   <!-- Main Founder Studio Card -->
-  <rect x="92" y="96" width="616" height="456" rx="28" fill="url(#aboutCardBg)" stroke="#252538" stroke-width="1.5"/>
+  <rect x="92" y="96" width="616" height="456" rx="28" fill="url(#aboutCardBg)" stroke="#25292D" stroke-width="1.5"/>
 
   <!-- Top Status Bar inside Studio Card -->
   <rect x="128" y="132" width="184" height="34" rx="17" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-opacity="0.4"/>
   <circle cx="150" cy="149" r="5" fill="#10B981"/>
-  <text x="166" y="154" fill="#FAFAFC" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Founder-Led Studio</text>
+  <text x="166" y="154" fill="#F2F3F4" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Founder-Led Studio</text>
 
   <!-- Portrait Monogram Frame -->
-  <circle cx="400" cy="300" r="108" fill="#1A1A26" stroke="#252538" stroke-width="2"/>
-  <circle cx="400" cy="300" r="92" fill="url(#aboutIndigo)" fill-opacity="0.2" stroke="#818CF8" stroke-opacity="0.55" stroke-width="2"/>
+  <circle cx="400" cy="300" r="108" fill="#1B1F23" stroke="#25292D" stroke-width="2"/>
+  <circle cx="400" cy="300" r="92" fill="url(#aboutIndigo)" fill-opacity="0.2" stroke="#E08A66" stroke-opacity="0.55" stroke-width="2"/>
   <circle cx="400" cy="300" r="70" fill="url(#aboutIndigo)"/>
-  <text x="400" y="316" text-anchor="middle" fill="#FAFAFC" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="800" letter-spacing="2">RT</text>
+  <text x="400" y="316" text-anchor="middle" fill="#F2F3F4" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="800" letter-spacing="2">RT</text>
 
   <!-- Caption inside Card -->
-  <text x="400" y="452" text-anchor="middle" fill="#FAFAFC" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700">Rahul Tanwar</text>
-  <text x="400" y="482" text-anchor="middle" fill="#9D9DAF" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="500">Helping businesses win customers online</text>
+  <text x="400" y="452" text-anchor="middle" fill="#F2F3F4" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700">Rahul Tanwar</text>
+  <text x="400" y="482" text-anchor="middle" fill="#98A0A8" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="500">Helping businesses win customers online</text>
 
   <!-- Mini Desktop Preview Card (Bottom Left) -->
   <g>
-    <rect x="92" y="582" width="320" height="126" rx="22" fill="#13131D" stroke="#252538" stroke-width="1.5"/>
+    <rect x="92" y="582" width="320" height="126" rx="22" fill="#15181B" stroke="#25292D" stroke-width="1.5"/>
     <circle cx="118" cy="606" r="4.5" fill="#F87171" fill-opacity="0.8"/>
     <circle cx="134" cy="606" r="4.5" fill="#FBBF24" fill-opacity="0.8"/>
     <circle cx="150" cy="606" r="4.5" fill="#34D399" fill-opacity="0.8"/>
-    <rect x="114" y="628" width="154" height="12" rx="6" fill="#FAFAFC" fill-opacity="0.85"/>
-    <rect x="114" y="650" width="118" height="8" rx="4" fill="#9D9DAF" fill-opacity="0.55"/>
-    <rect x="114" y="670" width="96" height="20" rx="10" fill="#4F46E5"/>
-    <rect x="292" y="622" width="96" height="68" rx="14" fill="#1A1A26" stroke="#252538"/>
-    <circle cx="340" cy="656" r="18" fill="#4F46E5" fill-opacity="0.25"/>
-    <path d="M332 656L337.5 661.5L349 650" stroke="#818CF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="114" y="628" width="154" height="12" rx="6" fill="#F2F3F4" fill-opacity="0.85"/>
+    <rect x="114" y="650" width="118" height="8" rx="4" fill="#98A0A8" fill-opacity="0.55"/>
+    <rect x="114" y="670" width="96" height="20" rx="10" fill="#B4532F"/>
+    <rect x="292" y="622" width="96" height="68" rx="14" fill="#1B1F23" stroke="#25292D"/>
+    <circle cx="340" cy="656" r="18" fill="#B4532F" fill-opacity="0.25"/>
+    <path d="M332 656L337.5 661.5L349 650" stroke="#E08A66" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 
   <!-- Direct WhatsApp Chat Badge (Bottom Right) -->
   <g>
-    <rect x="434" y="582" width="274" height="126" rx="22" fill="#13131D" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="434" y="582" width="274" height="126" rx="22" fill="#15181B" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.5"/>
     <circle cx="476" cy="630" r="22" fill="#10B981" fill-opacity="0.18"/>
     <path d="M468 630L473.5 635.5L485 624" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="512" y="626" fill="#FAFAFC" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700">Direct chat with</text>
-    <text x="512" y="646" fill="#FAFAFC" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700">the founder</text>
-    <text x="512" y="674" fill="#9D9DAF" font-family="system-ui, -apple-system, sans-serif" font-size="13">Clear updates on WhatsApp</text>
+    <text x="512" y="626" fill="#F2F3F4" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700">Direct chat with</text>
+    <text x="512" y="646" fill="#F2F3F4" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700">the founder</text>
+    <text x="512" y="674" fill="#98A0A8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Clear updates on WhatsApp</text>
   </g>
 </svg>

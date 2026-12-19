@@ -5,6 +5,7 @@ import { ArrowRight, Clock, HelpCircle, MessageCircle } from "lucide-react";
 import { cn } from "cn";
 import { ContactForm, CopyEmailCard } from "@/components/site/contact-form";
 import { FaqAccordion, type FaqItem } from "@/components/site/faq-accordion";
+import { Reveal } from "@/components/site/reveal";
 import { SectionHeader } from "@/components/site/section-header";
 import { IconBadge } from "@/components/site/service-icon";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
@@ -101,7 +102,7 @@ export default async function ContactPage({
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             {/* Left: Primary WhatsApp + Direct Email + Response Time */}
-            <div className="lg:col-span-5 space-y-4">
+            <Reveal variant="up" className="lg:col-span-5 space-y-4">
               <Card className="gap-4 ring-0 p-5 sm:p-6 rounded-3xl bento-card border-primary/25 bg-primary/5">
                 <IconBadge icon={MessageCircle} size="lg" />
                 <div className="space-y-1.5">
@@ -134,27 +135,29 @@ export default async function ContactPage({
                   </div>
                 </div>
               </Card>
-            </div>
+            </Reveal>
 
             {/* Right: Simple Message Form */}
-            <Card className="lg:col-span-7 gap-5 ring-0 p-5 sm:p-7 rounded-3xl bento-card">
-              <div className="space-y-1">
-                <h2 className="font-display text-lg sm:text-xl font-bold text-foreground leading-snug">
-                  Prefer email? Send a quick message
-                </h2>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Leave your details below and we will reply personally.
-                </p>
-              </div>
+            <Reveal variant="up" delay={100} className="lg:col-span-7">
+              <Card className="gap-5 ring-0 p-5 sm:p-7 rounded-3xl bento-card">
+                <div className="space-y-1">
+                  <h2 className="font-display text-lg sm:text-xl font-bold text-foreground leading-snug">
+                    Prefer email? Send a quick message
+                  </h2>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    Leave your details below and we will reply personally.
+                  </p>
+                </div>
 
-              <Suspense
-                fallback={
-                  <div className="h-72 rounded-xl bg-muted animate-pulse" />
-                }
-              >
-                <ContactFormWrapper searchParams={searchParams} />
-              </Suspense>
-            </Card>
+                <Suspense
+                  fallback={
+                    <div className="h-72 rounded-xl bg-muted animate-pulse" />
+                  }
+                >
+                  <ContactFormWrapper searchParams={searchParams} />
+                </Suspense>
+              </Card>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -178,7 +181,9 @@ export default async function ContactPage({
             </div>
 
             <div className="lg:col-span-7">
-              <FaqAccordion faqs={CONTACT_FAQS} />
+              <Reveal variant="up" delay={100}>
+                <FaqAccordion faqs={CONTACT_FAQS} />
+              </Reveal>
             </div>
           </div>
         </div>

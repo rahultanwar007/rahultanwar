@@ -1,13 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import {
   formatPublicPost,
   isUnoptimizedBlogImageSrc,
 } from "@/lib/content/blog";
+import { ThemedCoverImage } from "@/components/site/split-section";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -189,7 +189,7 @@ export function BlogExplorer({
             <Card className="h-full gap-0 ring-0 p-4 sm:p-5 rounded-2xl bento-card bento-card-interactive text-left flex flex-col justify-between">
               <div>
                 <div className="rounded-xl overflow-hidden border border-border bg-secondary/30 aspect-[16/10] mb-4">
-                  <Image
+                  <ThemedCoverImage
                     src={display.imageSrc}
                     alt={display.imageAlt}
                     width={display.hasCoverPhoto ? 1200 : 800}

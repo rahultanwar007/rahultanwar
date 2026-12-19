@@ -68,21 +68,21 @@ export function TestimonialsCarousel({
       >
         <div className="flex items-center justify-between gap-2 mb-3">
           <span
-            className="text-primary text-sm tracking-wider"
+            className="text-terracotta text-sm tracking-wider"
             aria-label={`${active.rating || 5} out of 5 stars`}
           >
             {"★".repeat(active.rating || 5)}
           </span>
-          <span className="px-2.5 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-sm">
+          <span className="px-2.5 py-0.5 rounded-full bg-terracotta/12 border border-terracotta/25 text-terracotta font-mono text-sm">
             ✓ Verified Client
           </span>
         </div>
 
-        <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed mb-4">
+        <p className="text-sm sm:text-base text-foreground/85 leading-relaxed mb-4">
           &ldquo;{active.content}&rdquo;
         </p>
 
-        <div className="flex items-center justify-between gap-3 pt-3 border-t border-zinc-100 dark:border-white/[0.06]">
+        <div className="flex items-center justify-between gap-3 pt-3 border-t border-border">
           <div className="flex items-center gap-3 min-w-0">
             {active.avatarUrl ? (
               <Image
@@ -97,7 +97,7 @@ export function TestimonialsCarousel({
               />
             ) : (
               <div
-                className="h-10 w-10 rounded-full bg-primary/10 border border-primary/20 text-primary font-display text-sm font-bold flex items-center justify-center shrink-0"
+                className="h-10 w-10 rounded-full bg-terracotta/12 border border-terracotta/25 text-terracotta font-display text-sm font-bold flex items-center justify-center shrink-0"
                 aria-hidden="true"
               >
                 {initial}
@@ -105,17 +105,17 @@ export function TestimonialsCarousel({
             )}
 
             <div className="min-w-0">
-              <div className="text-sm font-semibold text-zinc-900 dark:text-white truncate">
+              <div className="text-sm font-semibold text-foreground truncate">
                 {active.clientName}
               </div>
-              <div className="text-sm text-zinc-500 dark:text-zinc-400 truncate">
+              <div className="text-sm text-muted-foreground truncate">
                 {active.clientRole}
                 {active.company ? `, ${active.company}` : ""}
               </div>
             </div>
           </div>
 
-          <span className="font-mono text-sm text-zinc-400 shrink-0">
+          <span className="font-mono text-sm text-muted-foreground shrink-0">
             0{(idx % testimonials.length) + 1}/0{testimonials.length}
           </span>
         </div>

@@ -60,7 +60,7 @@ export function IconBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center justify-center rounded-full bg-primary/10 border border-primary/20 text-primary shrink-0",
+        "inline-flex items-center justify-center rounded-full bg-terracotta/12 border border-terracotta/25 text-terracotta shrink-0 transition-transform duration-200 group-hover:scale-105",
         BADGE_SIZE_CLASSES[size],
         className
       )}

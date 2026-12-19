@@ -48,6 +48,81 @@ export function SplitSection({
   );
 }
 
+const THEMED_SVG_RE = /^\/images\/(service-[a-z-]+|about-founder)\.svg$/;
+
+export function getLightSvgVariant(src: string): string | null {
+  return THEMED_SVG_RE.test(src) ? src.replace(/\.svg$/, "-light.svg") : null;
+}
+
+export interface ThemedCoverImageProps {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  sizes?: string;
+  preload?: boolean;
+  loading?: "eager" | "lazy";
+  unoptimized?: boolean;
+  className?: string;
+}
+
+/** Renders light/dark SVG pairs automatically for themed /images/*.svg illustrations. */
+export function ThemedCoverImage({
+  src,
+  alt,
+  width,
+  height,
+  sizes,
+  preload = false,
+  loading,
+  unoptimized = false,
+  className,
+}: ThemedCoverImageProps) {
+  const lightSrc = getLightSvgVariant(src);
+
+  if (lightSrc) {
+    const resolvedLoading = preload ? "eager" : (loading ?? "lazy");
+    return (
+      <>
+        <Image
+          src={lightSrc}
+          alt={alt}
+          width={width}
+          height={height}
+          sizes={sizes}
+          unoptimized
+          loading={resolvedLoading}
+          className={cn(className, "block dark:hidden")}
+        />
+        <Image
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          sizes={sizes}
+          unoptimized
+          loading={resolvedLoading}
+          className={cn(className, "hidden dark:block")}
+        />
+      </>
+    );
+  }
+
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      sizes={sizes}
+      preload={preload}
+      loading={preload ? undefined : (loading ?? "lazy")}
+      unoptimized={unoptimized}
+      className={className}
+    />
+  );
+}
+
 export interface IllustrationCardProps {
   src: string;
   alt: string;
@@ -80,14 +155,13 @@ export function IllustrationCard({
         className
       )}
     >
-      <Image
+      <ThemedCoverImage
         src={src}
         alt={alt}
         width={width}
         height={height}
         sizes={sizes}
         preload={shouldPreload}
-        loading={shouldPreload ? undefined : "lazy"}
         className={cn("w-full h-auto rounded-xl block", imageClassName)}
       />
     </div>
