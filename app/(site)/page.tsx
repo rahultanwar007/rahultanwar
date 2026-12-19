@@ -33,10 +33,10 @@ import {
 } from "@/components/site/split-section";
 import { CtaStrip } from "@/components/site/cta-strip";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
-import {
-  TestimonialsCarousel,
-  type TestimonialItem,
-} from "@/components/site/testimonials-carousel";
+// import {
+//   TestimonialsCarousel,
+//   type TestimonialItem,
+// } from "@/components/site/testimonials-carousel";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
@@ -195,6 +195,7 @@ function formatHomeProject(project: {
 }
 
 // TODO(owner): Replace the anonymous seed testimonial ("Founder & Creative Director") in Admin with a real client's full name, role, avatar, and permission before displaying endorsements on Home.
+/*
 function isNamedClientTestimonial(t: TestimonialItem): boolean {
   const name = t.clientName.trim();
   if (!name) return false;
@@ -202,121 +203,174 @@ function isNamedClientTestimonial(t: TestimonialItem): boolean {
     name
   );
 }
+*/
 
 export default async function HomePage() {
   const data = await getHomepageData();
-  const { settings, projects, testimonials, recentPosts } = data;
+  const { settings, projects, recentPosts } = data;
 
   const featuredProjects = projects.filter((p) => p.featured).slice(0, 2);
   const displayProjects =
     featuredProjects.length > 0 ? featuredProjects : projects.slice(0, 2);
 
-  const verifiedTestimonials: TestimonialItem[] = testimonials
+  /*
+  const verifiedTestimonials: TestimonialItem[] = data.testimonials
     .filter(isNamedClientTestimonial)
     .map((t) => ({
       ...t,
       content: truncateWords(t.content, 32),
     }));
+  */
 
   const displayPosts = recentPosts.slice(0, 3);
   const [leadService, ...otherServices] = PUBLIC_SERVICES;
 
   return (
     <div>
-      {/* 1. Hero Section */}
+      {/* 1. Hero Section — Editorial Studio Stage */}
       <section className="relative overflow-hidden border-b border-border">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hero-blueprint-grid"
+        />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-terracotta/10 blur-3xl"
         />
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 sm:pt-10 sm:pb-12 md:pt-14 md:pb-16">
-          <SplitSection
-            className="gap-8 lg:gap-10 items-center"
-            contentClassName="lg:col-span-6 space-y-4 sm:space-y-5"
-            visualClassName="lg:col-span-6 w-full"
-            visual={<HeroIllustration />}
-          >
-            {settings?.availableForWork !== false && (
-              <div
-                className="animate-hero-up"
-                style={{ "--stagger-delay": "0ms" } as CSSProperties}
-              >
-                <Badge
-                  variant="outline"
-                  className="h-auto px-3 py-1 rounded-full bg-terracotta/12 border-terracotta/30 text-terracotta text-sm font-medium gap-2"
+
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-6 sm:pt-8 sm:pb-10 md:pt-12 md:pb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-center">
+            {/* Left: Editorial Pitch (5 cols on desktop) */}
+            <div className="lg:col-span-5 space-y-3.5 sm:space-y-4">
+              {settings?.availableForWork !== false && (
+                <div
+                  className="inline-flex flex-wrap items-center gap-2 font-mono text-sm animate-hero-up"
+                  style={{ "--stagger-delay": "0ms" } as CSSProperties}
                 >
                   <span
-                    className="w-1.5 h-1.5 rounded-full bg-terracotta animate-pulse"
+                    className="w-2 h-2 rounded-full bg-terracotta animate-pulse shrink-0"
                     aria-hidden="true"
                   />
-                  <span>Taking on new website projects</span>
-                </Badge>
-              </div>
-            )}
-
-            <h1
-              className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.025em] leading-tight text-foreground text-balance animate-hero-up"
-              style={{ "--stagger-delay": "80ms" } as CSSProperties}
-            >
-              {BRAND_TAGLINE === "Websites that bring you customers" ? (
-                <>
-                  Websites that{" "}
-                  <span className="text-terracotta">bring you customers</span>
-                </>
-              ) : (
-                BRAND_TAGLINE
-              )}
-            </h1>
-
-            <p
-              className="text-base sm:text-lg text-muted-foreground leading-relaxed text-pretty max-w-xl animate-hero-up"
-              style={{ "--stagger-delay": "150ms" } as CSSProperties}
-            >
-              We build fast, easy-to-manage websites that look great on any
-              screen and help customers find you on Google.
-            </p>
-
-            <div
-              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1 animate-hero-up"
-              style={{ "--stagger-delay": "220ms" } as CSSProperties}
-            >
-              <WhatsAppButton
-                size="lg"
-                message="Hi, I'd like to discuss a website for my business."
-                className="h-auto py-3 px-6 rounded-xl shadow-lg shadow-primary/15"
-              />
-              <Link
-                href="/projects"
-                className={cn(
-                  buttonVariants({ variant: "outline", size: "lg" }),
-                  "group h-auto py-3 px-5 rounded-xl bento-card bento-card-interactive text-foreground text-sm font-semibold gap-1.5"
-                )}
-              >
-                <span>See our work</span>
-                <ArrowRight
-                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </Link>
-            </div>
-
-            <div
-              className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 animate-hero-up"
-              style={{ "--stagger-delay": "290ms" } as CSSProperties}
-            >
-              {HERO_BENEFITS.map(({ icon, label }) => (
-                <div
-                  key={label}
-                  className="group flex items-center gap-2.5 rounded-2xl bento-card bento-card-interactive p-3"
-                >
-                  <IconBadge icon={icon} size="sm" />
-                  <span className="text-sm font-medium text-foreground leading-snug">
-                    {label}
+                  <span className="text-terracotta font-medium">
+                    Taking on new projects
+                  </span>
+                  <span
+                    className="hidden sm:inline text-border"
+                    aria-hidden="true"
+                  >
+                    /
+                  </span>
+                  <span className="hidden sm:inline text-muted-foreground">
+                    Direct founder chat
                   </span>
                 </div>
-              ))}
+              )}
+
+              <h1
+                className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] leading-[1.08] text-foreground text-balance animate-hero-up"
+                style={{ "--stagger-delay": "70ms" } as CSSProperties}
+              >
+                {BRAND_TAGLINE === "Websites that bring you customers" ? (
+                  <>
+                    Websites that{" "}
+                    <span className="relative inline-block text-terracotta">
+                      bring you customers
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 240 12"
+                        fill="none"
+                        className="pointer-events-none absolute -bottom-1.5 left-0 w-full h-2.5 text-terracotta/65"
+                      >
+                        <path
+                          d="M3 9C58 2.5 154 1.5 237 7.5"
+                          stroke="currentColor"
+                          strokeWidth="3.5"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                    </span>
+                  </>
+                ) : (
+                  BRAND_TAGLINE
+                )}
+              </h1>
+
+              <p
+                className="text-sm sm:text-base lg:text-lg text-muted-foreground leading-relaxed text-pretty max-w-md animate-hero-up"
+                style={{ "--stagger-delay": "140ms" } as CSSProperties}
+              >
+                Fast, custom websites built to rank on Google and send enquiries
+                straight to your WhatsApp.
+              </p>
+
+              <div
+                className="flex flex-row flex-wrap items-center gap-2.5 pt-0.5 animate-hero-up"
+                style={{ "--stagger-delay": "200ms" } as CSSProperties}
+              >
+                <WhatsAppButton
+                  size="lg"
+                  message="Hi, I'd like to discuss a website for my business."
+                  className="h-auto py-2.5 sm:py-3 px-4 sm:px-5 rounded-xl shadow-lg shadow-primary/15"
+                />
+                <Link
+                  href="/projects"
+                  className={cn(
+                    buttonVariants({ variant: "outline", size: "lg" }),
+                    "group h-auto py-2.5 sm:py-3 px-4 rounded-xl bento-card bento-card-interactive text-foreground text-sm font-semibold gap-1.5"
+                  )}
+                >
+                  <span>See our work</span>
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </div>
+
+              {/* Desktop-only compact studio guarantee pills */}
+              <div
+                className="hidden lg:flex flex-wrap items-center gap-2 pt-2 animate-hero-up"
+                style={{ "--stagger-delay": "260ms" } as CSSProperties}
+              >
+                {HERO_BENEFITS.map(({ icon: Icon, label }) => (
+                  <div
+                    key={label}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bento-card text-sm text-foreground/90"
+                  >
+                    <Icon
+                      className="h-3.5 w-3.5 text-terracotta shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{label}</span>
+                  </div>
+                ))}
+              </div>
             </div>
-          </SplitSection>
+
+            {/* Right: Framed Studio Artboard Stage (7 cols on desktop, immediately above fold on mobile) */}
+            <div className="lg:col-span-7 w-full">
+              <HeroIllustration />
+
+              {/* Mobile-only compact horizontal guarantee strip below visual */}
+              <div
+                className="flex lg:hidden flex-wrap items-center justify-center gap-2 pt-3 animate-hero-up"
+                style={{ "--stagger-delay": "240ms" } as CSSProperties}
+              >
+                {HERO_BENEFITS.map(({ icon: Icon, label }) => (
+                  <div
+                    key={label}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bento-card text-sm text-foreground/90"
+                  >
+                    <Icon
+                      className="h-3.5 w-3.5 text-terracotta shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -644,7 +698,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 5. Honest Client Endorsements (shown only when real named clients exist) */}
+      {/* 5. Honest Client Endorsements (commented out until real client endorsements are added) */}
+      {/*
       {verifiedTestimonials.length > 0 && (
         <section className="border-b border-border">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14">
@@ -656,6 +711,7 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+      */}
 
       {/* 6. Latest Helpful Guides */}
       {displayPosts.length > 0 && (

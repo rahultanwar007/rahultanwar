@@ -12,12 +12,12 @@ import {
   UserCheck,
 } from "lucide-react";
 import { cn } from "cn";
-import { getAboutData } from "@/lib/queries/site";
+// import { getAboutData } from "@/lib/queries/site";
 import { BRAND_LOCATION, BRAND_NAME, OWNER_NAME } from "@/lib/brand";
-import {
-  TestimonialsCarousel,
-  type TestimonialItem,
-} from "@/components/site/testimonials-carousel";
+// import {
+//   TestimonialsCarousel,
+//   type TestimonialItem,
+// } from "@/components/site/testimonials-carousel";
 import { IconBadge } from "@/components/site/service-icon";
 import { Reveal } from "@/components/site/reveal";
 import { SectionHeader } from "@/components/site/section-header";
@@ -79,13 +79,16 @@ const OWNER_HIGHLIGHTS = [
   "We keep your site updated, backed up, and protected from spam",
 ] as const;
 
+/*
 function truncateWords(text: string, maxWords: number): string {
   const words = text.trim().split(/\s+/).filter(Boolean);
   if (words.length <= maxWords) return words.join(" ");
   return `${words.slice(0, maxWords).join(" ").replace(/[.,;:!?-]+$/, "")}...`;
 }
+*/
 
 // TODO(owner): Replace the anonymous seed testimonial ("Founder & Creative Director") in Admin with a real client's full name, role, avatar, and permission so endorsements appear on About.
+/*
 function isNamedClientTestimonial(t: TestimonialItem): boolean {
   const name = t.clientName.trim();
   if (!name) return false;
@@ -93,8 +96,10 @@ function isNamedClientTestimonial(t: TestimonialItem): boolean {
     name
   );
 }
+*/
 
 export default async function AboutPage() {
+  /*
   const { testimonials } = await getAboutData();
 
   const verifiedTestimonials: TestimonialItem[] = testimonials
@@ -103,6 +108,7 @@ export default async function AboutPage() {
       ...t,
       content: truncateWords(t.content, 32),
     }));
+  */
 
   return (
     <div>
@@ -298,7 +304,8 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* 4. Honest Named-Only Client Endorsements */}
+      {/* 4. Honest Named-Only Client Endorsements (commented out until real client endorsements are added) */}
+      {/*
       {verifiedTestimonials.length > 0 && (
         <section className="border-b border-border">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14">
@@ -310,6 +317,7 @@ export default async function AboutPage() {
           </div>
         </section>
       )}
+      */}
 
       {/* 5. Closing WhatsApp CTA Strip */}
       <section>
