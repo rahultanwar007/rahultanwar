@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Turnstile } from "@marsidev/react-turnstile";
 import { subscribeNewsletter } from "@/lib/actions/newsletter";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
@@ -16,11 +18,17 @@ import {
 } from "@/lib/brand";
 import { getWhatsAppUrl, isExternalWhatsAppUrl } from "@/lib/whatsapp";
 import { PUBLIC_SERVICES } from "@/lib/content/services";
+import { getLocaleFromPathname, localizeHref } from "@/lib/i18n/config";
+import { HI_DICTIONARY } from "@/lib/i18n/dictionaries";
+
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 
 const EXPLORE_LINKS = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
   { label: "Services", href: "/services" },
+  { label: "Plan your site", href: "/start" },
+  { label: "Site Check", href: "/check" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
@@ -35,33 +43,78 @@ export function Footer({
   githubUrl?: string;
   linkedinUrl?: string;
 }) {
+  const startedAtRef = useRef<number>(0);
+  useEffect(() => {
+    startedAtRef.current = Date.now();
+  }, []);
   const [subEmail, setSubEmail] = useState("");
   const [subscribing, setSubscribing] = useState(false);
+  const [subStatus, setSubStatus] = useState<{
+    tone: "error" | "success";
+    text: string;
+  } | null>(null);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string>("");
+  const [honeypot, setHoneypot] = useState<string>("");
+  const pathname = usePathname() || "/";
+  const locale = getLocaleFromPathname(pathname);
+  const isHi = locale === "hi";
+  const hiServicesMap = new Map<string, string>(
+    HI_DICTIONARY.services.items.map((item) => [item.slug, item.title])
+  );
 
   const whatsappHref = getWhatsAppUrl(
-    "Hi, I'd like to discuss a website for my business."
+    isHi
+      ? HI_DICTIONARY.footer.whatsappMessage
+      : "Hi, I'd like to discuss a website for my business."
   );
   const isExternalWhatsApp = isExternalWhatsAppUrl(whatsappHref);
 
   async function handleSubscribe() {
     const trimmed = subEmail.trim();
     if (!trimmed) {
-      toast.error("Please enter your email address.");
+      const msg = isHi
+        ? HI_DICTIONARY.footer.newsletterEmptyError
+        : "Please enter your email address.";
+      setSubStatus({ tone: "error", text: msg });
+      toast.error(msg);
       return;
     }
 
+    setSubStatus(null);
     setSubscribing(true);
     try {
-      const res = await subscribeNewsletter(trimmed);
+      const res = await subscribeNewsletter(trimmed, {
+        turnstileToken: turnstileToken || undefined,
+        website: honeypot,
+        startedAt: startedAtRef.current || undefined,
+      });
       if (!res.success) {
-        toast.error(res.error || "Could not subscribe.");
+        const msg =
+          res.error ||
+          (isHi ? HI_DICTIONARY.footer.newsletterGenericError : "Could not subscribe.");
+        setSubStatus({ tone: "error", text: msg });
+        toast.error(msg);
         return;
       }
       setSubEmail("");
-      toast.success("Subscribed to the newsletter!");
+      setTurnstileToken("");
+      setHoneypot("");
+      startedAtRef.current = Date.now();
+      const successMsg = isHi
+        ? HI_DICTIONARY.footer.newsletterSuccess
+        : "Subscribed to the newsletter!";
+      setSubStatus({
+        tone: "success",
+        text: successMsg,
+      });
+      toast.success(successMsg);
     } catch {
-      toast.error("Could not subscribe at this time.");
+      const msg = isHi
+        ? HI_DICTIONARY.footer.newsletterGenericError
+        : "Could not subscribe at this time.";
+      setSubStatus({ tone: "error", text: msg });
+      toast.error(msg);
     } finally {
       setSubscribing(false);
     }
@@ -74,38 +127,85 @@ export function Footer({
         <div className="rounded-2xl bento-card p-3.5 sm:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-8">
           <div className="space-y-0.5">
             <div className="font-mono text-sm uppercase tracking-widest text-terracotta">
-              Newsletter
+              {isHi ? HI_DICTIONARY.footer.newsletterEyebrow : "Newsletter"}
             </div>
             <p className="text-sm text-muted-foreground leading-snug">
-              Occasional plain-English website tips — no spam.
+              {isHi
+                ? HI_DICTIONARY.footer.newsletterPrompt
+                : "Occasional plain-English website tips — no spam."}
             </p>
           </div>
 
-          <div className="flex flex-row items-center gap-2 w-full md:max-w-sm shrink-0">
-            <Input
-              type="text"
-              inputMode="email"
-              value={subEmail}
-              onChange={(e) => setSubEmail(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  e.preventDefault();
-                  handleSubscribe();
+          <div className="flex flex-col gap-2 w-full md:max-w-sm shrink-0">
+            <div className="sr-only" aria-hidden="true">
+              <label htmlFor="newsletter-website">Website</label>
+              <input
+                id="newsletter-website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
+            </div>
+            <div className="flex flex-row items-center gap-2 w-full">
+              <Input
+                type="text"
+                inputMode="email"
+                value={subEmail}
+                onChange={(e) => setSubEmail(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    handleSubscribe();
+                  }
+                }}
+                placeholder={
+                  isHi
+                    ? HI_DICTIONARY.footer.newsletterPlaceholder
+                    : "you@domain.com"
                 }
-              }}
-              placeholder="you@domain.com"
-              aria-label="Newsletter email address"
-              disabled={subscribing}
-              className="flex-1 min-w-0 h-10 px-3.5 py-2 rounded-xl bg-background border-border text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-0"
-            />
-            <Button
-              type="button"
-              onClick={handleSubscribe}
-              disabled={subscribing}
-              className="shrink-0 h-10 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition disabled:opacity-60"
-            >
-              {subscribing ? "Saving..." : "Subscribe"}
-            </Button>
+                aria-label="Newsletter email address"
+                disabled={subscribing}
+                className="flex-1 min-w-0 h-10 px-3.5 py-2 rounded-xl bg-background border-border text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring/30"
+              />
+              <Button
+                type="button"
+                onClick={handleSubscribe}
+                disabled={subscribing}
+                className="shrink-0 h-10 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition disabled:opacity-60"
+              >
+                {subscribing
+                  ? isHi
+                    ? HI_DICTIONARY.footer.newsletterSaving
+                    : "Saving..."
+                  : isHi
+                    ? HI_DICTIONARY.footer.newsletterButton
+                    : "Subscribe"}
+              </Button>
+            </div>
+            {TURNSTILE_SITE_KEY ? (
+              <Turnstile
+                siteKey={TURNSTILE_SITE_KEY}
+                onSuccess={(token) => setTurnstileToken(token)}
+                onExpire={() => setTurnstileToken("")}
+                onError={() => setTurnstileToken("")}
+              />
+            ) : null}
+            <div role="status" aria-live="polite" aria-atomic="true">
+              {subStatus ? (
+                <p
+                  className={`text-sm font-medium ${
+                    subStatus.tone === "error"
+                      ? "text-destructive"
+                      : "text-muted-foreground"
+                  }`}
+                >
+                  {subStatus.text}
+                </p>
+              ) : null}
+            </div>
           </div>
         </div>
 
@@ -114,14 +214,16 @@ export function Footer({
           {/* Brand & Compact Inline Channels */}
           <div className="md:col-span-5 space-y-3">
             <Link
-              href="/"
-              aria-label={`${BRAND_NAME} — Home`}
+              href={localizeHref("/", locale)}
+              aria-label={`${BRAND_NAME} — ${isHi ? HI_DICTIONARY.nav.links["/"] : "Home"}`}
               className="inline-flex items-center group"
             >
               <BrandLogo size="md" />
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-sm">
-              {BRAND_TAGLINE} — built fast, easy to manage, and ready for Google.
+              {isHi
+                ? HI_DICTIONARY.footer.tagline
+                : `${BRAND_TAGLINE} — built fast, easy to manage, and ready for Google.`}
             </p>
 
             {/* Compact inline contact & social links */}
@@ -131,6 +233,7 @@ export function Footer({
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-wa-context="footer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bento-card bento-card-interactive text-sm font-medium text-foreground"
                 >
                   <MessageCircle
@@ -142,6 +245,7 @@ export function Footer({
               ) : (
                 <Link
                   href={whatsappHref}
+                  data-wa-context="footer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bento-card bento-card-interactive text-sm font-medium text-foreground"
                 >
                   <MessageCircle
@@ -189,16 +293,18 @@ export function Footer({
           {/* Site Navigation — Compact 3-col on mobile, 1-col on desktop */}
           <div className="md:col-span-3 space-y-2.5 pt-3 md:pt-0 border-t border-border/60 md:border-t-0">
             <div className="font-mono text-sm uppercase tracking-widest text-muted-foreground">
-              Explore
+              {isHi ? HI_DICTIONARY.footer.exploreHeading : "Explore"}
             </div>
             <ul className="grid grid-cols-3 md:grid-cols-1 gap-x-3 gap-y-2 text-sm">
               {EXPLORE_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
-                    href={item.href}
+                    href={localizeHref(item.href, locale)}
                     className="inline-flex py-0.5 text-foreground/85 hover:text-terracotta transition-colors"
                   >
-                    {item.label}
+                    {isHi
+                      ? HI_DICTIONARY.nav.links[item.href] ?? item.label
+                      : item.label}
                   </Link>
                 </li>
               ))}
@@ -214,7 +320,8 @@ export function Footer({
               className="md:hidden flex items-center justify-between w-full py-1 text-left"
             >
               <span className="font-mono text-sm uppercase tracking-widest text-muted-foreground">
-                Services ({PUBLIC_SERVICES.length})
+                {isHi ? HI_DICTIONARY.footer.servicesHeading : "Services"} (
+                {PUBLIC_SERVICES.length})
               </span>
               <ChevronDown
                 className={`h-4 w-4 text-muted-foreground transition-transform duration-200 ${
@@ -224,7 +331,7 @@ export function Footer({
               />
             </button>
             <div className="hidden md:block font-mono text-sm uppercase tracking-widest text-muted-foreground">
-              Services
+              {isHi ? HI_DICTIONARY.footer.servicesHeading : "Services"}
             </div>
             <ul
               className={`${
@@ -234,10 +341,12 @@ export function Footer({
               {PUBLIC_SERVICES.map((service) => (
                 <li key={service.slug}>
                   <Link
-                    href={`/services#${service.slug}`}
+                    href={localizeHref(`/services#${service.slug}`, locale)}
                     className="inline-flex py-0.5 text-foreground/85 hover:text-terracotta transition-colors"
                   >
-                    {service.title}
+                    {isHi
+                      ? hiServicesMap.get(service.slug) ?? service.title
+                      : service.title}
                   </Link>
                 </li>
               ))}
@@ -246,8 +355,15 @@ export function Footer({
         </div>
 
         {/* Clean Single-Line Copyright Bar */}
-        <div className="pt-4 border-t border-border flex items-center justify-center sm:justify-between text-sm text-muted-foreground">
-          <span>© 2026 {BRAND_NAME}. All rights reserved.</span>
+        <div className="pt-4 border-t border-border flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-2 text-sm text-muted-foreground">
+          <span>
+            {isHi
+              ? HI_DICTIONARY.footer.rights
+              : `© 2026 ${BRAND_NAME}. All rights reserved.`}
+          </span>
+          {!isHi && (
+            <span>Privacy-friendly analytics · No tracking cookies</span>
+          )}
         </div>
       </div>
     </footer>

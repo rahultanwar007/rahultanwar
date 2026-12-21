@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, ViewTransition } from "react";
 import { CheckCircle2, MonitorSmartphone, Smartphone, Images } from "lucide-react";
 import {
   BrowserFrame,
@@ -27,6 +27,7 @@ export interface ProjectArchitectureGalleryProps {
   cacheVersion?: string | number | null;
   galleryImages?: ProjectGalleryImage[];
   priority?: boolean;
+  transitionName?: string;
   // Kept optional for backwards compatibility with existing callers
   accent?: DiagramAccent;
   metrics?: string | null;
@@ -51,6 +52,7 @@ export function ProjectArchitectureGallery({
   cacheVersion,
   galleryImages = [],
   priority = false,
+  transitionName,
 }: ProjectArchitectureGalleryProps) {
   const [activeTab, setActiveTab] = useState(0);
 
@@ -135,17 +137,37 @@ export function ProjectArchitectureGallery({
       {currentTab.kind === "devices" && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
           <div className="lg:col-span-8">
-            <BrowserFrame
-              src={resolvedDesktopSrc}
-              alt={coverAlt || `${title} desktop website screenshot`}
-              liveUrl={liveUrl}
-              cacheVersion={cacheVersion}
-              priority={priority}
-              fallbackTitle={title}
-              fallbackSubtitle="Live client website"
-              sizes="(max-width: 1024px) 100vw, 66vw"
-              className="shadow-xl"
-            />
+            {transitionName ? (
+              <ViewTransition
+                name={transitionName}
+                share="project-morph"
+                default="none"
+              >
+                <BrowserFrame
+                  src={resolvedDesktopSrc}
+                  alt={coverAlt || `${title} desktop website screenshot`}
+                  liveUrl={liveUrl}
+                  cacheVersion={cacheVersion}
+                  priority={priority}
+                  fallbackTitle={title}
+                  fallbackSubtitle="Live client website"
+                  sizes="(max-width: 1024px) 100vw, 66vw"
+                  className="shadow-xl"
+                />
+              </ViewTransition>
+            ) : (
+              <BrowserFrame
+                src={resolvedDesktopSrc}
+                alt={coverAlt || `${title} desktop website screenshot`}
+                liveUrl={liveUrl}
+                cacheVersion={cacheVersion}
+                priority={priority}
+                fallbackTitle={title}
+                fallbackSubtitle="Live client website"
+                sizes="(max-width: 1024px) 100vw, 66vw"
+                className="shadow-xl"
+              />
+            )}
           </div>
           <div className="lg:col-span-4 flex justify-center">
             <PhoneFrame

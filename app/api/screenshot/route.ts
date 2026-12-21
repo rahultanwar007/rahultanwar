@@ -4,6 +4,12 @@ import {
   type ScreenshotViewport,
 } from "@/lib/screenshot";
 import { getRedisClient } from "@/lib/redis";
+import {
+  isAllowedScreenshotTarget,
+  normalizeScreenshotTarget as normalizeTarget,
+} from "@/lib/screenshot-allowlist";
+import { rateLimit } from "@/lib/rate-limit";
+import { getClientIp } from "@/lib/request-ip";
 
 const CACHE_TTL_SECONDS = 86400; // 24 hours
 
@@ -25,20 +31,30 @@ export async function GET(req: NextRequest) {
     );
   }
 
-  let parsedUrl: URL;
-  try {
-    parsedUrl = new URL(rawUrl);
-    if (!["http:", "https:"].includes(parsedUrl.protocol)) {
-      throw new Error("Invalid protocol");
-    }
-  } catch {
+  const normalizedUrl = normalizeTarget(rawUrl);
+  if (!normalizedUrl) {
     return NextResponse.json(
       { error: "Invalid target URL" },
       { status: 400 }
     );
   }
 
-  const normalizedUrl = parsedUrl.toString();
+  const limit = await rateLimit({
+    key: `screenshot:${await getClientIp()}`,
+    limit: 60,
+    windowInSeconds: 60,
+  });
+  if (!limit.success) {
+    return NextResponse.json({ error: "Too many requests" }, { status: 429 });
+  }
+
+  if (!(await isAllowedScreenshotTarget(normalizedUrl))) {
+    return NextResponse.json(
+      { error: "Target not allowed" },
+      { status: 403 }
+    );
+  }
+
   const redisKey = `screenshot:v1:${viewport}:${normalizedUrl}`;
 
   // 1. Check Redis cache first for fast mobile/desktop response

@@ -9,6 +9,7 @@ import {
   type PostInput,
 } from "@/lib/actions/admin";
 import { TiptapEditor } from "@/components/admin/tiptap-editor";
+import { CopyPreviewButton } from "./copy-preview-button";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 
@@ -33,6 +34,9 @@ export function PostForm({
   );
   const [status, setStatus] = useState<"DRAFT" | "PUBLISHED">(
     initialData?.status || "PUBLISHED"
+  );
+  const [publishedAt, setPublishedAt] = useState(
+    initialData?.publishedAt || ""
   );
   const [seoTitle, setSeoTitle] = useState(initialData?.seoTitle || "");
   const [seoDescription, setSeoDescription] = useState(
@@ -60,6 +64,7 @@ export function PostForm({
       contentHtml,
       tags,
       status,
+      publishedAt: publishedAt ? publishedAt : null,
       seoTitle: seoTitle || undefined,
       seoDescription: seoDescription || undefined,
     };
@@ -87,7 +92,7 @@ export function PostForm({
       <div className="flex items-center justify-between">
         <Link
           href="/admin/posts"
-          className="text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition"
+          className="text-sm font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition"
         >
           ← Articles
         </Link>
@@ -95,7 +100,7 @@ export function PostForm({
         <button
           type="submit"
           disabled={loading}
-          className="px-4 py-2 rounded-xl bg-primary hover:opacity-90 text-primary-foreground text-xs font-semibold transition flex items-center gap-2 disabled:opacity-60"
+          className="px-4 py-2 rounded-xl bg-primary hover:opacity-90 text-primary-foreground text-sm font-semibold transition flex items-center gap-2 disabled:opacity-60"
         >
           {loading && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
           <span>{postId ? "Save & Revalidate Blog" : "Publish Article"}</span>
@@ -113,7 +118,7 @@ export function PostForm({
             <div>
               <label
                 htmlFor="title"
-                className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+                className="block text-sm font-medium text-zinc-600 dark:text-zinc-300 mb-1"
               >
                 Article Title *
               </label>
@@ -124,14 +129,14 @@ export function PostForm({
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Distributed Consensus in Practice..."
                 required
-                className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
               />
             </div>
 
             <div>
               <label
                 htmlFor="slug"
-                className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+                className="block text-sm font-medium text-zinc-600 dark:text-zinc-300 mb-1"
               >
                 Slug (URL)
               </label>
@@ -141,14 +146,14 @@ export function PostForm({
                 value={slug}
                 onChange={(e) => setSlug(e.target.value)}
                 placeholder="auto-generated-from-title"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 font-mono text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 font-mono text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
               />
             </div>
 
             <div>
               <label
                 htmlFor="excerpt"
-                className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+                className="block text-sm font-medium text-zinc-600 dark:text-zinc-300 mb-1"
               >
                 Excerpt / Summary *
               </label>
@@ -159,12 +164,12 @@ export function PostForm({
                 onChange={(e) => setExcerpt(e.target.value)}
                 placeholder="Brief summary shown on the blog index and search results..."
                 required
-                className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1.5">
+              <label className="block text-sm font-medium text-zinc-600 dark:text-zinc-300 mb-1.5">
                 Tiptap Rich Editor
               </label>
               <TiptapEditor content={contentHtml} onChange={setContentHtml} />
@@ -182,7 +187,7 @@ export function PostForm({
             <div>
               <label
                 htmlFor="status"
-                className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+                className="block text-sm font-medium text-zinc-600 dark:text-zinc-300 mb-1"
               >
                 Status
               </label>
@@ -192,7 +197,7 @@ export function PostForm({
                 onChange={(e) =>
                   setStatus(e.target.value as "DRAFT" | "PUBLISHED")
                 }
-                className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
+                className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
               >
                 <option value="PUBLISHED">PUBLISHED</option>
                 <option value="DRAFT">DRAFT</option>
@@ -201,8 +206,33 @@ export function PostForm({
 
             <div>
               <label
+                htmlFor="publishedAt"
+                className="block text-sm font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+              >
+                Publish date &amp; time (optional)
+              </label>
+              <input
+                id="publishedAt"
+                type="datetime-local"
+                value={publishedAt}
+                onChange={(e) => setPublishedAt(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
+              />
+              <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+                Set a future time with PUBLISHED to schedule it.
+              </p>
+            </div>
+
+            {postId ? (
+              <div className="pt-1">
+                <CopyPreviewButton postId={postId} />
+              </div>
+            ) : null}
+
+            <div>
+              <label
                 htmlFor="tags"
-                className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+                className="block text-sm font-medium text-zinc-600 dark:text-zinc-300 mb-1"
               >
                 Tags (comma-separated)
               </label>
@@ -212,7 +242,7 @@ export function PostForm({
                 value={tagsStr}
                 onChange={(e) => setTagsStr(e.target.value)}
                 placeholder="Architecture, Next.js"
-                className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 font-mono text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
+                className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 font-mono text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
               />
             </div>
           </div>
@@ -225,7 +255,7 @@ export function PostForm({
             <div>
               <label
                 htmlFor="seoTitle"
-                className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+                className="block text-sm font-medium text-zinc-600 dark:text-zinc-300 mb-1"
               >
                 Custom Meta Title
               </label>
@@ -235,14 +265,14 @@ export function PostForm({
                 value={seoTitle}
                 onChange={(e) => setSeoTitle(e.target.value)}
                 placeholder="Defaults to article title"
-                className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
+                className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
               />
             </div>
 
             <div>
               <label
                 htmlFor="seoDescription"
-                className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-1"
+                className="block text-sm font-medium text-zinc-600 dark:text-zinc-300 mb-1"
               >
                 Custom Meta Description
               </label>
@@ -252,7 +282,7 @@ export function PostForm({
                 value={seoDescription}
                 onChange={(e) => setSeoDescription(e.target.value)}
                 placeholder="Defaults to article excerpt"
-                className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
+                className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-primary"
               />
             </div>
           </div>

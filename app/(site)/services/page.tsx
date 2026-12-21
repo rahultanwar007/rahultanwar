@@ -89,6 +89,16 @@ export default function ServicesPage() {
                   <span>See our work</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
+                <Link
+                  href="/start"
+                  className={cn(
+                    buttonVariants({ variant: "outline" }),
+                    "h-auto py-2.5 px-4 rounded-xl bento-card bento-card-interactive text-foreground text-sm font-semibold gap-1.5"
+                  )}
+                >
+                  <span>Plan your site</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               </div>
             }
           />

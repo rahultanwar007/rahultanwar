@@ -8,10 +8,11 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-terracotta: var(--theme-primary-end);
-  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: var(--font-plus-jakarta), var(--font-inter), sans-serif;
+  --font-sans: var(--font-inter), var(--font-devanagari), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-plus-jakarta), var(--font-inter), var(--font-devanagari), sans-serif;
+  --font-serif: var(--font-serif-accent), Georgia, serif;
   --font-mono: var(--font-jetbrains-mono), monospace;
-  --font-heading: var(--font-plus-jakarta), var(--font-inter), sans-serif;
+  --font-heading: var(--font-plus-jakarta), var(--font-inter), var(--font-devanagari), sans-serif;
   --color-obsidian-950: var(--theme-dark-bg);
   --color-obsidian-900: var(--theme-dark-surface);
   --color-obsidian-850: color-mix(in srgb, var(--theme-dark-surface) 80%, var(--theme-dark-border));
@@ -62,7 +63,7 @@
   --theme-bg: #F4F5F6;
   --theme-surface: #FFFFFF;
   --theme-primary: #1A1D21;
-  --theme-primary-end: #B4532F;
+  --theme-primary-end: #A64926;
   --theme-border: #E1E4E7;
   --theme-fg: #1A1D21;
   --theme-fg-on-primary: #F4F5F6;
@@ -198,6 +199,17 @@ body {
 
 .dark .app-stage {
   background-color: var(--theme-bg);
+}
+
+.dark .app-stage::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.032;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .bento-card {
@@ -391,13 +403,348 @@ body {
   z-index: 9999;
 }
 
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(.project-morph) {
+  animation-duration: 360ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-image-pair(.project-morph) {
+  animation-name: projectMorphSoften;
+}
+
+@keyframes projectMorphSoften {
+  30% {
+    filter: blur(2px);
+  }
+}
+
+/* Hero Story (Phase B3) */
+:root {
+  --hero-story-duration: 7s;
+}
+
+@keyframes heroStoryQuery {
+  0%, 3% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 1;
+  }
+  18%, 92% {
+    clip-path: inset(0 0% 0 0);
+    opacity: 1;
+  }
+  96%, 100% {
+    clip-path: inset(0 0% 0 0);
+    opacity: 0;
+  }
+}
+
+@keyframes heroStoryCaret {
+  0%, 3% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  6%, 9%, 12%, 15% {
+    opacity: 0.25;
+  }
+  7.5%, 10.5%, 13.5%, 16.5% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 1;
+    transform: translateX(255px);
+  }
+  21%, 100% {
+    opacity: 0;
+    transform: translateX(255px);
+  }
+}
+
+@keyframes heroStoryResult {
+  0%, 15% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  28%, 92% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  96%, 100% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes heroStoryConnector1 {
+  0%, 25% {
+    opacity: 0;
+  }
+  38%, 92% {
+    opacity: 1;
+  }
+  96%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes heroStoryPhoneContent {
+  0%, 33% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  48%, 92% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  96%, 100% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes heroStoryChip1 {
+  0%, 43% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+  54%, 92% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  96%, 100% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.96);
+  }
+}
+
+@keyframes heroStoryChip2 {
+  0%, 47% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+  58%, 92% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  96%, 100% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.96);
+  }
+}
+
+@keyframes heroStoryConnector2 {
+  0%, 53% {
+    opacity: 0;
+  }
+  64%, 92% {
+    opacity: 1;
+  }
+  96%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes heroStoryWaCard {
+  0%, 59% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  72%, 92% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  96%, 100% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+
+@keyframes heroStoryWaBadge {
+  0%, 67% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  76%, 92% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  96%, 100% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes heroStoryStep1 {
+  0%, 3% {
+    background-color: var(--theme-border);
+  }
+  5%, 28% {
+    background-color: var(--theme-primary-end);
+  }
+  32%, 100% {
+    background-color: var(--theme-border);
+  }
+}
+
+@keyframes heroStoryStep2 {
+  0%, 30% {
+    background-color: var(--theme-border);
+  }
+  34%, 58% {
+    background-color: var(--theme-primary-end);
+  }
+  62%, 100% {
+    background-color: var(--theme-border);
+  }
+}
+
+@keyframes heroStoryStep3 {
+  0%, 58% {
+    background-color: var(--theme-border);
+  }
+  62%, 92% {
+    background-color: var(--theme-primary-end);
+  }
+  96%, 100% {
+    background-color: var(--theme-border);
+  }
+}
+
+.hero-story-query {
+  animation: heroStoryQuery var(--hero-story-duration) linear infinite;
+}
+
+.hero-story-caret {
+  animation: heroStoryCaret var(--hero-story-duration) linear infinite;
+}
+
+.hero-story-result {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heroStoryResult var(--hero-story-duration) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.hero-story-connector-1 {
+  animation: heroStoryConnector1 var(--hero-story-duration) ease-out infinite;
+}
+
+.hero-story-phone-content {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heroStoryPhoneContent var(--hero-story-duration) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.hero-story-chip-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heroStoryChip1 var(--hero-story-duration) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.hero-story-chip-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heroStoryChip2 var(--hero-story-duration) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.hero-story-connector-2 {
+  animation: heroStoryConnector2 var(--hero-story-duration) ease-out infinite;
+}
+
+.hero-story-wa-card {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heroStoryWaCard var(--hero-story-duration) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.hero-story-wa-badge {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heroStoryWaBadge var(--hero-story-duration) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.hero-story-step-1 {
+  animation: heroStoryStep1 var(--hero-story-duration) ease-in-out infinite;
+}
+
+.hero-story-step-2 {
+  animation: heroStoryStep2 var(--hero-story-duration) ease-in-out infinite;
+}
+
+.hero-story-step-3 {
+  animation: heroStoryStep3 var(--hero-story-duration) ease-in-out infinite;
+}
+
+@keyframes underlineDraw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.hand-drawn-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: underlineDraw 0.7s cubic-bezier(0.22, 1, 0.36, 1) 240ms forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
 
   .animate-hero-up,
   .animate-hero-visual,
   .animate-hero-float,
   .floating-wa-pulse,
-  .fade-slide {
+  .fade-slide,
+  .hero-story-query,
+  .hero-story-caret,
+  .hero-story-result,
+  .hero-story-connector-1,
+  .hero-story-phone-content,
+  .hero-story-chip-1,
+  .hero-story-chip-2,
+  .hero-story-connector-2,
+  .hero-story-wa-card,
+  .hero-story-wa-badge,
+  .hero-story-step-1,
+  .hero-story-step-2,
+  .hero-story-step-3 {
+    animation: none !important;
+  }
+
+  .hero-story-query {
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+
+  .hero-story-caret {
+    opacity: 0 !important;
+  }
+
+  .hero-story-result,
+  .hero-story-connector-1,
+  .hero-story-phone-content,
+  .hero-story-chip-1,
+  .hero-story-chip-2,
+  .hero-story-connector-2,
+  .hero-story-wa-card,
+  .hero-story-wa-badge {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero-story-step-1,
+  .hero-story-step-2,
+  .hero-story-step-3 {
+    background-color: var(--theme-primary-end) !important;
+  }
+
+  .hand-drawn-stroke {
+    stroke-dashoffset: 0 !important;
     animation: none !important;
   }
 
@@ -411,10 +758,26 @@ body {
   .bento-card-interactive:hover {
     transform: none;
   }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  [role="tab"]:focus-visible,
+  [tabindex]:not([tabindex="-1"]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }

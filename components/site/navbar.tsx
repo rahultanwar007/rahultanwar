@@ -6,15 +6,24 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/site/theme-toggle";
+import { LanguageToggle } from "@/components/site/language-toggle";
 import { BrandLogo } from "@/components/site/brand-logo";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
 import { BRAND_NAME } from "@/lib/brand";
+import {
+  getLocaleFromPathname,
+  localizeHref,
+  stripLocalePrefix,
+} from "@/lib/i18n/config";
+import { HI_DICTIONARY } from "@/lib/i18n/dictionaries";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
-  { label: "Blog", href: "/blog" },
   { label: "Services", href: "/services" },
+  { label: "Plan your site", href: "/start" },
+  { label: "Site Check", href: "/check" },
+  { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -23,6 +32,8 @@ const DRAWER_LINKS = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
   { label: "Services", href: "/services" },
+  { label: "Plan your site", href: "/start" },
+  { label: "Site Check", href: "/check" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
@@ -57,7 +68,8 @@ const DOCK_ITEMS = [
 ];
 
 function isActivePath(pathname: string, href: string) {
-  return href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const basePath = stripLocalePrefix(pathname);
+  return href === "/" ? basePath === "/" : basePath.startsWith(href);
 }
 
 export function Navbar() {
@@ -65,6 +77,9 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const pathname = usePathname() || "/";
+  const locale = getLocaleFromPathname(pathname);
+  const isHi = locale === "hi";
+  const homeHref = localizeHref("/", locale);
 
   useEffect(() => {
     function handleScroll() {
@@ -92,8 +107,14 @@ export function Navbar() {
     pathname.startsWith("/projects/") && pathname !== "/projects";
   const isBlogDetail = pathname.startsWith("/blog/") && pathname !== "/blog";
   const isDetail = isProjectDetail || isBlogDetail;
-  const backTarget = isProjectDetail ? "/projects" : "/blog";
-  const backLabel = isProjectDetail ? "All Projects" : "All Articles";
+  const backTarget = localizeHref(isProjectDetail ? "/projects" : "/blog", locale);
+  const backLabel = isProjectDetail
+    ? isHi
+      ? HI_DICTIONARY.nav.backToProjects
+      : "All Projects"
+    : isHi
+      ? HI_DICTIONARY.nav.backToBlog
+      : "All Articles";
 
   return (
     <>
@@ -129,13 +150,13 @@ export function Navbar() {
             </Link>
           )}
           <Link
-            href="/"
-            aria-label={`${BRAND_NAME} — Home`}
+            href={homeHref}
+            aria-label={`${BRAND_NAME} — ${isHi ? HI_DICTIONARY.nav.links["/"] : "Home"}`}
             className={`${
               isDetail ? "hidden md:flex" : "flex"
             } items-center text-left group shrink-0`}
           >
-            <BrandLogo size="md" preload />
+            <BrandLogo size="md" />
             <span className="sr-only">{BRAND_NAME}</span>
           </Link>
 
@@ -146,11 +167,12 @@ export function Navbar() {
           >
             {NAV_LINKS.map((l) => {
               const active = isActivePath(pathname, l.href);
+              const label = isHi ? HI_DICTIONARY.nav.links[l.href] ?? l.label : l.label;
               return (
                 <Link
                   key={l.href}
-                  href={l.href}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-sm font-medium transition ${
+                  href={localizeHref(l.href, locale)}
+                  className={`inline-flex items-center gap-1.5 px-2.5 lg:px-3.5 py-1.5 rounded-xl text-sm font-medium transition whitespace-nowrap ${
                     active
                       ? "bg-card text-foreground shadow-xs font-semibold"
                       : "text-muted-foreground hover:text-foreground"
@@ -162,18 +184,21 @@ export function Navbar() {
                       aria-hidden="true"
                     />
                   )}
-                  <span>{l.label}</span>
+                  <span>{label}</span>
                 </Link>
               );
             })}
           </nav>
 
-          {/* Right: theme toggle, WhatsApp CTA, mobile menu */}
+          {/* Right: language toggle, theme toggle, WhatsApp CTA, mobile menu */}
           <div className="flex items-center gap-2 md:gap-2.5 shrink-0">
+            <LanguageToggle />
             <ThemeToggle />
 
             <WhatsAppButton
               size="sm"
+              label={isHi ? HI_DICTIONARY.nav.whatsappLabel : undefined}
+              message={isHi ? HI_DICTIONARY.nav.whatsappMessage : undefined}
               className="hidden sm:inline-flex h-9 px-3.5 rounded-xl text-sm font-semibold"
             />
 
@@ -182,7 +207,7 @@ export function Navbar() {
               variant="outline"
               size="icon"
               onClick={() => setDrawerOpen((prev) => !prev)}
-              aria-label="Open navigation menu"
+              aria-label={isHi ? HI_DICTIONARY.nav.openMenuLabel : "Open navigation menu"}
               aria-expanded={drawerOpen}
               className="md:hidden w-9 h-9 rounded-xl bg-secondary border-border text-foreground active:scale-95 hover:border-primary/40"
             >
@@ -217,27 +242,30 @@ export function Navbar() {
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-md rounded-3xl bg-card/95 backdrop-blur-xl border border-border shadow-2xl p-4 flex flex-col gap-4"
           >
-            <div className="flex items-center justify-between px-2">
+            <div className="flex items-center justify-between px-2 gap-2">
               <div className="font-mono text-sm uppercase tracking-widest text-muted-foreground">
-                Navigation
+                {isHi ? HI_DICTIONARY.nav.navigationHeading : "Navigation"}
               </div>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon-sm"
-                aria-label="Close navigation menu"
-                onClick={() => setDrawerOpen(false)}
-                className="text-muted-foreground hover:text-foreground"
-              >
-                <X className="size-4" aria-hidden="true" />
-              </Button>
+              <div className="flex items-center gap-2">
+                <LanguageToggle onSelect={() => setDrawerOpen(false)} />
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label={isHi ? HI_DICTIONARY.nav.closeMenuLabel : "Close navigation menu"}
+                  onClick={() => setDrawerOpen(false)}
+                  className="text-muted-foreground hover:text-foreground"
+                >
+                  <X className="size-4" aria-hidden="true" />
+                </Button>
+              </div>
             </div>
 
             <div className="space-y-1">
               {DRAWER_LINKS.map((l) => (
                 <Link
                   key={l.href}
-                  href={l.href}
+                  href={localizeHref(l.href, locale)}
                   onClick={() => setDrawerOpen(false)}
                   className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left transition ${
                     isActivePath(pathname, l.href)
@@ -245,7 +273,9 @@ export function Navbar() {
                       : "text-foreground/80 hover:bg-secondary"
                   }`}
                 >
-                  <span className="text-sm">{l.label}</span>
+                  <span className="text-sm">
+                    {isHi ? HI_DICTIONARY.nav.links[l.href] ?? l.label : l.label}
+                  </span>
                   <span className="text-sm text-muted-foreground">→</span>
                 </Link>
               ))}
@@ -253,6 +283,8 @@ export function Navbar() {
 
             <div className="pt-3 border-t border-border">
               <WhatsAppButton
+                label={isHi ? HI_DICTIONARY.nav.whatsappLabel : undefined}
+                message={isHi ? HI_DICTIONARY.nav.whatsappMessage : undefined}
                 onClick={() => setDrawerOpen(false)}
                 className="w-full h-10 px-4 rounded-xl text-sm font-semibold"
               />
@@ -271,7 +303,7 @@ export function Navbar() {
           {DOCK_ITEMS.map((it) => (
             <Link
               key={it.href}
-              href={it.href}
+              href={localizeHref(it.href, locale)}
               className={`flex-1 py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 transition ${
                 isActivePath(pathname, it.href)
                   ? "bg-primary text-primary-foreground shadow-xs"
@@ -289,7 +321,7 @@ export function Navbar() {
                 <path strokeLinecap="round" strokeLinejoin="round" d={it.icon} />
               </svg>
               <span className="text-sm font-medium tracking-tight leading-none">
-                {it.label}
+                {isHi ? HI_DICTIONARY.nav.dockLabels[it.href] ?? it.label : it.label}
               </span>
             </Link>
           ))}

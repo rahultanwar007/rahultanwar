@@ -22,6 +22,7 @@ describe("Prisma Models & Schema", () => {
     expect(models).toContain("Inquiry");
     expect(models).toContain("SiteSettings");
     expect(models).toContain("Subscriber");
+    expect(models).toContain("AuditLog");
   });
 });
 

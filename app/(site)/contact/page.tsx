@@ -1,7 +1,16 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
-import { ArrowRight, Clock, HelpCircle, MessageCircle } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Calendar,
+  Clock,
+  HelpCircle,
+  Mail,
+  MessageCircle,
+} from "lucide-react";
 import { cn } from "cn";
 import { ContactForm, CopyEmailCard } from "@/components/site/contact-form";
 import { FaqAccordion, type FaqItem } from "@/components/site/faq-accordion";
@@ -10,6 +19,7 @@ import { SectionHeader } from "@/components/site/section-header";
 import { IconBadge } from "@/components/site/service-icon";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
 import { getSiteSettings } from "@/lib/queries/site";
+import { getBookingUrl } from "@/lib/booking";
 import { Card } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
 import { env, SITE_EMAIL } from "@/lib/env";
@@ -64,6 +74,7 @@ export default async function ContactPage({
   const settings = await getSiteSettings();
   const contactEmail =
     env.NEXT_EMAIL || settings?.email || SITE_EMAIL || CONTACT_EMAIL;
+  const bookingUrl = getBookingUrl();
 
   return (
     <div>
@@ -97,29 +108,112 @@ export default async function ContactPage({
         </div>
       </section>
 
-      {/* 2. WhatsApp-First Contact Hub + Simple Inquiry Form */}
+      {/* 2. Three Ways to Reach Us + Simple Inquiry Form */}
       <section className="border-b border-border">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-            {/* Left: Primary WhatsApp + Direct Email + Response Time */}
-            <Reveal variant="up" className="lg:col-span-5 space-y-4">
-              <Card className="gap-4 ring-0 p-5 sm:p-6 rounded-3xl bento-card border-primary/25 bg-primary/5">
-                <IconBadge icon={MessageCircle} size="lg" />
-                <div className="space-y-1.5">
-                  <h2 className="font-display text-lg sm:text-xl font-bold text-foreground leading-snug">
-                    Fastest way: Chat on WhatsApp
-                  </h2>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    Message us directly about your business and get clear
-                    answers without waiting.
-                  </p>
-                </div>
-                <WhatsAppButton
-                  message="Hi, I'd like to discuss a website for my business."
-                  className="w-full justify-center h-auto py-3 px-5 rounded-xl shadow-lg shadow-primary/15"
-                />
-              </Card>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14 space-y-8 md:space-y-10">
+          <div className="space-y-5">
+            <SectionHeader
+              eyebrow="Three Ways to Connect"
+              title="Choose what feels easiest for you"
+              intro="Message us on WhatsApp, book a quick call, or send a short note below."
+            />
 
+            <div
+              className={cn(
+                "grid grid-cols-1 gap-4 md:gap-5",
+                bookingUrl ? "md:grid-cols-3" : "md:grid-cols-2"
+              )}
+            >
+              <Reveal variant="up" className="h-full">
+                <Card className="h-full gap-4 ring-0 p-5 sm:p-6 rounded-3xl bento-card border-primary/25 bg-primary/5 flex flex-col justify-between">
+                  <div className="space-y-3">
+                    <IconBadge icon={MessageCircle} size="lg" />
+                    <div className="space-y-1.5">
+                      <h2 className="font-display text-lg sm:text-xl font-bold text-foreground leading-snug">
+                        WhatsApp now
+                      </h2>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        Message us directly about your business and get clear
+                        answers without waiting.
+                      </p>
+                    </div>
+                  </div>
+                  <WhatsAppButton
+                    message="Hi, I'd like to discuss a website for my business."
+                    className="w-full justify-center h-auto py-3 px-5 rounded-xl shadow-lg shadow-primary/15"
+                  />
+                </Card>
+              </Reveal>
+
+              {bookingUrl && (
+                <Reveal variant="up" delay={70} className="h-full">
+                  <Card className="h-full gap-4 ring-0 p-5 sm:p-6 rounded-3xl bento-card flex flex-col justify-between">
+                    <div className="space-y-3">
+                      <IconBadge icon={Calendar} size="lg" />
+                      <div className="space-y-1.5">
+                        <h2 className="font-display text-lg sm:text-xl font-bold text-foreground leading-snug">
+                          Book a call
+                        </h2>
+                        <p className="text-sm text-muted-foreground leading-relaxed">
+                          Pick a quick slot on our calendar to talk through your
+                          website.
+                        </p>
+                      </div>
+                    </div>
+                    <a
+                      href={bookingUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={cn(
+                        buttonVariants({ variant: "outline" }),
+                        "w-full justify-center h-auto py-3 px-5 rounded-xl bento-card bento-card-interactive text-foreground text-sm font-semibold gap-1.5"
+                      )}
+                    >
+                      <span>Book a call</span>
+                      <ArrowUpRight
+                        className="h-4 w-4 text-primary"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </Card>
+                </Reveal>
+              )}
+
+              <Reveal variant="up" delay={bookingUrl ? 140 : 70} className="h-full">
+                <Card className="h-full gap-4 ring-0 p-5 sm:p-6 rounded-3xl bento-card flex flex-col justify-between">
+                  <div className="space-y-3">
+                    <IconBadge icon={Mail} size="lg" />
+                    <div className="space-y-1.5">
+                      <h2 className="font-display text-lg sm:text-xl font-bold text-foreground leading-snug">
+                        Write a message
+                      </h2>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        Share a few details below and we will reply within 24
+                        hours.
+                      </p>
+                    </div>
+                  </div>
+                  <a
+                    href="#write-message"
+                    className={cn(
+                      buttonVariants({ variant: "secondary" }),
+                      "w-full justify-center h-auto py-3 px-5 rounded-xl text-sm font-semibold gap-1.5"
+                    )}
+                  >
+                    <span>Write a message</span>
+                    <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </Card>
+              </Reveal>
+            </div>
+          </div>
+
+          <div
+            id="write-message"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start scroll-mt-24"
+          >
+            {/* Left: Direct Email + Response Time */}
+            <Reveal variant="up" className="lg:col-span-5 space-y-4">
               <CopyEmailCard email={contactEmail} />
 
               <Card className="gap-0 ring-0 p-4 rounded-2xl bento-card">
@@ -142,7 +236,7 @@ export default async function ContactPage({
               <Card className="gap-5 ring-0 p-5 sm:p-7 rounded-3xl bento-card">
                 <div className="space-y-1">
                   <h2 className="font-display text-lg sm:text-xl font-bold text-foreground leading-snug">
-                    Prefer email? Send a quick message
+                    Send a quick message
                   </h2>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     Leave your details below and we will reply personally.

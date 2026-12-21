@@ -1,5 +1,11 @@
+import { connection } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { getCurrentUser } from "@/lib/dal";
+import { getBackupHistory } from "@/lib/content-backup";
+import { getStorage } from "@/lib/storage";
+import { BackupCard } from "@/components/admin/backup-card";
 import { SettingsForm } from "./settings-form";
+import { TwoFactorCard } from "./two-factor-card";
 import { env, SITE_EMAIL } from "@/lib/env";
 
 export const metadata = {
@@ -7,10 +13,17 @@ export const metadata = {
 };
 
 export default async function AdminSettingsPage() {
-  const settings = await prisma.siteSettings.findUnique({
-    where: { id: "singleton" },
-    include: { resumeMedia: true },
-  });
+  await connection();
+
+  const [settings, currentUser, backups] = await Promise.all([
+    prisma.siteSettings.findUnique({
+      where: { id: "singleton" },
+      include: { resumeMedia: true },
+    }),
+    getCurrentUser(),
+    getBackupHistory(),
+  ]);
+  const activeProvider = getStorage().name;
 
   const initialSettings = {
     heroTitle:
@@ -55,10 +68,19 @@ export default async function AdminSettingsPage() {
         <h1 className="font-display text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-white">
           Site Settings &amp; CV
         </h1>
-        <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+        <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
           Edits update public homepage instantaneously via cache tag invalidation.
         </p>
       </div>
+
+      <TwoFactorCard
+        initiallyEnabled={Boolean(
+          (currentUser as { twoFactorEnabled?: boolean | null } | null)
+            ?.twoFactorEnabled
+        )}
+      />
+
+      <BackupCard initialBackups={backups} activeProvider={activeProvider} />
 
       <SettingsForm initialSettings={initialSettings} />
     </div>

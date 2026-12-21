@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
@@ -16,6 +17,7 @@ import { BRAND_NAME, SITE_URL } from "@/lib/brand";
 import {
   cleanProjectDomain,
   formatPublicProject,
+  getProjectTransitionName,
   resolveProjectImageSrc,
 } from "@/lib/content/projects";
 import { optimizeScreenshotUrl } from "@/lib/screenshot";
@@ -145,6 +147,7 @@ export default async function ProjectDetailPage({
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 md:pt-12 md:pb-14 space-y-6">
           <Link
             href="/projects"
+            transitionTypes={["nav-back"]}
             className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -167,9 +170,15 @@ export default async function ProjectDetailPage({
               </Badge>
             </div>
 
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-foreground">
-              {display.title}
-            </h1>
+            <ViewTransition
+              name={getProjectTransitionName(project.slug, "title")}
+              share="project-morph"
+              default="none"
+            >
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-foreground">
+                {display.title}
+              </h1>
+            </ViewTransition>
 
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
               {display.heroSummary}
@@ -244,6 +253,7 @@ export default async function ProjectDetailPage({
               cacheVersion={cacheVersion}
               galleryImages={galleryImages}
               priority
+              transitionName={getProjectTransitionName(project.slug, "preview")}
             />
           </div>
         </div>

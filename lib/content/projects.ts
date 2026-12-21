@@ -383,3 +383,14 @@ export function formatPublicProject(
     storySections: parseFallbackStorySections(project.content, heroSummary),
   };
 }
+
+export function getProjectTransitionName(
+  slug: string,
+  part: "preview" | "title"
+): string {
+  const safeSlug = slug
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return `project-${part}-${safeSlug || "item"}`;
+}

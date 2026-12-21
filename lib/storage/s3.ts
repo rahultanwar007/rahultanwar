@@ -77,7 +77,11 @@ export class S3Provider implements StorageProvider {
     };
   }
 
-  async delete(key: string): Promise<void> {
+  async delete(
+    key: string,
+    opts?: { resourceType?: "image" | "raw" }
+  ): Promise<void> {
+    void opts;
     await this.client.send(
       new DeleteObjectCommand({
         Bucket: this.bucket,

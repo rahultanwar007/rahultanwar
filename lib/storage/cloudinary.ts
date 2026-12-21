@@ -31,15 +31,18 @@ export class CloudinaryProvider implements StorageProvider {
     opts?: UploadOptions
   ): Promise<UploadResult> {
     return new Promise<UploadResult>((resolve, reject) => {
+      const resourceType = opts?.resourceType || "auto";
       const publicId = opts?.filename
-        ? opts.filename.replace(/\.[^/.]+$/, "")
+        ? resourceType === "raw"
+          ? opts.filename
+          : opts.filename.replace(/\.[^/.]+$/, "")
         : undefined;
 
       const uploadStream = cloudinary.uploader.upload_stream(
         {
           folder: opts?.folder || "portfolio",
           public_id: publicId,
-          resource_type: "auto",
+          resource_type: resourceType,
         },
         (error, result) => {
           if (error || !result) {
@@ -61,8 +64,14 @@ export class CloudinaryProvider implements StorageProvider {
     });
   }
 
-  async delete(key: string): Promise<void> {
-    await cloudinary.uploader.destroy(key);
+  async delete(
+    key: string,
+    opts?: { resourceType?: "image" | "raw" }
+  ): Promise<void> {
+    await cloudinary.uploader.destroy(key, {
+      resource_type:
+        opts?.resourceType || (key.endsWith(".json") ? "raw" : "image"),
+    });
   }
 
   getUrl(key: string, opts?: GetUrlOptions): string {

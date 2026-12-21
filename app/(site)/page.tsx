@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
+import { ViewTransition, type CSSProperties } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -16,18 +16,20 @@ import { cn } from "cn";
 import { getHomepageData } from "@/lib/queries/site";
 import { BRAND_NAME, BRAND_TAGLINE } from "@/lib/brand";
 import { PUBLIC_SERVICES } from "@/lib/content/services";
+import { getProjectTransitionName } from "@/lib/content/projects";
 import {
   formatPublicPost,
   isUnoptimizedBlogImageSrc,
 } from "@/lib/content/blog";
 import { optimizeScreenshotUrl } from "@/lib/screenshot";
 import { BrowserFrame, PhoneFrame } from "@/components/site/device-frames";
-import { HeroIllustration } from "@/components/site/hero-illustration";
+import { HandDrawnUnderline } from "@/components/site/hand-drawn-underline";
+import { HeroStory } from "@/components/site/hero-story";
+import { HomeServicesTabs } from "@/components/site/home-services-tabs";
 import { Reveal } from "@/components/site/reveal";
 import { IconBadge } from "@/components/site/service-icon";
 import { SectionHeader } from "@/components/site/section-header";
 import {
-  IllustrationCard,
   SplitSection,
   ThemedCoverImage,
 } from "@/components/site/split-section";
@@ -223,7 +225,6 @@ export default async function HomePage() {
   */
 
   const displayPosts = recentPosts.slice(0, 3);
-  const [leadService, ...otherServices] = PUBLIC_SERVICES;
 
   return (
     <div>
@@ -273,22 +274,9 @@ export default async function HomePage() {
                 {BRAND_TAGLINE === "Websites that bring you customers" ? (
                   <>
                     Websites that{" "}
-                    <span className="relative inline-block text-terracotta">
+                    <HandDrawnUnderline className="text-terracotta">
                       bring you customers
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 240 12"
-                        fill="none"
-                        className="pointer-events-none absolute -bottom-1.5 left-0 w-full h-2.5 text-terracotta/65"
-                      >
-                        <path
-                          d="M3 9C58 2.5 154 1.5 237 7.5"
-                          stroke="currentColor"
-                          strokeWidth="3.5"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                    </span>
+                    </HandDrawnUnderline>
                   </>
                 ) : (
                   BRAND_TAGLINE
@@ -327,6 +315,20 @@ export default async function HomePage() {
                 </Link>
               </div>
 
+              <div
+                className="flex items-center gap-2 text-sm text-muted-foreground animate-hero-up"
+                style={{ "--stagger-delay": "230ms" } as CSSProperties}
+              >
+                <span>Not sure what you need?</span>
+                <Link
+                  href="/start"
+                  className="inline-flex items-center gap-1 font-semibold text-primary hover:text-terracotta hover:underline transition-colors"
+                >
+                  <span>Plan your site</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+
               {/* Desktop-only compact studio guarantee pills */}
               <div
                 className="hidden lg:flex flex-wrap items-center gap-2 pt-2 animate-hero-up"
@@ -349,7 +351,7 @@ export default async function HomePage() {
 
             {/* Right: Framed Studio Artboard Stage (7 cols on desktop, immediately above fold on mobile) */}
             <div className="lg:col-span-7 w-full">
-              <HeroIllustration />
+              <HeroStory />
 
               {/* Mobile-only compact horizontal guarantee strip below visual */}
               <div
@@ -422,16 +424,25 @@ export default async function HomePage() {
                         reverse={index % 2 === 0}
                         visual={
                           <div className="relative pb-6 sm:pb-10 sm:pr-10">
-                            <BrowserFrame
-                              src={desktopSrc}
-                              alt={`${item.title} desktop website preview`}
-                              liveUrl={project.liveUrl}
-                              cacheVersion={cacheVersion}
-                              fallbackTitle={item.title}
-                              fallbackSubtitle="Live client website"
-                              sizes="(max-width: 1024px) 100vw, 50vw"
-                              className="shadow-lg transition-transform duration-300 group-hover:-translate-y-0.5"
-                            />
+                            <ViewTransition
+                              name={getProjectTransitionName(
+                                project.slug,
+                                "preview"
+                              )}
+                              share="project-morph"
+                              default="none"
+                            >
+                              <BrowserFrame
+                                src={desktopSrc}
+                                alt={`${item.title} desktop website preview`}
+                                liveUrl={project.liveUrl}
+                                cacheVersion={cacheVersion}
+                                fallbackTitle={item.title}
+                                fallbackSubtitle="Live client website"
+                                sizes="(max-width: 1024px) 100vw, 50vw"
+                                className="shadow-lg transition-transform duration-300 group-hover:-translate-y-0.5"
+                              />
+                            </ViewTransition>
                             <div className="hidden sm:block absolute -bottom-2 right-0 w-36 md:w-40 transition-transform duration-300 group-hover:-translate-y-1.5">
                               <PhoneFrame
                                 src={mobileSrc}
@@ -458,9 +469,19 @@ export default async function HomePage() {
                       <h3 className="font-display text-xl sm:text-2xl font-bold text-foreground leading-snug">
                         <Link
                           href={`/projects/${project.slug}`}
+                          transitionTypes={["nav-forward"]}
                           className="hover:text-primary transition"
                         >
-                          {item.title}
+                          <ViewTransition
+                            name={getProjectTransitionName(
+                              project.slug,
+                              "title"
+                            )}
+                            share="project-morph"
+                            default="none"
+                          >
+                            <span>{item.title}</span>
+                          </ViewTransition>
                         </Link>
                       </h3>
 
@@ -492,6 +513,7 @@ export default async function HomePage() {
                         />
                         <Link
                           href={`/projects/${project.slug}`}
+                          transitionTypes={["nav-forward"]}
                           className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-terracotta hover:underline transition-colors px-2 py-2"
                         >
                           <span>Read case study</span>
@@ -541,113 +563,10 @@ export default async function HomePage() {
             className="mb-8"
           />
 
-          {/* Service 01: Business Websites (Featured Split Card) */}
+          {/* Interactive Services Tab Strip */}
           <Reveal variant="up">
-            <Card className="gap-0 ring-0 rounded-3xl bento-card p-5 sm:p-7 mb-5">
-              <SplitSection
-                visual={
-                  <IllustrationCard
-                    src={leadService.illustration}
-                    alt={leadService.illustrationAlt}
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                  />
-                }
-              >
-                <div className="flex items-center gap-3">
-                  <IconBadge iconName={leadService.icon} size="lg" />
-                  <span className="font-mono text-sm uppercase tracking-widest text-primary">
-                    01
-                  </span>
-                </div>
-
-                <h3 className="font-display text-xl sm:text-2xl font-bold text-foreground leading-snug">
-                  {leadService.title}
-                </h3>
-
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  {leadService.description}
-                </p>
-
-                <ul className="space-y-2 pt-1">
-                  {leadService.benefits.map((benefit) => (
-                    <li
-                      key={benefit}
-                      className="flex items-start gap-2.5 text-sm text-foreground/85"
-                    >
-                      <CheckCircle2
-                        className="h-4 w-4 text-primary shrink-0 mt-0.5"
-                        aria-hidden="true"
-                      />
-                      <span>{benefit}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="flex flex-wrap items-center gap-3 pt-2">
-                  <WhatsAppButton
-                    message={leadService.whatsappMessage}
-                    className="h-auto py-2.5 px-4 rounded-xl"
-                  />
-                  <Link
-                    href={`/services#${leadService.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-terracotta hover:underline transition-colors px-2 py-2"
-                  >
-                    <span>See service details</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </div>
-              </SplitSection>
-            </Card>
+            <HomeServicesTabs services={PUBLIC_SERVICES} />
           </Reveal>
-
-          {/* Services 02-07: Balanced 3x2 Visual Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-            {otherServices.map((service, idx) => {
-              const serviceNumber = String(idx + 2).padStart(2, "0");
-
-              return (
-                <Reveal
-                  key={service.slug}
-                  variant="up"
-                  delay={(idx % 3) * 80}
-                  className="h-full"
-                >
-                  <Card className="group h-full gap-0 ring-0 p-4 sm:p-5 rounded-2xl bento-card bento-card-interactive flex flex-col justify-between">
-                    <div>
-                      <IllustrationCard
-                        src={service.illustration}
-                        alt={service.illustrationAlt}
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
-                        className="mb-4 p-1.5"
-                      />
-
-                      <div className="flex items-center justify-between gap-2">
-                        <IconBadge iconName={service.icon} size="md" />
-                        <span className="font-mono text-sm text-muted-foreground">
-                          {serviceNumber}
-                        </span>
-                      </div>
-
-                      <h3 className="font-display text-base sm:text-lg font-bold text-foreground mt-3 mb-1.5 leading-snug">
-                        {service.title}
-                      </h3>
-
-                      <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                        {service.description}
-                      </p>
-                    </div>
-
-                    <WhatsAppButton
-                      variant="secondary"
-                      size="sm"
-                      message={service.whatsappMessage}
-                      className="w-full justify-center h-auto py-2.5 rounded-xl"
-                    />
-                  </Card>
-                </Reveal>
-              );
-            })}
-          </div>
         </div>
       </section>
 

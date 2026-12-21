@@ -1,5 +1,6 @@
 "use client";
 
+import { ViewTransition } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -12,7 +13,7 @@ import {
 } from "@/components/site/device-frames";
 import { SplitSection } from "@/components/site/split-section";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
-import { formatPublicProject } from "@/lib/content/projects";
+import { formatPublicProject, getProjectTransitionName } from "@/lib/content/projects";
 
 export interface ProjectCardData {
   id: string;
@@ -111,19 +112,25 @@ export function ProjectCard({
           reverse
           visual={
             <div className="relative pb-4 sm:pb-10 sm:pr-10">
-              <BrowserFrame
-                src={desktopSrc}
-                alt={
-                  project.coverMedia?.alt ||
-                  `${display.title} desktop website preview`
-                }
-                liveUrl={project.liveUrl}
-                cacheVersion={cacheVersion}
-                priority={priority}
-                fallbackTitle={display.title}
-                fallbackSubtitle="Live client website"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
+              <ViewTransition
+                name={getProjectTransitionName(project.slug, "preview")}
+                share="project-morph"
+                default="none"
+              >
+                <BrowserFrame
+                  src={desktopSrc}
+                  alt={
+                    project.coverMedia?.alt ||
+                    `${display.title} desktop website preview`
+                  }
+                  liveUrl={project.liveUrl}
+                  cacheVersion={cacheVersion}
+                  priority={priority}
+                  fallbackTitle={display.title}
+                  fallbackSubtitle="Live client website"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+              </ViewTransition>
               <div className="hidden sm:block absolute -bottom-2 right-0 w-36 md:w-40">
                 <PhoneFrame
                   src={mobileSrc}
@@ -159,9 +166,16 @@ export function ProjectCard({
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-foreground leading-snug">
             <Link
               href={`/projects/${project.slug}`}
+              transitionTypes={["nav-forward"]}
               className="hover:text-primary transition"
             >
-              {display.title}
+              <ViewTransition
+                name={getProjectTransitionName(project.slug, "title")}
+                share="project-morph"
+                default="none"
+              >
+                <span>{display.title}</span>
+              </ViewTransition>
             </Link>
           </h2>
 
@@ -193,6 +207,7 @@ export function ProjectCard({
             />
             <Link
               href={`/projects/${project.slug}`}
+              transitionTypes={["nav-forward"]}
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline px-2 py-2"
             >
               <span>Read case study</span>
@@ -223,15 +238,21 @@ export function ProjectCard({
       <div>
         {/* Browser Mockup Visual Preview */}
         <div className="mb-4">
-          <ProjectScreenshotPreview
-            liveUrl={project.liveUrl}
-            coverUrl={project.coverMedia?.url}
-            mobileCoverUrl={project.mobileCoverMedia?.url}
-            coverAlt={project.coverMedia?.alt}
-            cacheVersion={cacheVersion}
-            eager={priority}
-            title={display.title}
-          />
+          <ViewTransition
+            name={getProjectTransitionName(project.slug, "preview")}
+            share="project-morph"
+            default="none"
+          >
+            <ProjectScreenshotPreview
+              liveUrl={project.liveUrl}
+              coverUrl={project.coverMedia?.url}
+              mobileCoverUrl={project.mobileCoverMedia?.url}
+              coverAlt={project.coverMedia?.alt}
+              cacheVersion={cacheVersion}
+              eager={priority}
+              title={display.title}
+            />
+          </ViewTransition>
         </div>
 
         {/* Plain-Language Category & Feature Highlight */}
@@ -254,9 +275,16 @@ export function ProjectCard({
         <h3 className="font-display text-base sm:text-lg font-bold text-foreground mb-2 leading-snug">
           <Link
             href={`/projects/${project.slug}`}
+            transitionTypes={["nav-forward"]}
             className="hover:text-primary transition"
           >
-            {display.title}
+            <ViewTransition
+              name={getProjectTransitionName(project.slug, "title")}
+              share="project-morph"
+              default="none"
+            >
+              <span>{display.title}</span>
+            </ViewTransition>
           </Link>
         </h3>
 
@@ -270,6 +298,7 @@ export function ProjectCard({
       <div className="pt-3 border-t border-border flex items-center justify-between gap-2">
         <Link
           href={`/projects/${project.slug}`}
+          transitionTypes={["nav-forward"]}
           className="text-sm font-semibold text-primary hover:underline inline-flex items-center gap-1"
         >
           <span>Read case study</span>

@@ -1,13 +1,17 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { headers } from "next/headers";
+import { headers, cookies } from "next/headers";
 import { connection } from "next/server";
 import { cacheLife, cacheTag } from "next/cache";
 import { ArrowLeft } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getPosts, getPostBySlug } from "@/lib/queries/site";
 import { incrementPostView, getPostLikes } from "@/lib/views";
+import { hashIp, resolveClientIp } from "@/lib/request-ip";
+import { VISITOR_COOKIE } from "@/lib/visitor";
+import { verifyDraftPreviewToken } from "@/lib/signed-tokens";
+import { buildLivePostWhere, isPostScheduled } from "@/lib/blog-scheduling";
 import { BRAND_NAME, OWNER_NAME, SITE_URL } from "@/lib/brand";
 import {
   formatPublicPost,
@@ -44,7 +48,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getPostBySlug(slug);
 
-  if (!post) return { title: "Article Not Found" };
+  if (!post) {
+    return {
+      title: "Article Not Found",
+      robots: { index: false, follow: false },
+    };
+  }
 
   const display = formatPublicPost(post);
 
@@ -84,8 +93,10 @@ export async function generateMetadata({
 
 export default async function BlogPostPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ preview?: string }>;
 }) {
   const { slug } = await params;
   const baseUrl = SITE_URL;
@@ -102,21 +113,21 @@ export default async function BlogPostPage({
           <span>All guides &amp; articles</span>
         </Link>
 
-        <PostHeader slug={slug} baseUrl={baseUrl} />
-
-        {/* Dynamic Hole: Request-Time Stats Bar (Views + Like Button) */}
         <Suspense
           fallback={
-            <div className="px-4 py-2.5 rounded-2xl bento-card flex items-center justify-between animate-pulse">
-              <div className="h-4 w-32 bg-muted rounded" />
-              <div className="h-7 w-16 bg-muted rounded-full" />
+            <div className="space-y-4 animate-pulse">
+              <div className="h-8 w-3/4 bg-muted rounded-xl" />
+              <div className="h-5 w-full bg-muted rounded-xl" />
+              <div className="aspect-[16/10] w-full bg-muted rounded-2xl" />
             </div>
           }
         >
-          <PostStatsHole slug={slug} />
+          <BlogPostRouteContent
+            slug={slug}
+            baseUrl={baseUrl}
+            searchParams={searchParams}
+          />
         </Suspense>
-
-        <PostBodyContent slug={slug} />
 
         {/* Author & Share Bar */}
         <div className="pt-5 border-t border-border flex items-center justify-between gap-3 text-sm text-muted-foreground">
@@ -150,6 +161,153 @@ export default async function BlogPostPage({
   );
 }
 
+async function BlogPostRouteContent({
+  slug,
+  baseUrl,
+  searchParams,
+}: {
+  slug: string;
+  baseUrl: string;
+  searchParams: Promise<{ preview?: string }>;
+}) {
+  const { preview } = await searchParams;
+
+  if (preview && verifyDraftPreviewToken(preview, slug)) {
+    return <DraftPreviewArticle slug={slug} baseUrl={baseUrl} />;
+  }
+
+  return (
+    <>
+      <PostHeader slug={slug} baseUrl={baseUrl} />
+
+      {/* Dynamic Hole: Request-Time Stats Bar (Views + Like Button) */}
+      <Suspense
+        fallback={
+          <div className="px-4 py-2.5 rounded-2xl bento-card flex items-center justify-between animate-pulse">
+            <div className="h-4 w-32 bg-muted rounded" />
+            <div className="h-7 w-16 bg-muted rounded-full" />
+          </div>
+        }
+      >
+        <PostStatsHole slug={slug} />
+      </Suspense>
+
+      <PostBodyContent slug={slug} />
+    </>
+  );
+}
+
+async function DraftPreviewArticle({
+  slug,
+  baseUrl,
+}: {
+  slug: string;
+  baseUrl: string;
+}) {
+  await connection();
+
+  let post = null;
+  try {
+    post = await prisma.post.findUnique({
+      where: { slug },
+      include: {
+        coverMedia: true,
+        tags: { include: { tag: true } },
+      },
+    });
+  } catch {
+    // DB offline
+  }
+
+  if (!post) {
+    notFound();
+  }
+
+  const display = formatPublicPost(post);
+  const scheduled = isPostScheduled(post);
+  const formattedDate = post.publishedAt
+    ? new Intl.DateTimeFormat("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+      }).format(new Date(post.publishedAt))
+    : "Unscheduled";
+
+  return (
+    <>
+      <div
+        role="status"
+        className="rounded-2xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-900 dark:text-amber-200"
+      >
+        <span className="font-semibold">
+          {scheduled
+            ? "Scheduled post preview"
+            : post.status === "DRAFT"
+              ? "Draft preview"
+              : "Article preview"}
+        </span>{" "}
+        —{" "}
+        {scheduled
+          ? `Scheduled to go live on ${formattedDate}.`
+          : post.status === "DRAFT"
+            ? "This article is currently a draft and is hidden from public visitors."
+            : `Preview link for ${baseUrl}/blog/${post.slug}.`}
+      </div>
+
+      <header className="space-y-4">
+        {display.tags.length > 0 && (
+          <div className="flex flex-wrap gap-1.5">
+            {display.tags.map((tag) => (
+              <Badge
+                key={tag.slug}
+                variant="secondary"
+                className="h-auto px-3 py-0.5 rounded-full bg-primary/10 text-primary text-sm font-medium"
+              >
+                {tag.label}
+              </Badge>
+            ))}
+          </div>
+        )}
+
+        <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
+          {display.title}
+        </h1>
+
+        <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+          {display.leadExcerpt}
+        </p>
+
+        <div className="flex flex-wrap items-center gap-2 font-mono text-sm text-muted-foreground">
+          <span>{formattedDate}</span>
+          <span aria-hidden="true">·</span>
+          <span>{post.readingTime || "3 min read"}</span>
+          <span aria-hidden="true">·</span>
+          <span>By {OWNER_NAME}</span>
+        </div>
+
+        <div className="rounded-2xl bento-card overflow-hidden p-2 sm:p-3">
+          <div className="rounded-xl overflow-hidden border border-border/60 bg-secondary/30 aspect-[16/10]">
+            <ThemedCoverImage
+              src={display.imageSrc}
+              alt={display.imageAlt}
+              width={display.hasCoverPhoto ? 1200 : 800}
+              height={display.hasCoverPhoto ? 630 : 600}
+              sizes="(max-width: 768px) 100vw, 768px"
+              preload
+              unoptimized={isUnoptimizedBlogImageSrc(display.imageSrc)}
+              className="w-full h-full object-cover block"
+            />
+          </div>
+        </div>
+      </header>
+
+      <ArticleContent html={display.contentHtml} />
+    </>
+  );
+}
+
 async function PostHeader({
   slug,
   baseUrl,
@@ -159,12 +317,12 @@ async function PostHeader({
 }) {
   "use cache: remote";
   cacheTag("posts", `post:${slug}`);
-  cacheLife("weeks");
+  cacheLife({ revalidate: 300, expire: 86400 });
 
   let post = null;
   try {
-    post = await prisma.post.findUnique({
-      where: { slug, status: "PUBLISHED" },
+    post = await prisma.post.findFirst({
+      where: { slug, ...buildLivePostWhere() },
       include: {
         coverMedia: true,
         tags: { include: { tag: true } },
@@ -258,12 +416,12 @@ async function PostHeader({
 async function PostBodyContent({ slug }: { slug: string }) {
   "use cache: remote";
   cacheTag("posts", `post:${slug}`);
-  cacheLife("weeks");
+  cacheLife({ revalidate: 300, expire: 86400 });
 
   let post = null;
   try {
-    post = await prisma.post.findUnique({
-      where: { slug, status: "PUBLISHED" },
+    post = await prisma.post.findFirst({
+      where: { slug, ...buildLivePostWhere() },
       select: {
         slug: true,
         title: true,
@@ -286,15 +444,15 @@ async function PostStatsHole({ slug }: { slug: string }) {
   await connection();
 
   const reqHeaders = await headers();
-  const forwardedFor = reqHeaders.get("x-forwarded-for");
-  const ip = forwardedFor ? forwardedFor.split(",")[0].trim() : "127.0.0.1";
+  const ip = resolveClientIp(reqHeaders);
   const userAgent = reqHeaders.get("user-agent") || "";
-  const visitorHash = Buffer.from(`${ip}-${userAgent}`)
-    .toString("base64")
-    .slice(0, 16);
+  // Daily-scoped one-way hash: dedupes views without storing IPs.
+  const day = new Date().toISOString().slice(0, 10);
+  const visitorHash = hashIp(`${ip}|${userAgent}`, `view:${day}`).slice(0, 32);
+  const visitorId = (await cookies()).get(VISITOR_COOKIE)?.value;
 
   const { views } = await incrementPostView(slug, visitorHash);
-  const { likes } = await getPostLikes(slug);
+  const { likes, liked } = await getPostLikes(slug, visitorId);
 
   return (
     <Card className="gap-0 ring-0 px-4 py-2.5 rounded-2xl bento-card flex flex-row items-center justify-between">
@@ -306,7 +464,7 @@ async function PostStatsHole({ slug }: { slug: string }) {
         <span className="text-sm text-muted-foreground">views</span>
       </div>
 
-      <LikeButton slug={slug} initialLikes={likes} />
+      <LikeButton slug={slug} initialLikes={likes} initialLiked={liked} />
     </Card>
   );
 }

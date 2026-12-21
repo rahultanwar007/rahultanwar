@@ -1,0 +1,115 @@
+{
+  "node": {
+    "80103f1632eea8b6e5113e1d07ac854b9bb9b1bb81": {
+      "workers": {
+        "app/(site)/page": {
+          "moduleId": "[project]/.next-internal/server/app/(site)/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/queries/site.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/actions/newsletter.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "lib/queries/site.ts"
+    },
+    "80480d77e491d98b9b9e902189c938eee80ea22a64": {
+      "workers": {
+        "app/(site)/page": {
+          "moduleId": "[project]/.next-internal/server/app/(site)/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/queries/site.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/actions/newsletter.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_7",
+      "filename": "lib/queries/site.ts"
+    },
+    "8079a41f129e40b99eae0e368bc7ac1383e303ebcc": {
+      "workers": {
+        "app/(site)/page": {
+          "moduleId": "[project]/.next-internal/server/app/(site)/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/queries/site.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/actions/newsletter.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_6",
+      "filename": "lib/queries/site.ts"
+    },
+    "807c31abb658720a54a9427c836173fdf782256233": {
+      "workers": {
+        "app/(site)/page": {
+          "moduleId": "[project]/.next-internal/server/app/(site)/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/queries/site.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/actions/newsletter.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_1",
+      "filename": "lib/queries/site.ts"
+    },
+    "80b54cab8e92dca1fb9ec661384b8ebbb0cd78057d": {
+      "workers": {
+        "app/(site)/page": {
+          "moduleId": "[project]/.next-internal/server/app/(site)/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/queries/site.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/actions/newsletter.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_9",
+      "filename": "lib/queries/site.ts"
+    },
+    "80d8ea2dd7490fded265e3a0925ad1b7f17fcca99a": {
+      "workers": {
+        "app/(site)/page": {
+          "moduleId": "[project]/.next-internal/server/app/(site)/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/queries/site.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/actions/newsletter.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_8",
+      "filename": "lib/queries/site.ts"
+    },
+    "c03168a6087f3369820eb3e1238801ad52a8dbf79f": {
+      "workers": {
+        "app/(site)/page": {
+          "moduleId": "[project]/.next-internal/server/app/(site)/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/queries/site.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/actions/newsletter.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_3",
+      "filename": "lib/queries/site.ts"
+    },
+    "c035c10380c124e9c57567a7f9175b1a1c064dc5c8": {
+      "workers": {
+        "app/(site)/page": {
+          "moduleId": "[project]/.next-internal/server/app/(site)/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/queries/site.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/actions/newsletter.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_2",
+      "filename": "lib/queries/site.ts"
+    },
+    "c0d4b47ce1281136c696c1fafa517bb62f05def04a": {
+      "workers": {
+        "app/(site)/page": {
+          "moduleId": "[project]/.next-internal/server/app/(site)/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/queries/site.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/actions/newsletter.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_5",
+      "filename": "lib/queries/site.ts"
+    },
+    "c0e103f7c90e5c09b1d518815562ec1e765834f607": {
+      "workers": {
+        "app/(site)/page": {
+          "moduleId": "[project]/.next-internal/server/app/(site)/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/queries/site.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/actions/newsletter.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_4",
+      "filename": "lib/queries/site.ts"
+    },
+    "607e240ae09e6ef1e85e7f62db5401142ad71004d0": {
+      "workers": {
+        "app/(site)/page": {
+          "moduleId": "[project]/.next-internal/server/app/(site)/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/queries/site.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/actions/newsletter.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true
+        }
+      },
+      "exportedName": "subscribeNewsletter",
+      "filename": "lib/actions/newsletter.ts"
+    }
+  },
+  "edge": {}
+}

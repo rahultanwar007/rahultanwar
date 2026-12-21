@@ -57,13 +57,13 @@ export function SubscribersClient({
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search subscriber email..."
             aria-label="Search subscriber email"
-            className="flex-1 sm:max-w-sm px-3.5 py-2.5 rounded-xl bento-card text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-primary"
+            className="flex-1 sm:max-w-sm px-3.5 py-2.5 rounded-xl bento-card text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-primary"
           />
 
           <a
             href="/api/admin/subscribers/export"
             download="subscribers.csv"
-            className="px-4 py-2.5 rounded-xl bg-primary hover:opacity-90 text-primary-foreground text-xs font-semibold text-center transition shrink-0"
+            className="px-4 py-2.5 rounded-xl bg-primary hover:opacity-90 text-primary-foreground text-sm font-semibold text-center transition shrink-0"
           >
             Export CSV
           </a>
@@ -76,10 +76,10 @@ export function SubscribersClient({
                       className="py-3.5 flex items-center justify-between gap-3"
                     >
                       <div className="min-w-0">
-                        <div className="text-xs sm:text-sm font-medium text-zinc-900 dark:text-white truncate">
+                        <div className="text-sm font-medium text-zinc-900 dark:text-white truncate">
                           {sub.email}
                         </div>
-                        <div className="text-[11px] text-zinc-400">
+                        <div className="text-sm text-zinc-400">
                           Added{" "}
                           {new Date(sub.createdAt).toLocaleDateString("en-US", {
                             month: "short",
@@ -93,8 +93,8 @@ export function SubscribersClient({
                 <button
                   type="button"
                   onClick={() => handleToggleStatus(sub.id, sub.subscribed)}
-                  className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${sub.subscribed
-                      ? "bg-primary/ text-primary border border-primary/25"
+                  className={`px-2.5 py-1 rounded-full text-sm font-semibold transition ${sub.subscribed
+                      ? "bg-primary/10 text-primary border border-primary/25"
                       : "bg-zinc-500/15 text-zinc-500 dark:text-zinc-400"
                     }`}
                 >
@@ -103,7 +103,7 @@ export function SubscribersClient({
                 <button
                   type="button"
                   onClick={() => handleDelete(sub.id)}
-                  className="px-2 py-1 rounded-lg text-xs text-rose-500 hover:bg-rose-500/10 transition"
+                  className="px-2 py-1 rounded-lg text-sm text-rose-500 hover:bg-rose-500/10 transition"
                   title="Delete subscriber"
                 >
                   ✕
@@ -113,7 +113,7 @@ export function SubscribersClient({
         ))}
 
           {filtered.length === 0 && (
-            <div className="py-10 text-center text-xs text-zinc-400">
+            <div className="py-10 text-center text-sm text-zinc-400">
               No subscribers found.
             </div>
           )}

@@ -11,6 +11,7 @@ export interface WhatsAppButtonProps {
   size?: "default" | "sm" | "lg";
   showIcon?: boolean;
   className?: string;
+  trackingContext?: string;
   onClick?: () => void;
 }
 
@@ -21,6 +22,7 @@ export function WhatsAppButton({
   size = "default",
   showIcon = true,
   className,
+  trackingContext = "button",
   onClick,
 }: WhatsAppButtonProps) {
   const href = getWhatsAppUrl(message);
@@ -44,6 +46,7 @@ export function WhatsAppButton({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
+        data-wa-context={trackingContext}
         onClick={onClick}
         className={classes}
       >
@@ -53,7 +56,12 @@ export function WhatsAppButton({
   }
 
   return (
-    <Link href={href} onClick={onClick} className={classes}>
+    <Link
+      href={href}
+      data-wa-context={trackingContext}
+      onClick={onClick}
+      className={classes}
+    >
       {content}
     </Link>
   );

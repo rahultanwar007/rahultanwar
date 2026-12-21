@@ -11,18 +11,35 @@ datasource db {
 // ──────────────────────────────────────────
 
 model User {
-  id            String    @id @default(cuid())
-  name          String
-  email         String    @unique
-  emailVerified Boolean   @default(false)
-  image         String?
-  role          String    @default("ADMIN") // ADMIN, USER
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  sessions      Session[]
-  accounts      Account[]
+  id               String      @id @default(cuid())
+  name             String
+  email            String      @unique
+  emailVerified    Boolean     @default(false)
+  image            String?
+  role             String      @default("ADMIN") // ADMIN, USER
+  twoFactorEnabled Boolean?    @default(false)
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+  sessions         Session[]
+  accounts         Account[]
+  twoFactors       TwoFactor[]
 
   @@map("users")
+}
+
+model TwoFactor {
+  id                      String    @id @default(cuid())
+  secret                  String
+  backupCodes             String
+  userId                  String
+  user                    User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  verified                Boolean?  @default(true)
+  failedVerificationCount Int?      @default(0)
+  lockedUntil             DateTime?
+
+  @@index([secret])
+  @@index([userId])
+  @@map("two_factors")
 }
 
 model Session {
@@ -310,6 +327,7 @@ model SiteSettings {
   resumeDownloads       Int      @default(0)
   defaultSeoTitle       String?  @default("Rahul Tanwar | Software Engineer & Freelance Developer")
   defaultSeoDescription String?  @default("Portfolio of Rahul Tanwar — Software Engineer with production experience in Next.js, React, Node.js, and cloud architectures.")
+  replyTemplates        Json?
   updatedAt             DateTime @updatedAt
 
   @@map("site_settings")
@@ -323,4 +341,26 @@ model Subscriber {
   updatedAt  DateTime @updatedAt
 
   @@map("subscribers")
+}
+
+// ──────────────────────────────────────────
+// Audit Log (Admin Actions & Sign-Ins)
+// ──────────────────────────────────────────
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actorEmail String?
+  action     String
+  entityType String
+  entityId   String?
+  summary    String?
+  ipHash     String?
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt(sort: Desc)])
+  @@index([action])
+  @@index([entityType])
+  @@map("audit_logs")
 }

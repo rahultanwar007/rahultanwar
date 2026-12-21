@@ -11,6 +11,7 @@ import {
   Inbox,
   Users,
   Settings,
+  ShieldCheck,
 } from "lucide-react";
 
 const DOCK_TABS = [
@@ -35,6 +36,7 @@ function buildAdminTabs(unreadCount: number) {
       Icon: Inbox,
     },
     { href: "/admin/subscribers", label: "Subscribers", exact: false, Icon: Users },
+    { href: "/admin/audit", label: "Audit & Backups", exact: false, Icon: ShieldCheck },
     { href: "/admin/settings", label: "Settings", exact: false, Icon: Settings },
   ];
 }
@@ -54,7 +56,7 @@ export function AdminNavPills({ unreadCount }: { unreadCount: number }) {
           <Link
             key={href}
             href={href}
-            className={`shrink-0 flex items-center gap-2.5 px-2.5 py-1.5 md:px-3 md:py-2 rounded-lg md:rounded-xl text-[11px] md:text-xs font-medium transition ${active
+            className={`shrink-0 flex items-center gap-2.5 px-2.5 py-1.5 md:px-3 md:py-2 rounded-lg md:rounded-xl text-sm font-medium transition ${active
               ? "bg-white text-zinc-950 md:bg-primary md:text-white shadow-xs font-semibold"
               : "text-zinc-400 hover:text-white hover:bg-white/5 md:text-zinc-600 md:dark:text-zinc-400 md:hover:bg-zinc-100 md:dark:hover:bg-white/[0.05] md:hover:text-zinc-900 md:dark:hover:text-white"
               }`}
@@ -90,7 +92,7 @@ export function AdminBottomDock() {
                 }`}
             >
               <Icon className="w-3.5 h-3.5" />
-              <span className="text-[9.5px] font-medium tracking-tight">
+              <span className="text-sm font-medium tracking-tight">
                 {label}
               </span>
             </Link>

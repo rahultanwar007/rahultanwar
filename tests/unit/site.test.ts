@@ -12,9 +12,9 @@ import {
   getPostBySlug,
   getAllTags,
 } from "@/lib/queries/site";
-import { submitInquiry } from "@/lib/actions/inquiry";
-import { subscribeNewsletter } from "@/lib/actions/newsletter";
-import { toggleLikeAction } from "@/lib/actions/likes";
+import { processInquiry } from "@/lib/forms/inquiry";
+import { processNewsletter } from "@/lib/forms/newsletter";
+import { togglePostLike } from "@/lib/views";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 import { GET as getRssFeed } from "@/app/feed.xml/route";
@@ -91,7 +91,7 @@ describe("Phase 5: Public Site & SEO", () => {
       const testIp = `test-ip-${Date.now()}`;
 
       // 1. Invalid input
-      const invalidRes = await submitInquiry(
+      const invalidRes = await processInquiry(
         {
           name: "J",
           email: "not-an-email",
@@ -105,7 +105,7 @@ describe("Phase 5: Public Site & SEO", () => {
       expect(invalidRes.error).toBeDefined();
 
       // 2. Valid input (without budget)
-      const validRes = await submitInquiry(
+      const validRes = await processInquiry(
         {
           name: "Alice Founder",
           email: "alice@startup.com",
@@ -121,16 +121,15 @@ describe("Phase 5: Public Site & SEO", () => {
 
     it("validates and records newsletter subscription", async () => {
       const testIp = `test-newsletter-${Date.now()}`;
-      const res = await subscribeNewsletter("subscriber@example.com", testIp);
+      const res = await processNewsletter("subscriber@example.com", testIp);
       expect(res.success).toBe(true);
     });
 
-    it("records a like toggle via Server Action", async () => {
-      const res = await toggleLikeAction(
+    it("records a like toggle via views helper", async () => {
+      const res = await togglePostLike(
         "building-production-ready-web-applications-with-nextjs",
         "test-visitor-site-" + Date.now()
       );
-      expect(res.success).toBe(true);
       expect(typeof res.likes).toBe("number");
       expect(typeof res.liked).toBe("boolean");
     });
@@ -254,7 +253,7 @@ describe("Phase 5: Public Site & SEO", () => {
         "PhoneFrame",
         "SectionHeader",
         "SplitSection",
-        "IllustrationCard",
+        "HomeServicesTabs",
         "IconBadge",
         "CtaStrip",
         "WhatsAppButton",
@@ -446,7 +445,7 @@ describe("Phase 5: Public Site & SEO", () => {
       const rawMessage =
         "Hi! We run a bakery and need a website with online orders.";
 
-      const withPhoneRes = await submitInquiry(
+      const withPhoneRes = await processInquiry(
         {
           name: "Priya Baker",
           email: "priya@bakery.example",
@@ -476,7 +475,7 @@ describe("Phase 5: Public Site & SEO", () => {
         }
       }
 
-      const blankPhoneRes = await submitInquiry(
+      const blankPhoneRes = await processInquiry(
         {
           name: "Rohan Clinic",
           email: "rohan@clinic.example",

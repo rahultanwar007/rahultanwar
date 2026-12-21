@@ -5,17 +5,6 @@ import { toggleLikeAction } from "@/lib/actions/likes";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 
-function getVisitorId(): string {
-  if (typeof window === "undefined") return "";
-  let stored = localStorage.getItem("portfolio_visitor_id");
-  if (!stored) {
-    stored =
-      "visitor_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
-    localStorage.setItem("portfolio_visitor_id", stored);
-  }
-  return stored;
-}
-
 export function LikeButton({
   slug,
   initialLikes = 0,
@@ -30,9 +19,6 @@ export function LikeButton({
   const [animating, setAnimating] = useState(false);
 
   async function handleToggle() {
-    const visitorId = getVisitorId();
-    if (!visitorId) return;
-
     const previousLiked = liked;
     const previousLikes = likes;
     const newLiked = !liked;
@@ -44,7 +30,7 @@ export function LikeButton({
     setTimeout(() => setAnimating(false), 320);
 
     try {
-      const res = await toggleLikeAction(slug, visitorId);
+      const res = await toggleLikeAction(slug);
       if (!res.success) {
         setLiked(previousLiked);
         setLikes(previousLikes);
@@ -72,6 +58,8 @@ export function LikeButton({
       variant="outline"
       size="sm"
       onClick={handleToggle}
+      aria-pressed={liked}
+      aria-label={liked ? "Unlike this article" : "Like this article"}
       className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 h-auto rounded-full text-sm font-semibold border transition ${
         liked
           ? "bg-rose-500/15 border-rose-500/30 text-rose-500 hover:bg-rose-500/20"

@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { BRAND_NAME, BRAND_TAGLINE, SITE_URL } from "@/lib/brand";
 import { formatPublicPost } from "@/lib/content/blog";
+import { buildLivePostWhere } from "@/lib/blog-scheduling";
 
 function escapeCdata(value: string): string {
   return value.replace(/]]>/g, "]]]]><![CDATA[>");
@@ -18,7 +19,7 @@ export async function GET() {
 
   try {
     posts = await prisma.post.findMany({
-      where: { status: "PUBLISHED" },
+      where: buildLivePostWhere(),
       orderBy: { publishedAt: "desc" },
       take: 20,
       select: {

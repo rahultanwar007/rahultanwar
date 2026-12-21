@@ -3,21 +3,25 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { updatePostAction } from "@/lib/actions/admin";
+import { isPostScheduled } from "@/lib/blog-scheduling";
 import { toast } from "sonner";
 
 export function PostQuickToggle({
   id,
   status,
+  publishedAt,
   views,
   likes,
 }: {
   id: string;
   status: string;
+  publishedAt?: Date | null;
   views: number;
   likes: number;
 }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
+  const scheduled = isPostScheduled({ status, publishedAt: publishedAt ?? null });
 
   async function toggleStatus() {
     if (busy) return;
@@ -40,16 +44,18 @@ export function PostQuickToggle({
         type="button"
         onClick={toggleStatus}
         disabled={busy}
-        className={`px-2 py-0.5 rounded font-mono text-[10px] font-bold transition ${
-          status === "PUBLISHED"
-            ? "bg-primary/ text-primary border border-primary/25"
-            : "bg-zinc-500/15 text-zinc-500 dark:text-zinc-300 border border-zinc-500/25"
+        className={`px-2 py-0.5 rounded font-mono text-sm font-bold transition ${
+          scheduled
+            ? "bg-amber-500/15 text-amber-800 dark:text-amber-200 border border-amber-500/30"
+            : status === "PUBLISHED"
+              ? "bg-primary/10 text-primary border border-primary/25"
+              : "bg-zinc-500/15 text-zinc-500 dark:text-zinc-300 border border-zinc-500/25"
         }`}
       >
-        {status} ↻
+        {scheduled ? "SCHEDULED" : status} ↻
       </button>
 
-      <span className="font-mono text-[10.5px] text-zinc-400">
+      <span className="font-mono text-sm text-zinc-400">
         {views.toLocaleString()} views · ♥ {likes}
       </span>
     </div>

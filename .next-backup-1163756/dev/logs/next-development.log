@@ -1,0 +1,9 @@
+{"timestamp":"00:00:01.670","source":"Server","level":"LOG","message":"- Cache Components enabled"}
+{"timestamp":"00:00:01.670","source":"Server","level":"LOG","message":"- Partial Prefetching enabled"}
+{"timestamp":"00:00:01.670","source":"Server","level":"LOG","message":"- Experiments (use with caution):"}
+{"timestamp":"00:00:01.670","source":"Server","level":"LOG","message":"  · cpus: 2"}
+{"timestamp":"00:00:01.670","source":"Server","level":"LOG","message":"  ⨯ turbopackFileSystemCacheForBuild"}
+{"timestamp":"00:00:01.670","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:01.893","source":"Browser","level":"WARN","message":"[whatsapp] NEXT_PUBLIC_WHATSAPP_NUMBER is not set; falling back to /contact"}
+{"timestamp":"00:00:01.908","source":"Server","level":"WARN","message":"[browser] \"[whatsapp] NEXT_PUBLIC_WHATSAPP_NUMBER is not set; falling back to /contact\" \"(file:///app/.next/dev/static/chunks/0n2h_next_dist_1tpp569hjzbvf._.js:760:13)\""}
+{"timestamp":"00:00:05.165","source":"Server","level":"LOG","message":"○ Compiling / ..."}

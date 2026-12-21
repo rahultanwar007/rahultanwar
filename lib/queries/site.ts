@@ -1,10 +1,15 @@
 import { prisma } from "@/lib/prisma";
 import { cacheLife, cacheTag } from "next/cache";
+import { buildLivePostWhere } from "@/lib/blog-scheduling";
 
-function applyCache(tags: string[], profile: "hours" | "days" | "weeks") {
+function applyCache(
+  tags: string[],
+  profile: "minutes" | "hours" | "days" | "weeks"
+) {
   try {
     cacheTag(...tags);
     const timeProfiles = {
+      minutes: { revalidate: 300, expire: 3600 },
       hours: { revalidate: 3600, expire: 86400 },
       days: { revalidate: 86400, expire: 604800 },
       weeks: { revalidate: 604800, expire: 2592000 },
@@ -77,7 +82,7 @@ export async function getHomepageData() {
         orderBy: { order: "asc" },
       }),
       prisma.post.findMany({
-        where: { status: "PUBLISHED" },
+        where: buildLivePostWhere(),
         orderBy: { publishedAt: "desc" },
         take: 3,
         include: {
@@ -176,12 +181,12 @@ export async function getProjectBySlug(slug: string) {
 
 export async function getPosts(tagSlug?: string) {
   "use cache";
-  applyCache(["posts"], "hours");
+  applyCache(["posts"], "minutes");
 
   try {
     return await prisma.post.findMany({
       where: {
-        status: "PUBLISHED",
+        ...buildLivePostWhere(),
         ...(tagSlug
           ? {
               tags: {
@@ -206,11 +211,11 @@ export async function getPosts(tagSlug?: string) {
 
 export async function getPostBySlug(slug: string) {
   "use cache";
-  applyCache(["posts", `post:${slug}`], "days");
+  applyCache(["posts", `post:${slug}`], "minutes");
 
   try {
-    return await prisma.post.findUnique({
-      where: { slug, status: "PUBLISHED" },
+    return await prisma.post.findFirst({
+      where: { slug, ...buildLivePostWhere() },
       include: {
         coverMedia: true,
         tags: { include: { tag: true } },
@@ -265,13 +270,19 @@ export async function getAboutData() {
 
 export async function getAllTags() {
   "use cache";
-  applyCache(["tags", "posts"], "days");
+  applyCache(["tags", "posts"], "minutes");
 
   try {
     return await prisma.tag.findMany({
       include: {
         _count: {
-          select: { posts: true },
+          select: {
+            posts: {
+              where: {
+                post: buildLivePostWhere(),
+              },
+            },
+          },
         },
       },
     });

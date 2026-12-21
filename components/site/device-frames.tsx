@@ -192,8 +192,8 @@ export function BrowserFrame({
             height={height}
             sizes={sizes}
             quality={75}
-            preload={shouldPreload}
-            loading={shouldPreload ? undefined : "lazy"}
+            loading={shouldPreload ? "eager" : "lazy"}
+            fetchPriority={shouldPreload ? "high" : undefined}
             unoptimized={unoptimized}
             onLoad={() => setLoadedSrc(resolvedSrc)}
             onError={() => {
@@ -317,8 +317,8 @@ export function PhoneFrame({
             height={height}
             sizes={sizes}
             quality={75}
-            preload={shouldPreload}
-            loading={shouldPreload ? undefined : "lazy"}
+            loading={shouldPreload ? "eager" : "lazy"}
+            fetchPriority={shouldPreload ? "high" : undefined}
             unoptimized={unoptimized}
             onLoad={() => setLoadedSrc(resolvedSrc)}
             onError={() => {

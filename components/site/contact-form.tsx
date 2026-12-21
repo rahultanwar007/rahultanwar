@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Turnstile } from "@marsidev/react-turnstile";
 import { submitInquiry, type InquiryInput } from "@/lib/actions/inquiry";
 import { PUBLIC_SERVICES } from "@/lib/content/services";
 import { IconBadge } from "@/components/site/service-icon";
@@ -11,6 +12,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 
 const SERVICE_OPTIONS = [
   ...PUBLIC_SERVICES.map((service) => service.title),
@@ -75,8 +78,18 @@ export function ContactForm({
   initialProjectType?: string;
 }) {
   const resolvedInitialType = resolveInitialService(initialProjectType);
+  const startedAtRef = useRef<number>(0);
+  useEffect(() => {
+    startedAtRef.current = Date.now();
+  }, []);
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<{
+    tone: "error" | "success";
+    text: string;
+  } | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState<string>("");
+  const [honeypot, setHoneypot] = useState<string>("");
   const [formData, setFormData] = useState<InquiryInput>({
     name: "",
     email: "",
@@ -88,23 +101,39 @@ export function ContactForm({
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) {
-      toast.error("Please fill in all required fields.");
+      const msg = "Please fill in all required fields.";
+      setStatusMessage({ tone: "error", text: msg });
+      toast.error(msg);
       return;
     }
 
+    setStatusMessage(null);
     setLoading(true);
     try {
-      const res = await submitInquiry(formData);
+      const res = await submitInquiry({
+        ...formData,
+        turnstileToken: turnstileToken || undefined,
+        website: honeypot,
+        startedAt: startedAtRef.current || undefined,
+      });
       if (!res.success) {
-        toast.error(res.error || "Failed to send message. Please try again.");
+        const msg = res.error || "Failed to send message. Please try again.";
+        setStatusMessage({ tone: "error", text: msg });
+        toast.error(msg);
         setLoading(false);
         return;
       }
 
       setSubmitted(true);
+      setStatusMessage({
+        tone: "success",
+        text: "Message sent! We will get back to you soon.",
+      });
       toast.success("Message sent! We will get back to you soon.");
     } catch {
-      toast.error("An unexpected error occurred. Please try again.");
+      const msg = "An unexpected error occurred. Please try again.";
+      setStatusMessage({ tone: "error", text: msg });
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
@@ -112,7 +141,11 @@ export function ContactForm({
 
   if (submitted) {
     return (
-      <div className="rounded-2xl border border-primary/25 bg-primary/10 p-6 sm:p-8 text-center space-y-4">
+      <div
+        role="status"
+        aria-live="polite"
+        className="rounded-2xl border border-primary/25 bg-primary/10 p-6 sm:p-8 text-center space-y-4"
+      >
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/20 text-primary">
           <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
         </div>
@@ -132,6 +165,10 @@ export function ContactForm({
             type="button"
             variant="outline"
             onClick={() => {
+              startedAtRef.current = Date.now();
+              setTurnstileToken("");
+              setHoneypot("");
+              setStatusMessage(null);
               setSubmitted(false);
               setFormData({
                 name: "",
@@ -152,6 +189,18 @@ export function ContactForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="sr-only" aria-hidden="true">
+        <label htmlFor="contact-website">Website</label>
+        <input
+          id="contact-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div>
           <Label
@@ -168,7 +217,7 @@ export function ContactForm({
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             required
             disabled={loading}
-            className="w-full h-10 px-3.5 py-2.5 rounded-xl bg-background border-border text-sm text-foreground focus-visible:border-primary focus-visible:ring-0"
+            className="w-full h-10 px-3.5 py-2.5 rounded-xl bg-background border-border text-sm text-foreground focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring/30"
           />
         </div>
 
@@ -189,7 +238,7 @@ export function ContactForm({
             }
             required
             disabled={loading}
-            className="w-full h-10 px-3.5 py-2.5 rounded-xl bg-background border-border text-sm text-foreground focus-visible:border-primary focus-visible:ring-0"
+            className="w-full h-10 px-3.5 py-2.5 rounded-xl bg-background border-border text-sm text-foreground focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring/30"
           />
         </div>
       </div>
@@ -209,7 +258,7 @@ export function ContactForm({
           value={formData.phone ?? ""}
           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
           disabled={loading}
-          className="w-full h-10 px-3.5 py-2.5 rounded-xl bg-background border-border text-sm text-foreground focus-visible:border-primary focus-visible:ring-0"
+          className="w-full h-10 px-3.5 py-2.5 rounded-xl bg-background border-border text-sm text-foreground focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring/30"
         />
       </div>
 
@@ -263,8 +312,27 @@ export function ContactForm({
           }
           required
           disabled={loading}
-          className="w-full px-3.5 py-2.5 rounded-xl bg-background border-border text-sm text-foreground focus-visible:border-primary focus-visible:ring-0 resize-none"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-background border-border text-sm text-foreground focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring/30 resize-none"
         />
+      </div>
+
+      {TURNSTILE_SITE_KEY ? (
+        <div className="pt-1">
+          <Turnstile
+            siteKey={TURNSTILE_SITE_KEY}
+            onSuccess={(token) => setTurnstileToken(token)}
+            onExpire={() => setTurnstileToken("")}
+            onError={() => setTurnstileToken("")}
+          />
+        </div>
+      ) : null}
+
+      <div role="status" aria-live="polite" aria-atomic="true">
+        {statusMessage?.tone === "error" ? (
+          <p className="text-sm font-medium text-destructive">
+            {statusMessage.text}
+          </p>
+        ) : null}
       </div>
 
       <Button

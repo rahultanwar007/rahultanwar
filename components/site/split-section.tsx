@@ -92,6 +92,7 @@ export function ThemedCoverImage({
           sizes={sizes}
           unoptimized
           loading={resolvedLoading}
+          fetchPriority={preload ? "high" : undefined}
           className={cn(className, "block dark:hidden")}
         />
         <Image
@@ -102,6 +103,7 @@ export function ThemedCoverImage({
           sizes={sizes}
           unoptimized
           loading={resolvedLoading}
+          fetchPriority={preload ? "high" : undefined}
           className={cn(className, "hidden dark:block")}
         />
       </>
@@ -115,8 +117,8 @@ export function ThemedCoverImage({
       width={width}
       height={height}
       sizes={sizes}
-      preload={preload}
-      loading={preload ? undefined : (loading ?? "lazy")}
+      loading={preload ? "eager" : (loading ?? "lazy")}
+      fetchPriority={preload ? "high" : undefined}
       unoptimized={unoptimized}
       className={className}
     />

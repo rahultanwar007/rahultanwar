@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
+import { formatDateTimeLocalInput } from "@/lib/blog-scheduling";
 import { PostForm } from "../../post-form";
 
 export const metadata = {
@@ -28,14 +29,14 @@ export default async function EditPostPage({
   return (
     <div className="space-y-6">
       <div>
-        <div className="font-mono text-[10.5px] text-primary">
+        <div className="font-mono text-sm text-primary">
           TIPTAP WYSIWYG
         </div>
         <h1 className="font-display text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-white mt-0.5">
           Edit Article: {post.title}
         </h1>
-        <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-          Update article content, tags, and search metadata.
+        <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
+          Update article content, schedule, tags, and search metadata.
         </p>
       </div>
 
@@ -48,6 +49,7 @@ export default async function EditPostPage({
           contentHtml: post.contentHtml,
           tags: tagNames,
           status: post.status as "DRAFT" | "PUBLISHED",
+          publishedAt: formatDateTimeLocalInput(post.publishedAt),
           seoTitle: post.seoTitle || "",
           seoDescription: post.seoDescription || "",
         }}

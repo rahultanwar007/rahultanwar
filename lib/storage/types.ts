@@ -4,6 +4,7 @@ export interface UploadOptions {
   folder?: string;
   filename?: string;
   contentType?: string;
+  resourceType?: "auto" | "raw";
 }
 
 export interface GetUrlOptions {
@@ -31,7 +32,7 @@ export interface SignedUploadUrlResult {
 export interface StorageProvider {
   readonly name: StorageProviderName;
   upload(file: Buffer | Uint8Array, opts?: UploadOptions): Promise<UploadResult>;
-  delete(key: string): Promise<void>;
+  delete(key: string, opts?: { resourceType?: "image" | "raw" }): Promise<void>;
   getUrl(key: string, opts?: GetUrlOptions): string;
   getSignedUploadUrl?(opts?: UploadOptions): Promise<SignedUploadUrlResult>;
 }
